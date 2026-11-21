@@ -19,7 +19,7 @@ class StartMenuScene(Scene):
         if inp.was_pressed('up') or inp.was_pressed('down'):
             self.idx = (self.idx + (3 if inp.was_pressed('down') else -3)) % 6
             self.game.audio.play_sfx('cursor')
-        if inp.was_pressed('a') or inp.was_pressed('start'):
+        if inp.was_pressed('a'):
             self.game.audio.play_sfx('select')
             kind = self.ITEMS[self.idx][1]
             if kind == 'pokedex':
@@ -44,7 +44,7 @@ class StartMenuScene(Scene):
             elif kind == 'options':
                 from ui.options import OptionsScene
                 self.game.scenes.push(OptionsScene(self.game))
-        elif inp.was_pressed('b'):
+        elif inp.was_pressed('b') or inp.was_pressed('start'):
             self.game.audio.play_sfx('select')
             self.game.scenes.pop()
 

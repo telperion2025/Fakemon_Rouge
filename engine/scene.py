@@ -59,6 +59,6 @@ class SceneManager:
             self.stack[-1].update(dt)
 
     def render(self, ren):
-        if self.stack:
-            self.stack[-1].render(ren)
-        # render underlying scenes dimmed? keep simple: top only, overlays draw their own bg
+        # bottom-up: base scene draws the screen, overlays (dialogue/menus) draw on top
+        for s in self.stack:
+            s.render(ren)

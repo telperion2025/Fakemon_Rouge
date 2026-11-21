@@ -30,13 +30,17 @@ class Input:
         self.repeat_delay = 24  # frames before auto-repeat starts
         self.repeat_rate = 6
 
+    # GB: only the D-pad auto-repeats; A/B/START/SELECT fire once per tap
+    NO_REPEAT = ('a', 'b', 'start', 'select')
+
     def handle_event(self, ev):
         if ev.type == pygame.KEYDOWN:
             b = KEYMAP.get(ev.key)
             if b:
                 if b not in self.held:
                     self.pressed.add(b)
-                    self._repeat[b] = self.repeat_delay
+                    if b not in self.NO_REPEAT:
+                        self._repeat[b] = self.repeat_delay
                 self.held.add(b)
             if getattr(ev, 'unicode', '') and ev.unicode.isprintable():
                 self.chars.append(ev.unicode)
