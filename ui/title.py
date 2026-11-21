@@ -34,12 +34,12 @@ class TitleScene(Scene):
 
     def render(self, ren):
         ren.clear(0)
-        ren.draw_text(24, 24, 'FAKEMON', 3, scale=3)
-        ren.draw_text(56, 52, 'ROUGE', 3, scale=2)
-        ren.draw_text(40, 76, 'A KANTO TRIBUTE', 3)
+        ren.draw_text_c(24, 'FAKEMON', 3, scale=3)
+        ren.draw_text_c(52, 'ROUGE', 3, scale=2)
+        ren.draw_text_c(76, 'A KANTO TRIBUTE', 3)
         if (self.tick // 30) % 2 == 0:
-            ren.draw_text(48, 96, 'PRESS START', 3)
-        ren.draw_text(52, 120, 'v1.0 (c) FAKEMON PROJECT', 2)
+            ren.draw_text_c(96, 'PRESS START', 3)
+        ren.draw_text_c(128, 'v1.0 (c) FAKEMON PROJECT', 2)
 
 class NameScene(Scene):
     """Text entry: type letters, BACKSPACE/B deletes, START/ENTER confirms."""
@@ -68,8 +68,8 @@ class NameScene(Scene):
 
     def render(self, ren):
         ren.clear(0)
-        ren.draw_text(40, 40, 'YOUR NAME?', 3, scale=2)
+        ren.draw_text_c(40, 'YOUR NAME?', 3, scale=2)
         ren.rect(40, 80, 80, 16, 0)
         ren.rect(40, 80, 80, 16, 3, fill=False)
         ren.draw_text(46, 84, self.text + ('_' if (pygame.time.get_ticks() // 500) % 2 else ''), 0)
-        ren.draw_text(40, 110, 'ENTER: OK', 2)
+        ren.draw_text_c(110, 'ENTER: OK', 2)

@@ -811,6 +811,7 @@ class BattleScene(Scene):
             if i == idx:
                 ren.draw_text(VW - w - 4, y, '▶', 0)
             ren.draw_text(VW - w + 4, y, name[:12], 0)
+            sub = str(sub)
             ren.draw_text(VW - 12 - ren.text_width(sub), y, sub, 0)
 
     def exit(self):

@@ -169,9 +169,9 @@ class Game:
         self.scenes.handle_input(self.input)
         self.scenes.update(STEP)
         self.state.play_time += STEP
+        self.renderer.clear(0)
+        self.scenes.render(self.renderer)
         if not self.headless:
-            self.renderer.clear(0)
-            self.scenes.render(self.renderer)
             self.renderer.present()
         self.input.end_frame()
 

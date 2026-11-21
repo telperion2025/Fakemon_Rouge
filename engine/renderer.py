@@ -39,7 +39,7 @@ class Renderer:
         if fill:
             self.buffer.fill(self.colors[idx], r)
         else:
-            self.buffer.draw.rect(self.colors[idx], r, 1)
+            pygame.draw.rect(self.buffer, self.colors[idx], r, 1)
 
     def px(self, x, y, idx):
         self.buffer.set_at((int(x) - self.cam_x, int(y) - self.cam_y), self.colors[idx])
@@ -65,6 +65,10 @@ class Renderer:
 
     def text_width(self, s, scale=1):
         return max(0, (len(s) * ADVANCE - 1) * scale)
+
+    def draw_text_c(self, y, s, idx=3, scale=1):
+        """Horizontally centered text."""
+        return self.draw_text((VW - self.text_width(s, scale)) // 2, y, s, idx, scale)
 
     def present(self):
         pygame.transform.scale(self.buffer, self.screen.get_size(), self.screen)
