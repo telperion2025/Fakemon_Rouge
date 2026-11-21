@@ -1,0 +1,2480 @@
+{
+ "1": {
+  "name": "Bulbasaur",
+  "types_gen1": [
+   "Grass",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 45,
+   "atk": 49,
+   "def": 49,
+   "spc": 45,
+   "spe": 65
+  },
+  "catch": 45,
+  "base_exp": 64,
+  "group": "medium_slow"
+ },
+ "2": {
+  "name": "Ivysaur",
+  "types_gen1": [
+   "Grass",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 62,
+   "def": 63,
+   "spc": 60,
+   "spe": 80
+  },
+  "catch": 45,
+  "base_exp": 141,
+  "group": "medium_slow"
+ },
+ "3": {
+  "name": "Venusaur",
+  "types_gen1": [
+   "Grass",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 80,
+   "atk": 82,
+   "def": 83,
+   "spc": 80,
+   "spe": 100
+  },
+  "catch": 45,
+  "base_exp": 208,
+  "group": "medium_slow"
+ },
+ "4": {
+  "name": "Charmander",
+  "types_gen1": [
+   "Fire"
+  ],
+  "gen1": {
+   "hp": 39,
+   "atk": 52,
+   "def": 43,
+   "spc": 65,
+   "spe": 50
+  },
+  "catch": 45,
+  "base_exp": 65,
+  "group": "medium_slow"
+ },
+ "5": {
+  "name": "Charmeleon",
+  "types_gen1": [
+   "Fire"
+  ],
+  "gen1": {
+   "hp": 58,
+   "atk": 64,
+   "def": 58,
+   "spc": 80,
+   "spe": 65
+  },
+  "catch": 45,
+  "base_exp": 142,
+  "group": "medium_slow"
+ },
+ "6": {
+  "name": "Charizard",
+  "types_gen1": [
+   "Fire",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 78,
+   "atk": 84,
+   "def": 78,
+   "spc": 100,
+   "spe": 85
+  },
+  "catch": 45,
+  "base_exp": 209,
+  "group": "medium_slow"
+ },
+ "7": {
+  "name": "Squirtle",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 44,
+   "atk": 48,
+   "def": 65,
+   "spc": 43,
+   "spe": 50
+  },
+  "catch": 45,
+  "base_exp": 66,
+  "group": "medium_slow"
+ },
+ "8": {
+  "name": "Wartortle",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 59,
+   "atk": 63,
+   "def": 80,
+   "spc": 58,
+   "spe": 65
+  },
+  "catch": 45,
+  "base_exp": 143,
+  "group": "medium_slow"
+ },
+ "9": {
+  "name": "Blastoise",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 79,
+   "atk": 83,
+   "def": 100,
+   "spc": 78,
+   "spe": 85
+  },
+  "catch": 45,
+  "base_exp": 210,
+  "group": "medium_slow"
+ },
+ "10": {
+  "name": "Caterpie",
+  "types_gen1": [
+   "Bug"
+  ],
+  "gen1": {
+   "hp": 45,
+   "atk": 30,
+   "def": 35,
+   "spc": 45,
+   "spe": 20
+  },
+  "catch": 255,
+  "base_exp": 53,
+  "group": "medium_fast"
+ },
+ "11": {
+  "name": "Metapod",
+  "types_gen1": [
+   "Bug"
+  ],
+  "gen1": {
+   "hp": 50,
+   "atk": 20,
+   "def": 55,
+   "spc": 30,
+   "spe": 25
+  },
+  "catch": 120,
+  "base_exp": 72,
+  "group": "medium_fast"
+ },
+ "12": {
+  "name": "Butterfree",
+  "types_gen1": [
+   "Bug",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 45,
+   "def": 50,
+   "spc": 70,
+   "spe": 80
+  },
+  "catch": 45,
+  "base_exp": 160,
+  "group": "medium_fast"
+ },
+ "13": {
+  "name": "Weedle",
+  "types_gen1": [
+   "Bug",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 35,
+   "def": 30,
+   "spc": 50,
+   "spe": 20
+  },
+  "catch": 255,
+  "base_exp": 52,
+  "group": "medium_fast"
+ },
+ "14": {
+  "name": "Kakuna",
+  "types_gen1": [
+   "Bug",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 45,
+   "atk": 25,
+   "def": 50,
+   "spc": 35,
+   "spe": 25
+  },
+  "catch": 120,
+  "base_exp": 71,
+  "group": "medium_fast"
+ },
+ "15": {
+  "name": "Beedrill",
+  "types_gen1": [
+   "Bug",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 80,
+   "def": 40,
+   "spc": 75,
+   "spe": 45
+  },
+  "catch": 45,
+  "base_exp": 159,
+  "group": "medium_fast"
+ },
+ "16": {
+  "name": "Pidgey",
+  "types_gen1": [
+   "Normal",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 45,
+   "def": 40,
+   "spc": 56,
+   "spe": 35
+  },
+  "catch": 255,
+  "base_exp": 55,
+  "group": "medium_slow"
+ },
+ "17": {
+  "name": "Pidgeotto",
+  "types_gen1": [
+   "Normal",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 63,
+   "atk": 60,
+   "def": 55,
+   "spc": 71,
+   "spe": 50
+  },
+  "catch": 120,
+  "base_exp": 113,
+  "group": "medium_slow"
+ },
+ "18": {
+  "name": "Pidgeot",
+  "types_gen1": [
+   "Normal",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 83,
+   "atk": 80,
+   "def": 75,
+   "spc": 91,
+   "spe": 70
+  },
+  "catch": 45,
+  "base_exp": 172,
+  "group": "medium_slow"
+ },
+ "19": {
+  "name": "Rattata",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 30,
+   "atk": 56,
+   "def": 35,
+   "spc": 72,
+   "spe": 25
+  },
+  "catch": 255,
+  "base_exp": 57,
+  "group": "medium_fast"
+ },
+ "20": {
+  "name": "Raticate",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 55,
+   "atk": 81,
+   "def": 60,
+   "spc": 97,
+   "spe": 50
+  },
+  "catch": 90,
+  "base_exp": 116,
+  "group": "medium_fast"
+ },
+ "21": {
+  "name": "Spearow",
+  "types_gen1": [
+   "Normal",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 60,
+   "def": 30,
+   "spc": 70,
+   "spe": 31
+  },
+  "catch": 255,
+  "base_exp": 58,
+  "group": "medium_fast"
+ },
+ "22": {
+  "name": "Fearow",
+  "types_gen1": [
+   "Normal",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 90,
+   "def": 65,
+   "spc": 100,
+   "spe": 61
+  },
+  "catch": 90,
+  "base_exp": 162,
+  "group": "medium_fast"
+ },
+ "23": {
+  "name": "Ekans",
+  "types_gen1": [
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 35,
+   "atk": 60,
+   "def": 44,
+   "spc": 55,
+   "spe": 40
+  },
+  "catch": 255,
+  "base_exp": 62,
+  "group": "medium_fast"
+ },
+ "24": {
+  "name": "Arbok",
+  "types_gen1": [
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 85,
+   "def": 69,
+   "spc": 80,
+   "spe": 65
+  },
+  "catch": 90,
+  "base_exp": 147,
+  "group": "medium_fast"
+ },
+ "25": {
+  "name": "Pikachu",
+  "types_gen1": [
+   "Electric"
+  ],
+  "gen1": {
+   "hp": 35,
+   "atk": 55,
+   "def": 30,
+   "spc": 90,
+   "spe": 50
+  },
+  "catch": 190,
+  "base_exp": 82,
+  "group": "medium_fast"
+ },
+ "26": {
+  "name": "Raichu",
+  "types_gen1": [
+   "Electric"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 90,
+   "def": 55,
+   "spc": 100,
+   "spe": 90
+  },
+  "catch": 75,
+  "base_exp": 122,
+  "group": "medium_fast"
+ },
+ "27": {
+  "name": "Sandshrew",
+  "types_gen1": [
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 50,
+   "atk": 75,
+   "def": 85,
+   "spc": 40,
+   "spe": 30
+  },
+  "catch": 255,
+  "base_exp": 93,
+  "group": "medium_fast"
+ },
+ "28": {
+  "name": "Sandslash",
+  "types_gen1": [
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 75,
+   "atk": 100,
+   "def": 110,
+   "spc": 65,
+   "spe": 55
+  },
+  "catch": 90,
+  "base_exp": 163,
+  "group": "medium_fast"
+ },
+ "29": {
+  "name": "Nidoran",
+  "types_gen1": [
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 55,
+   "atk": 47,
+   "def": 52,
+   "spc": 41,
+   "spe": 40
+  },
+  "catch": 235,
+  "base_exp": 59,
+  "group": "medium_slow"
+ },
+ "30": {
+  "name": "Nidorina",
+  "types_gen1": [
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 70,
+   "atk": 62,
+   "def": 67,
+   "spc": 56,
+   "spe": 55
+  },
+  "catch": 120,
+  "base_exp": 117,
+  "group": "medium_slow"
+ },
+ "31": {
+  "name": "Nidoqueen",
+  "types_gen1": [
+   "Poison",
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 90,
+   "atk": 82,
+   "def": 87,
+   "spc": 76,
+   "spe": 75
+  },
+  "catch": 45,
+  "base_exp": 194,
+  "group": "medium_slow"
+ },
+ "32": {
+  "name": "Nidoran",
+  "types_gen1": [
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 46,
+   "atk": 57,
+   "def": 40,
+   "spc": 50,
+   "spe": 40
+  },
+  "catch": 235,
+  "base_exp": 60,
+  "group": "medium_slow"
+ },
+ "33": {
+  "name": "Nidorino",
+  "types_gen1": [
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 61,
+   "atk": 72,
+   "def": 57,
+   "spc": 65,
+   "spe": 55
+  },
+  "catch": 120,
+  "base_exp": 118,
+  "group": "medium_slow"
+ },
+ "34": {
+  "name": "Nidoking",
+  "types_gen1": [
+   "Poison",
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 81,
+   "atk": 92,
+   "def": 77,
+   "spc": 85,
+   "spe": 75
+  },
+  "catch": 45,
+  "base_exp": 195,
+  "group": "medium_slow"
+ },
+ "35": {
+  "name": "Clefairy",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 70,
+   "atk": 45,
+   "def": 48,
+   "spc": 35,
+   "spe": 60
+  },
+  "catch": 150,
+  "base_exp": 68,
+  "group": "fast"
+ },
+ "36": {
+  "name": "Clefable",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 95,
+   "atk": 70,
+   "def": 73,
+   "spc": 60,
+   "spe": 85
+  },
+  "catch": 25,
+  "base_exp": 129,
+  "group": "fast"
+ },
+ "37": {
+  "name": "Vulpix",
+  "types_gen1": [
+   "Fire"
+  ],
+  "gen1": {
+   "hp": 38,
+   "atk": 41,
+   "def": 40,
+   "spc": 65,
+   "spe": 65
+  },
+  "catch": 190,
+  "base_exp": 63,
+  "group": "medium_fast"
+ },
+ "38": {
+  "name": "Ninetales",
+  "types_gen1": [
+   "Fire"
+  ],
+  "gen1": {
+   "hp": 73,
+   "atk": 76,
+   "def": 75,
+   "spc": 100,
+   "spe": 100
+  },
+  "catch": 75,
+  "base_exp": 178,
+  "group": "medium_fast"
+ },
+ "39": {
+  "name": "Jigglypuff",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 115,
+   "atk": 45,
+   "def": 20,
+   "spc": 20,
+   "spe": 25
+  },
+  "catch": 170,
+  "base_exp": 76,
+  "group": "fast"
+ },
+ "40": {
+  "name": "Wigglytuff",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 140,
+   "atk": 70,
+   "def": 45,
+   "spc": 45,
+   "spe": 50
+  },
+  "catch": 50,
+  "base_exp": 109,
+  "group": "fast"
+ },
+ "41": {
+  "name": "Zubat",
+  "types_gen1": [
+   "Poison",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 45,
+   "def": 35,
+   "spc": 55,
+   "spe": 40
+  },
+  "catch": 255,
+  "base_exp": 54,
+  "group": "medium_fast"
+ },
+ "42": {
+  "name": "Golbat",
+  "types_gen1": [
+   "Poison",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 75,
+   "atk": 80,
+   "def": 70,
+   "spc": 90,
+   "spe": 75
+  },
+  "catch": 90,
+  "base_exp": 171,
+  "group": "medium_fast"
+ },
+ "43": {
+  "name": "Oddish",
+  "types_gen1": [
+   "Grass",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 45,
+   "atk": 50,
+   "def": 55,
+   "spc": 30,
+   "spe": 75
+  },
+  "catch": 255,
+  "base_exp": 78,
+  "group": "medium_slow"
+ },
+ "44": {
+  "name": "Gloom",
+  "types_gen1": [
+   "Grass",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 65,
+   "def": 70,
+   "spc": 40,
+   "spe": 85
+  },
+  "catch": 120,
+  "base_exp": 132,
+  "group": "medium_slow"
+ },
+ "45": {
+  "name": "Vileplume",
+  "types_gen1": [
+   "Grass",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 75,
+   "atk": 80,
+   "def": 85,
+   "spc": 50,
+   "spe": 100
+  },
+  "catch": 45,
+  "base_exp": 184,
+  "group": "medium_slow"
+ },
+ "46": {
+  "name": "Paras",
+  "types_gen1": [
+   "Bug",
+   "Grass"
+  ],
+  "gen1": {
+   "hp": 35,
+   "atk": 70,
+   "def": 55,
+   "spc": 25,
+   "spe": 55
+  },
+  "catch": 190,
+  "base_exp": 70,
+  "group": "medium_fast"
+ },
+ "47": {
+  "name": "Parasect",
+  "types_gen1": [
+   "Bug",
+   "Grass"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 95,
+   "def": 80,
+   "spc": 30,
+   "spe": 80
+  },
+  "catch": 75,
+  "base_exp": 128,
+  "group": "medium_fast"
+ },
+ "48": {
+  "name": "Venonat",
+  "types_gen1": [
+   "Bug",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 55,
+   "def": 50,
+   "spc": 45,
+   "spe": 40
+  },
+  "catch": 190,
+  "base_exp": 75,
+  "group": "medium_fast"
+ },
+ "49": {
+  "name": "Venomoth",
+  "types_gen1": [
+   "Bug",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 70,
+   "atk": 65,
+   "def": 60,
+   "spc": 90,
+   "spe": 90
+  },
+  "catch": 75,
+  "base_exp": 138,
+  "group": "medium_fast"
+ },
+ "50": {
+  "name": "Diglett",
+  "types_gen1": [
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 10,
+   "atk": 55,
+   "def": 25,
+   "spc": 95,
+   "spe": 45
+  },
+  "catch": 255,
+  "base_exp": 81,
+  "group": "medium_fast"
+ },
+ "51": {
+  "name": "Dugtrio",
+  "types_gen1": [
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 35,
+   "atk": 80,
+   "def": 50,
+   "spc": 120,
+   "spe": 70
+  },
+  "catch": 50,
+  "base_exp": 153,
+  "group": "medium_fast"
+ },
+ "52": {
+  "name": "Meowth",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 45,
+   "def": 35,
+   "spc": 90,
+   "spe": 40
+  },
+  "catch": 255,
+  "base_exp": 69,
+  "group": "medium_fast"
+ },
+ "53": {
+  "name": "Persian",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 70,
+   "def": 60,
+   "spc": 115,
+   "spe": 65
+  },
+  "catch": 90,
+  "base_exp": 148,
+  "group": "medium_fast"
+ },
+ "54": {
+  "name": "Psyduck",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 50,
+   "atk": 52,
+   "def": 48,
+   "spc": 55,
+   "spe": 50
+  },
+  "catch": 190,
+  "base_exp": 80,
+  "group": "medium_fast"
+ },
+ "55": {
+  "name": "Golduck",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 80,
+   "atk": 82,
+   "def": 78,
+   "spc": 85,
+   "spe": 80
+  },
+  "catch": 75,
+  "base_exp": 174,
+  "group": "medium_fast"
+ },
+ "56": {
+  "name": "Mankey",
+  "types_gen1": [
+   "Fighting"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 80,
+   "def": 35,
+   "spc": 70,
+   "spe": 35
+  },
+  "catch": 190,
+  "base_exp": 74,
+  "group": "medium_fast"
+ },
+ "57": {
+  "name": "Primeape",
+  "types_gen1": [
+   "Fighting"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 105,
+   "def": 60,
+   "spc": 95,
+   "spe": 60
+  },
+  "catch": 75,
+  "base_exp": 149,
+  "group": "medium_fast"
+ },
+ "58": {
+  "name": "Growlithe",
+  "types_gen1": [
+   "Fire"
+  ],
+  "gen1": {
+   "hp": 55,
+   "atk": 70,
+   "def": 45,
+   "spc": 60,
+   "spe": 50
+  },
+  "catch": 190,
+  "base_exp": 91,
+  "group": "slow"
+ },
+ "59": {
+  "name": "Arcanine",
+  "types_gen1": [
+   "Fire"
+  ],
+  "gen1": {
+   "hp": 90,
+   "atk": 110,
+   "def": 80,
+   "spc": 95,
+   "spe": 80
+  },
+  "catch": 75,
+  "base_exp": 213,
+  "group": "slow"
+ },
+ "60": {
+  "name": "Poliwag",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 50,
+   "def": 40,
+   "spc": 90,
+   "spe": 40
+  },
+  "catch": 255,
+  "base_exp": 77,
+  "group": "medium_slow"
+ },
+ "61": {
+  "name": "Poliwhirl",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 65,
+   "def": 65,
+   "spc": 90,
+   "spe": 50
+  },
+  "catch": 120,
+  "base_exp": 131,
+  "group": "medium_slow"
+ },
+ "62": {
+  "name": "Poliwrath",
+  "types_gen1": [
+   "Water",
+   "Fighting"
+  ],
+  "gen1": {
+   "hp": 90,
+   "atk": 85,
+   "def": 95,
+   "spc": 70,
+   "spe": 70
+  },
+  "catch": 45,
+  "base_exp": 185,
+  "group": "medium_slow"
+ },
+ "63": {
+  "name": "Abra",
+  "types_gen1": [
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 25,
+   "atk": 20,
+   "def": 15,
+   "spc": 90,
+   "spe": 105
+  },
+  "catch": 200,
+  "base_exp": 73,
+  "group": "medium_slow"
+ },
+ "64": {
+  "name": "Kadabra",
+  "types_gen1": [
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 35,
+   "def": 30,
+   "spc": 105,
+   "spe": 120
+  },
+  "catch": 100,
+  "base_exp": 145,
+  "group": "medium_slow"
+ },
+ "65": {
+  "name": "Alakazam",
+  "types_gen1": [
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 55,
+   "atk": 50,
+   "def": 45,
+   "spc": 120,
+   "spe": 135
+  },
+  "catch": 50,
+  "base_exp": 186,
+  "group": "medium_slow"
+ },
+ "66": {
+  "name": "Machop",
+  "types_gen1": [
+   "Fighting"
+  ],
+  "gen1": {
+   "hp": 70,
+   "atk": 80,
+   "def": 50,
+   "spc": 35,
+   "spe": 35
+  },
+  "catch": 180,
+  "base_exp": 88,
+  "group": "medium_slow"
+ },
+ "67": {
+  "name": "Machoke",
+  "types_gen1": [
+   "Fighting"
+  ],
+  "gen1": {
+   "hp": 80,
+   "atk": 100,
+   "def": 70,
+   "spc": 45,
+   "spe": 50
+  },
+  "catch": 90,
+  "base_exp": 146,
+  "group": "medium_slow"
+ },
+ "68": {
+  "name": "Machamp",
+  "types_gen1": [
+   "Fighting"
+  ],
+  "gen1": {
+   "hp": 90,
+   "atk": 130,
+   "def": 80,
+   "spc": 55,
+   "spe": 65
+  },
+  "catch": 45,
+  "base_exp": 193,
+  "group": "medium_slow"
+ },
+ "69": {
+  "name": "Bellsprout",
+  "types_gen1": [
+   "Grass",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 50,
+   "atk": 75,
+   "def": 35,
+   "spc": 40,
+   "spe": 70
+  },
+  "catch": 255,
+  "base_exp": 84,
+  "group": "medium_slow"
+ },
+ "70": {
+  "name": "Weepinbell",
+  "types_gen1": [
+   "Grass",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 90,
+   "def": 50,
+   "spc": 55,
+   "spe": 85
+  },
+  "catch": 120,
+  "base_exp": 151,
+  "group": "medium_slow"
+ },
+ "71": {
+  "name": "Victreebel",
+  "types_gen1": [
+   "Grass",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 80,
+   "atk": 105,
+   "def": 65,
+   "spc": 70,
+   "spe": 100
+  },
+  "catch": 45,
+  "base_exp": 191,
+  "group": "medium_slow"
+ },
+ "72": {
+  "name": "Tentacool",
+  "types_gen1": [
+   "Water",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 40,
+   "def": 35,
+   "spc": 70,
+   "spe": 100
+  },
+  "catch": 190,
+  "base_exp": 105,
+  "group": "slow"
+ },
+ "73": {
+  "name": "Tentacruel",
+  "types_gen1": [
+   "Water",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 80,
+   "atk": 70,
+   "def": 65,
+   "spc": 100,
+   "spe": 120
+  },
+  "catch": 60,
+  "base_exp": 205,
+  "group": "slow"
+ },
+ "74": {
+  "name": "Geodude",
+  "types_gen1": [
+   "Rock",
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 80,
+   "def": 100,
+   "spc": 20,
+   "spe": 30
+  },
+  "catch": 255,
+  "base_exp": 86,
+  "group": "medium_slow"
+ },
+ "75": {
+  "name": "Graveler",
+  "types_gen1": [
+   "Rock",
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 55,
+   "atk": 95,
+   "def": 115,
+   "spc": 35,
+   "spe": 45
+  },
+  "catch": 120,
+  "base_exp": 134,
+  "group": "medium_slow"
+ },
+ "76": {
+  "name": "Golem",
+  "types_gen1": [
+   "Rock",
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 80,
+   "atk": 110,
+   "def": 130,
+   "spc": 45,
+   "spe": 55
+  },
+  "catch": 45,
+  "base_exp": 177,
+  "group": "medium_slow"
+ },
+ "77": {
+  "name": "Ponyta",
+  "types_gen1": [
+   "Fire"
+  ],
+  "gen1": {
+   "hp": 50,
+   "atk": 85,
+   "def": 55,
+   "spc": 90,
+   "spe": 65
+  },
+  "catch": 190,
+  "base_exp": 152,
+  "group": "medium_fast"
+ },
+ "78": {
+  "name": "Rapidash",
+  "types_gen1": [
+   "Fire"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 100,
+   "def": 70,
+   "spc": 105,
+   "spe": 80
+  },
+  "catch": 60,
+  "base_exp": 192,
+  "group": "medium_fast"
+ },
+ "79": {
+  "name": "Slowpoke",
+  "types_gen1": [
+   "Water",
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 90,
+   "atk": 65,
+   "def": 65,
+   "spc": 15,
+   "spe": 40
+  },
+  "catch": 190,
+  "base_exp": 99,
+  "group": "medium_fast"
+ },
+ "80": {
+  "name": "Slowbro",
+  "types_gen1": [
+   "Water",
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 95,
+   "atk": 75,
+   "def": 110,
+   "spc": 30,
+   "spe": 80
+  },
+  "catch": 75,
+  "base_exp": 164,
+  "group": "medium_fast"
+ },
+ "81": {
+  "name": "Magnemite",
+  "types_gen1": [
+   "Electric"
+  ],
+  "gen1": {
+   "hp": 25,
+   "atk": 35,
+   "def": 70,
+   "spc": 45,
+   "spe": 95
+  },
+  "catch": 190,
+  "base_exp": 89,
+  "group": "medium_fast"
+ },
+ "82": {
+  "name": "Magneton",
+  "types_gen1": [
+   "Electric"
+  ],
+  "gen1": {
+   "hp": 50,
+   "atk": 60,
+   "def": 95,
+   "spc": 70,
+   "spe": 120
+  },
+  "catch": 60,
+  "base_exp": 161,
+  "group": "medium_fast"
+ },
+ "83": {
+  "name": "Farfetch'd",
+  "types_gen1": [
+   "Normal",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 52,
+   "atk": 65,
+   "def": 55,
+   "spc": 60,
+   "spe": 58
+  },
+  "catch": 45,
+  "base_exp": 94,
+  "group": "medium_fast"
+ },
+ "84": {
+  "name": "Doduo",
+  "types_gen1": [
+   "Normal",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 35,
+   "atk": 85,
+   "def": 45,
+   "spc": 75,
+   "spe": 35
+  },
+  "catch": 190,
+  "base_exp": 96,
+  "group": "medium_fast"
+ },
+ "85": {
+  "name": "Dodrio",
+  "types_gen1": [
+   "Normal",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 110,
+   "def": 70,
+   "spc": 100,
+   "spe": 60
+  },
+  "catch": 45,
+  "base_exp": 158,
+  "group": "medium_fast"
+ },
+ "86": {
+  "name": "Seel",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 45,
+   "def": 55,
+   "spc": 45,
+   "spe": 70
+  },
+  "catch": 190,
+  "base_exp": 100,
+  "group": "medium_fast"
+ },
+ "87": {
+  "name": "Dewgong",
+  "types_gen1": [
+   "Water",
+   "Ice"
+  ],
+  "gen1": {
+   "hp": 90,
+   "atk": 70,
+   "def": 80,
+   "spc": 70,
+   "spe": 95
+  },
+  "catch": 75,
+  "base_exp": 176,
+  "group": "medium_fast"
+ },
+ "88": {
+  "name": "Grimer",
+  "types_gen1": [
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 80,
+   "atk": 80,
+   "def": 50,
+   "spc": 25,
+   "spe": 40
+  },
+  "catch": 190,
+  "base_exp": 90,
+  "group": "medium_fast"
+ },
+ "89": {
+  "name": "Muk",
+  "types_gen1": [
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 105,
+   "atk": 105,
+   "def": 75,
+   "spc": 50,
+   "spe": 65
+  },
+  "catch": 75,
+  "base_exp": 157,
+  "group": "medium_fast"
+ },
+ "90": {
+  "name": "Shellder",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 30,
+   "atk": 65,
+   "def": 100,
+   "spc": 40,
+   "spe": 45
+  },
+  "catch": 190,
+  "base_exp": 97,
+  "group": "slow"
+ },
+ "91": {
+  "name": "Cloyster",
+  "types_gen1": [
+   "Water",
+   "Ice"
+  ],
+  "gen1": {
+   "hp": 50,
+   "atk": 95,
+   "def": 180,
+   "spc": 70,
+   "spe": 85
+  },
+  "catch": 60,
+  "base_exp": 203,
+  "group": "slow"
+ },
+ "92": {
+  "name": "Gastly",
+  "types_gen1": [
+   "Ghost",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 30,
+   "atk": 35,
+   "def": 30,
+   "spc": 80,
+   "spe": 100
+  },
+  "catch": 190,
+  "base_exp": 95,
+  "group": "medium_slow"
+ },
+ "93": {
+  "name": "Haunter",
+  "types_gen1": [
+   "Ghost",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 45,
+   "atk": 50,
+   "def": 45,
+   "spc": 95,
+   "spe": 115
+  },
+  "catch": 90,
+  "base_exp": 126,
+  "group": "medium_slow"
+ },
+ "94": {
+  "name": "Gengar",
+  "types_gen1": [
+   "Ghost",
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 65,
+   "def": 60,
+   "spc": 110,
+   "spe": 130
+  },
+  "catch": 45,
+  "base_exp": 190,
+  "group": "medium_slow"
+ },
+ "95": {
+  "name": "Onix",
+  "types_gen1": [
+   "Rock",
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 35,
+   "atk": 45,
+   "def": 160,
+   "spc": 70,
+   "spe": 30
+  },
+  "catch": 45,
+  "base_exp": 108,
+  "group": "medium_fast"
+ },
+ "96": {
+  "name": "Drowzee",
+  "types_gen1": [
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 48,
+   "def": 45,
+   "spc": 42,
+   "spe": 90
+  },
+  "catch": 190,
+  "base_exp": 102,
+  "group": "medium_fast"
+ },
+ "97": {
+  "name": "Hypno",
+  "types_gen1": [
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 85,
+   "atk": 73,
+   "def": 70,
+   "spc": 67,
+   "spe": 115
+  },
+  "catch": 75,
+  "base_exp": 165,
+  "group": "medium_fast"
+ },
+ "98": {
+  "name": "Krabby",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 30,
+   "atk": 105,
+   "def": 90,
+   "spc": 50,
+   "spe": 25
+  },
+  "catch": 225,
+  "base_exp": 115,
+  "group": "medium_fast"
+ },
+ "99": {
+  "name": "Kingler",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 55,
+   "atk": 130,
+   "def": 115,
+   "spc": 75,
+   "spe": 50
+  },
+  "catch": 60,
+  "base_exp": 206,
+  "group": "medium_fast"
+ },
+ "100": {
+  "name": "Voltorb",
+  "types_gen1": [
+   "Electric"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 30,
+   "def": 50,
+   "spc": 100,
+   "spe": 55
+  },
+  "catch": 190,
+  "base_exp": 103,
+  "group": "medium_fast"
+ },
+ "101": {
+  "name": "Electrode",
+  "types_gen1": [
+   "Electric"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 50,
+   "def": 70,
+   "spc": 140,
+   "spe": 80
+  },
+  "catch": 60,
+  "base_exp": 150,
+  "group": "medium_fast"
+ },
+ "102": {
+  "name": "Exeggcute",
+  "types_gen1": [
+   "Grass",
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 40,
+   "def": 80,
+   "spc": 40,
+   "spe": 60
+  },
+  "catch": 90,
+  "base_exp": 98,
+  "group": "slow"
+ },
+ "103": {
+  "name": "Exeggutor",
+  "types_gen1": [
+   "Grass",
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 95,
+   "atk": 95,
+   "def": 85,
+   "spc": 55,
+   "spe": 125
+  },
+  "catch": 45,
+  "base_exp": 212,
+  "group": "slow"
+ },
+ "104": {
+  "name": "Cubone",
+  "types_gen1": [
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 50,
+   "atk": 50,
+   "def": 95,
+   "spc": 35,
+   "spe": 40
+  },
+  "catch": 190,
+  "base_exp": 87,
+  "group": "medium_fast"
+ },
+ "105": {
+  "name": "Marowak",
+  "types_gen1": [
+   "Ground"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 80,
+   "def": 110,
+   "spc": 45,
+   "spe": 50
+  },
+  "catch": 75,
+  "base_exp": 124,
+  "group": "medium_fast"
+ },
+ "106": {
+  "name": "Hitmonlee",
+  "types_gen1": [
+   "Fighting"
+  ],
+  "gen1": {
+   "hp": 50,
+   "atk": 120,
+   "def": 53,
+   "spc": 87,
+   "spe": 35
+  },
+  "catch": 45,
+  "base_exp": 139,
+  "group": "medium_fast"
+ },
+ "107": {
+  "name": "Hitmonchan",
+  "types_gen1": [
+   "Fighting"
+  ],
+  "gen1": {
+   "hp": 50,
+   "atk": 105,
+   "def": 79,
+   "spc": 76,
+   "spe": 35
+  },
+  "catch": 45,
+  "base_exp": 140,
+  "group": "medium_fast"
+ },
+ "108": {
+  "name": "Lickitung",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 90,
+   "atk": 55,
+   "def": 75,
+   "spc": 30,
+   "spe": 60
+  },
+  "catch": 45,
+  "base_exp": 127,
+  "group": "medium_fast"
+ },
+ "109": {
+  "name": "Koffing",
+  "types_gen1": [
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 65,
+   "def": 95,
+   "spc": 35,
+   "spe": 60
+  },
+  "catch": 190,
+  "base_exp": 114,
+  "group": "medium_fast"
+ },
+ "110": {
+  "name": "Weezing",
+  "types_gen1": [
+   "Poison"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 90,
+   "def": 120,
+   "spc": 60,
+   "spe": 85
+  },
+  "catch": 60,
+  "base_exp": 173,
+  "group": "medium_fast"
+ },
+ "111": {
+  "name": "Rhyhorn",
+  "types_gen1": [
+   "Ground",
+   "Rock"
+  ],
+  "gen1": {
+   "hp": 80,
+   "atk": 85,
+   "def": 95,
+   "spc": 25,
+   "spe": 30
+  },
+  "catch": 120,
+  "base_exp": 135,
+  "group": "slow"
+ },
+ "112": {
+  "name": "Rhydon",
+  "types_gen1": [
+   "Ground",
+   "Rock"
+  ],
+  "gen1": {
+   "hp": 105,
+   "atk": 130,
+   "def": 120,
+   "spc": 40,
+   "spe": 45
+  },
+  "catch": 60,
+  "base_exp": 204,
+  "group": "slow"
+ },
+ "113": {
+  "name": "Chansey",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 250,
+   "atk": 5,
+   "def": 5,
+   "spc": 50,
+   "spe": 105
+  },
+  "catch": 30,
+  "base_exp": 255,
+  "group": "fast"
+ },
+ "114": {
+  "name": "Tangela",
+  "types_gen1": [
+   "Grass"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 55,
+   "def": 115,
+   "spc": 60,
+   "spe": 100
+  },
+  "catch": 45,
+  "base_exp": 166,
+  "group": "medium_fast"
+ },
+ "115": {
+  "name": "Kangaskhan",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 105,
+   "atk": 95,
+   "def": 80,
+   "spc": 90,
+   "spe": 40
+  },
+  "catch": 45,
+  "base_exp": 175,
+  "group": "medium_fast"
+ },
+ "116": {
+  "name": "Horsea",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 30,
+   "atk": 40,
+   "def": 70,
+   "spc": 60,
+   "spe": 70
+  },
+  "catch": 225,
+  "base_exp": 83,
+  "group": "medium_fast"
+ },
+ "117": {
+  "name": "Seadra",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 55,
+   "atk": 65,
+   "def": 95,
+   "spc": 85,
+   "spe": 95
+  },
+  "catch": 75,
+  "base_exp": 155,
+  "group": "medium_fast"
+ },
+ "118": {
+  "name": "Goldeen",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 45,
+   "atk": 67,
+   "def": 60,
+   "spc": 63,
+   "spe": 50
+  },
+  "catch": 225,
+  "base_exp": 111,
+  "group": "medium_fast"
+ },
+ "119": {
+  "name": "Seaking",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 80,
+   "atk": 92,
+   "def": 65,
+   "spc": 68,
+   "spe": 80
+  },
+  "catch": 60,
+  "base_exp": 170,
+  "group": "medium_fast"
+ },
+ "120": {
+  "name": "Staryu",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 30,
+   "atk": 45,
+   "def": 55,
+   "spc": 85,
+   "spe": 70
+  },
+  "catch": 225,
+  "base_exp": 106,
+  "group": "slow"
+ },
+ "121": {
+  "name": "Starmie",
+  "types_gen1": [
+   "Water",
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 75,
+   "def": 85,
+   "spc": 115,
+   "spe": 100
+  },
+  "catch": 60,
+  "base_exp": 207,
+  "group": "slow"
+ },
+ "122": {
+  "name": "Mr. Mime",
+  "types_gen1": [
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 40,
+   "atk": 45,
+   "def": 65,
+   "spc": 90,
+   "spe": 100
+  },
+  "catch": 45,
+  "base_exp": 136,
+  "group": "medium_fast"
+ },
+ "123": {
+  "name": "Scyther",
+  "types_gen1": [
+   "Bug",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 70,
+   "atk": 110,
+   "def": 80,
+   "spc": 105,
+   "spe": 55
+  },
+  "catch": 45,
+  "base_exp": 187,
+  "group": "medium_fast"
+ },
+ "124": {
+  "name": "Jynx",
+  "types_gen1": [
+   "Ice",
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 50,
+   "def": 35,
+   "spc": 95,
+   "spe": 95
+  },
+  "catch": 45,
+  "base_exp": 137,
+  "group": "medium_fast"
+ },
+ "125": {
+  "name": "Electabuzz",
+  "types_gen1": [
+   "Electric"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 83,
+   "def": 57,
+   "spc": 105,
+   "spe": 85
+  },
+  "catch": 45,
+  "base_exp": 156,
+  "group": "medium_fast"
+ },
+ "126": {
+  "name": "Magmar",
+  "types_gen1": [
+   "Fire"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 95,
+   "def": 57,
+   "spc": 93,
+   "spe": 85
+  },
+  "catch": 45,
+  "base_exp": 167,
+  "group": "medium_fast"
+ },
+ "127": {
+  "name": "Pinsir",
+  "types_gen1": [
+   "Bug"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 125,
+   "def": 100,
+   "spc": 85,
+   "spe": 55
+  },
+  "catch": 45,
+  "base_exp": 200,
+  "group": "slow"
+ },
+ "128": {
+  "name": "Tauros",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 75,
+   "atk": 100,
+   "def": 95,
+   "spc": 110,
+   "spe": 70
+  },
+  "catch": 45,
+  "base_exp": 211,
+  "group": "slow"
+ },
+ "129": {
+  "name": "Magikarp",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 20,
+   "atk": 10,
+   "def": 55,
+   "spc": 80,
+   "spe": 20
+  },
+  "catch": 255,
+  "base_exp": 20,
+  "group": "slow"
+ },
+ "130": {
+  "name": "Gyarados",
+  "types_gen1": [
+   "Water",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 95,
+   "atk": 125,
+   "def": 79,
+   "spc": 81,
+   "spe": 100
+  },
+  "catch": 45,
+  "base_exp": 214,
+  "group": "slow"
+ },
+ "131": {
+  "name": "Lapras",
+  "types_gen1": [
+   "Water",
+   "Ice"
+  ],
+  "gen1": {
+   "hp": 130,
+   "atk": 85,
+   "def": 80,
+   "spc": 60,
+   "spe": 95
+  },
+  "catch": 45,
+  "base_exp": 219,
+  "group": "slow"
+ },
+ "132": {
+  "name": "Ditto",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 48,
+   "atk": 48,
+   "def": 48,
+   "spc": 48,
+   "spe": 48
+  },
+  "catch": 35,
+  "base_exp": 61,
+  "group": "medium_fast"
+ },
+ "133": {
+  "name": "Eevee",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 55,
+   "atk": 55,
+   "def": 50,
+   "spc": 55,
+   "spe": 65
+  },
+  "catch": 45,
+  "base_exp": 92,
+  "group": "medium_fast"
+ },
+ "134": {
+  "name": "Vaporeon",
+  "types_gen1": [
+   "Water"
+  ],
+  "gen1": {
+   "hp": 130,
+   "atk": 65,
+   "def": 60,
+   "spc": 65,
+   "spe": 110
+  },
+  "catch": 45,
+  "base_exp": 196,
+  "group": "medium_fast"
+ },
+ "135": {
+  "name": "Jolteon",
+  "types_gen1": [
+   "Electric"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 65,
+   "def": 60,
+   "spc": 130,
+   "spe": 110
+  },
+  "catch": 45,
+  "base_exp": 197,
+  "group": "medium_fast"
+ },
+ "136": {
+  "name": "Flareon",
+  "types_gen1": [
+   "Fire"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 130,
+   "def": 60,
+   "spc": 65,
+   "spe": 110
+  },
+  "catch": 45,
+  "base_exp": 198,
+  "group": "medium_fast"
+ },
+ "137": {
+  "name": "Porygon",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 65,
+   "atk": 60,
+   "def": 70,
+   "spc": 40,
+   "spe": 75
+  },
+  "catch": 45,
+  "base_exp": 130,
+  "group": "medium_fast"
+ },
+ "138": {
+  "name": "Omanyte",
+  "types_gen1": [
+   "Rock",
+   "Water"
+  ],
+  "gen1": {
+   "hp": 35,
+   "atk": 40,
+   "def": 100,
+   "spc": 35,
+   "spe": 90
+  },
+  "catch": 45,
+  "base_exp": 120,
+  "group": "medium_fast"
+ },
+ "139": {
+  "name": "Omastar",
+  "types_gen1": [
+   "Rock",
+   "Water"
+  ],
+  "gen1": {
+   "hp": 70,
+   "atk": 60,
+   "def": 125,
+   "spc": 55,
+   "spe": 115
+  },
+  "catch": 45,
+  "base_exp": 199,
+  "group": "medium_fast"
+ },
+ "140": {
+  "name": "Kabuto",
+  "types_gen1": [
+   "Rock",
+   "Water"
+  ],
+  "gen1": {
+   "hp": 30,
+   "atk": 80,
+   "def": 90,
+   "spc": 55,
+   "spe": 45
+  },
+  "catch": 45,
+  "base_exp": 119,
+  "group": "medium_fast"
+ },
+ "141": {
+  "name": "Kabutops",
+  "types_gen1": [
+   "Rock",
+   "Water"
+  ],
+  "gen1": {
+   "hp": 60,
+   "atk": 115,
+   "def": 105,
+   "spc": 80,
+   "spe": 70
+  },
+  "catch": 45,
+  "base_exp": 201,
+  "group": "medium_fast"
+ },
+ "142": {
+  "name": "Aerodactyl",
+  "types_gen1": [
+   "Rock",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 80,
+   "atk": 105,
+   "def": 65,
+   "spc": 130,
+   "spe": 60
+  },
+  "catch": 45,
+  "base_exp": 202,
+  "group": "slow"
+ },
+ "143": {
+  "name": "Snorlax",
+  "types_gen1": [
+   "Normal"
+  ],
+  "gen1": {
+   "hp": 160,
+   "atk": 110,
+   "def": 65,
+   "spc": 30,
+   "spe": 65
+  },
+  "catch": 25,
+  "base_exp": 154,
+  "group": "slow"
+ },
+ "144": {
+  "name": "Articuno",
+  "types_gen1": [
+   "Ice",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 90,
+   "atk": 85,
+   "def": 100,
+   "spc": 85,
+   "spe": 125
+  },
+  "catch": 3,
+  "base_exp": 215,
+  "group": "slow"
+ },
+ "145": {
+  "name": "Zapdos",
+  "types_gen1": [
+   "Electric",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 90,
+   "atk": 90,
+   "def": 85,
+   "spc": 100,
+   "spe": 125
+  },
+  "catch": 3,
+  "base_exp": 216,
+  "group": "slow"
+ },
+ "146": {
+  "name": "Moltres",
+  "types_gen1": [
+   "Fire",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 90,
+   "atk": 100,
+   "def": 90,
+   "spc": 90,
+   "spe": 125
+  },
+  "catch": 3,
+  "base_exp": 217,
+  "group": "slow"
+ },
+ "147": {
+  "name": "Dratini",
+  "types_gen1": [
+   "Dragon"
+  ],
+  "gen1": {
+   "hp": 41,
+   "atk": 64,
+   "def": 45,
+   "spc": 50,
+   "spe": 50
+  },
+  "catch": 45,
+  "base_exp": 67,
+  "group": "slow"
+ },
+ "148": {
+  "name": "Dragonair",
+  "types_gen1": [
+   "Dragon"
+  ],
+  "gen1": {
+   "hp": 61,
+   "atk": 84,
+   "def": 65,
+   "spc": 70,
+   "spe": 70
+  },
+  "catch": 45,
+  "base_exp": 144,
+  "group": "slow"
+ },
+ "149": {
+  "name": "Dragonite",
+  "types_gen1": [
+   "Dragon",
+   "Flying"
+  ],
+  "gen1": {
+   "hp": 91,
+   "atk": 134,
+   "def": 95,
+   "spc": 80,
+   "spe": 100
+  },
+  "catch": 45,
+  "base_exp": 218,
+  "group": "slow"
+ },
+ "150": {
+  "name": "Mewtwo",
+  "types_gen1": [
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 106,
+   "atk": 110,
+   "def": 90,
+   "spc": 130,
+   "spe": 154
+  },
+  "catch": 3,
+  "base_exp": 220,
+  "group": "slow"
+ },
+ "151": {
+  "name": "Mew",
+  "types_gen1": [
+   "Psychic"
+  ],
+  "gen1": {
+   "hp": 100,
+   "atk": 100,
+   "def": 100,
+   "spc": 100,
+   "spe": 100
+  },
+  "catch": 45,
+  "base_exp": 64,
+  "group": "medium_slow"
+ }
+}

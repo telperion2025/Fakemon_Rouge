@@ -1,0 +1,146 @@
+{
+ "id": "cerulean_gym",
+ "name": "CERULEAN GYM",
+ "tileset": "interior",
+ "width": 14,
+ "height": 10,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs",
+  "~": "overworld:water1",
+  "k": "overworld:pokeball"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWWWWWW",
+   "W,,,,,,,,,,,,W",
+   "W,~~~,cc,~~~,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "Wk,,,,cc,,,,,W",
+   "WWWWWWccWWWWWW"
+  ],
+  "objects": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ],
+  "overlay": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ]
+ },
+ "warps": [
+  {
+   "x": 6,
+   "y": 9,
+   "to": "cerulean_city",
+   "x2": 11,
+   "y2": 8,
+   "dir": "N"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "to": "cerulean_city",
+   "x2": 12,
+   "y2": 8,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "misty",
+   "sprite": "gym_leader_misty",
+   "x": 6,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "misty",
+   "flag": "misty_done",
+   "script": [
+    [
+     "battle",
+     "misty",
+     "misty_defeated"
+    ],
+    [
+     "give_badge",
+     "cascade"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "give_item",
+     "tm11",
+     1
+    ],
+    [
+     "set_flag",
+     "misty_defeated"
+    ],
+    [
+     "text",
+     "MISTY: You earned the CASCADE BADGE! Take TM11 - BUBBLEBEAM!"
+    ]
+   ]
+  },
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 11,
+   "y": 8,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "GYM GUIDE: WATER beats FIRE and ROCK! Watch out for my friend's STARMIE!"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "x": 1,
+   "y": 8,
+   "item": "tm11",
+   "count": 1,
+   "flag": "gym_tm11",
+   "cond_flag": "misty_defeated"
+  }
+ ],
+ "events": []
+}

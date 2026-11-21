@@ -1,0 +1,183 @@
+{
+ "id": "pallet_town",
+ "name": "PALLET TOWN",
+ "tileset": "overworld",
+ "width": 20,
+ "height": 18,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball",
+  "W": "town:wall",
+  "H": "town:house_wall",
+  "R": "town:roof",
+  "D": "town:roof_ridge",
+  "O": "town:window",
+  "d": "town:door",
+  "M": "town:mart_sign",
+  "C": "town:center_sign",
+  "Y": "town:gym_sign"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttppttttttttt",
+   "t.DDDDD..pDDDDDDDDDD",
+   "t.RRRRR.npRRRRRRRRRR",
+   "t.RRRRR..pRRRRRRRRRR",
+   "t.HHOHH..pHOHOHHHOHH",
+   "t.HHdHH.kpHHdHHHHdHH",
+   "t.pppppppppppppppp.t",
+   "t.......n..........t",
+   "tf...fG......f....ft",
+   "t.Gf...G....G...G..t",
+   "t...............f..t",
+   "t....G.............t",
+   "tf....f....G...G...t",
+   "t..............f...t",
+   "t..Gf..............t",
+   "t................fGt",
+   "t.f....G...f.f.....t",
+   "tttttttttttttGfttttt"
+  ],
+  "objects": [
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "...................."
+  ],
+  "overlay": [
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "...................."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 5,
+   "to": "player_house",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "to": "rival_house",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 12,
+   "y": 5,
+   "to": "oak_lab",
+   "x2": 5,
+   "y2": 7,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "daisy",
+   "sprite": "girl_twin",
+   "x": 5,
+   "y": 9,
+   "dir": "S",
+   "type": "wander"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 0,
+   "slots": []
+  }
+ },
+ "items": [],
+ "events": [
+  {
+   "id": "sign_town",
+   "x": 8,
+   "y": 7,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "{sign:pallet:0}"
+    ]
+   ]
+  },
+  {
+   "id": "sign_route",
+   "x": 8,
+   "y": 2,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "{sign:route1:0}"
+    ],
+    [
+     "text",
+     "{sign:route1:1}"
+    ]
+   ]
+  },
+  {
+   "id": "lab_sign",
+   "x": 8,
+   "y": 5,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "OAK'S LAB"
+    ]
+   ]
+  }
+ ]
+}

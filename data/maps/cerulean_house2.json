@@ -1,0 +1,107 @@
+{
+ "id": "cerulean_house2",
+ "name": "CERULEAN HOUSE",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "WEEE...V.W",
+   "WEEEKKKK.W",
+   "W........W",
+   "W.TTTTTT.W",
+   "W.TTTTTT.W",
+   "W........W",
+   "W........W",
+   "WWWWmmWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "cerulean_city",
+   "x2": 18,
+   "y2": 17,
+   "dir": "N"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "cerulean_city",
+   "x2": 18,
+   "y2": 17,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "rocket_guy",
+   "sprite": "rocker",
+   "x": 6,
+   "y": 3,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "Psst! I'm not supposed to be here! Take this TM28 - DIG!"
+    ]
+   ]
+  },
+  {
+   "id": "lass2",
+   "sprite": "lass",
+   "x": 2,
+   "y": 5,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "My boyfriend gave me a BICYCLE... he says CERULEAN has a bike shop!"
+    ]
+   ]
+  }
+ ],
+ "events": []
+}

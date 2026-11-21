@@ -1,0 +1,59 @@
+{
+ "tile_size": 16,
+ "tiles": {
+  "bed": 0,
+  "bookshelf": 1,
+  "carpet": 2,
+  "counter": 3,
+  "door_mat": 4,
+  "mart_shelf": 5,
+  "pc": 6,
+  "plant": 7,
+  "stairs": 8,
+  "table": 9,
+  "tile_floor": 10,
+  "tv": 11,
+  "wall": 12,
+  "wood_floor": 13
+ },
+ "props": {
+  "wood_floor": {},
+  "tile_floor": {},
+  "carpet": {},
+  "door_mat": {},
+  "wall": {
+   "solid": true
+  },
+  "bookshelf": {
+   "solid": true,
+   "sign": true
+  },
+  "table": {
+   "solid": true
+  },
+  "pc": {
+   "solid": true,
+   "pc": true
+  },
+  "tv": {
+   "solid": true,
+   "sign": true
+  },
+  "bed": {
+   "solid": true
+  },
+  "plant": {
+   "solid": true
+  },
+  "counter": {
+   "solid": true,
+   "counter": true
+  },
+  "mart_shelf": {
+   "solid": true
+  },
+  "stairs": {
+   "stairs": true
+  }
+ }
+}

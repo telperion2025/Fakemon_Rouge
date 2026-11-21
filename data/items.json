@@ -1,0 +1,1225 @@
+{
+ "potion": {
+  "name": "Potion",
+  "pocket": "items",
+  "price": 300,
+  "sell": 150,
+  "desc": "Restores 20 HP.",
+  "heal_hp": 20,
+  "usable_battle": true,
+  "usable_field": true
+ },
+ "super_potion": {
+  "name": "Super Potion",
+  "pocket": "items",
+  "price": 700,
+  "sell": 350,
+  "desc": "Restores 50 HP.",
+  "heal_hp": 50,
+  "usable_battle": true,
+  "usable_field": true
+ },
+ "hyper_potion": {
+  "name": "Hyper Potion",
+  "pocket": "items",
+  "price": 1500,
+  "sell": 750,
+  "desc": "Restores 200 HP.",
+  "heal_hp": 200,
+  "usable_battle": true,
+  "usable_field": true
+ },
+ "max_potion": {
+  "name": "Max Potion",
+  "pocket": "items",
+  "price": 2500,
+  "sell": 1250,
+  "desc": "Restores all HP.",
+  "heal_hp": "full",
+  "usable_battle": true,
+  "usable_field": true
+ },
+ "full_restore": {
+  "name": "Full Restore",
+  "pocket": "items",
+  "price": 3000,
+  "sell": 1500,
+  "desc": "Restores all HP and cures status.",
+  "heal_hp": "full",
+  "heal_status": true,
+  "usable_battle": true,
+  "usable_field": true
+ },
+ "fresh_water": {
+  "name": "Fresh Water",
+  "pocket": "items",
+  "price": 200,
+  "sell": 100,
+  "desc": "Restores 50 HP.",
+  "heal_hp": 50,
+  "usable_battle": true,
+  "usable_field": true
+ },
+ "soda_pop": {
+  "name": "Soda Pop",
+  "pocket": "items",
+  "price": 300,
+  "sell": 150,
+  "desc": "Restores 60 HP.",
+  "heal_hp": 60,
+  "usable_battle": true,
+  "usable_field": true
+ },
+ "lemonade": {
+  "name": "Lemonade",
+  "pocket": "items",
+  "price": 350,
+  "sell": 175,
+  "desc": "Restores 80 HP.",
+  "heal_hp": 80,
+  "usable_battle": true,
+  "usable_field": true
+ },
+ "ether": {
+  "name": "Ether",
+  "pocket": "items",
+  "price": 0,
+  "sell": 0,
+  "desc": "Restores 10 PP to one move.",
+  "pp": 10,
+  "usable_field": true
+ },
+ "max_ether": {
+  "name": "Max Ether",
+  "pocket": "items",
+  "price": 0,
+  "sell": 0,
+  "desc": "Restores all PP to one move.",
+  "pp": "full",
+  "usable_field": true
+ },
+ "elixer": {
+  "name": "Elixer",
+  "pocket": "items",
+  "price": 0,
+  "sell": 0,
+  "desc": "Restores 10 PP to all moves.",
+  "pp": 10,
+  "pp_all": true,
+  "usable_field": true
+ },
+ "max_elixer": {
+  "name": "Max Elixer",
+  "pocket": "items",
+  "price": 0,
+  "sell": 0,
+  "desc": "Restores all PP to all moves.",
+  "pp": "full",
+  "pp_all": true,
+  "usable_field": true
+ },
+ "revive": {
+  "name": "Revive",
+  "pocket": "items",
+  "price": 1500,
+  "sell": 750,
+  "desc": "Revives with half HP.",
+  "revive": 0.5,
+  "usable_field": true
+ },
+ "max_revive": {
+  "name": "Max Revive",
+  "pocket": "items",
+  "price": 0,
+  "sell": 2000,
+  "desc": "Revives with full HP.",
+  "revive": 1.0,
+  "usable_field": true
+ },
+ "antidote": {
+  "name": "Antidote",
+  "pocket": "items",
+  "price": 100,
+  "sell": 50,
+  "desc": "Cures poison.",
+  "cure": "psn",
+  "usable_field": true
+ },
+ "burn_heal": {
+  "name": "Burn Heal",
+  "pocket": "items",
+  "price": 250,
+  "sell": 125,
+  "desc": "Cures burn.",
+  "cure": "brn",
+  "usable_field": true
+ },
+ "ice_heal": {
+  "name": "Ice Heal",
+  "pocket": "items",
+  "price": 250,
+  "sell": 125,
+  "desc": "Cures freeze.",
+  "cure": "frz",
+  "usable_field": true
+ },
+ "awakening": {
+  "name": "Awakening",
+  "pocket": "items",
+  "price": 200,
+  "sell": 100,
+  "desc": "Cures sleep.",
+  "cure": "slp",
+  "usable_field": true
+ },
+ "parlyz_heal": {
+  "name": "Parlyz Heal",
+  "pocket": "items",
+  "price": 200,
+  "sell": 100,
+  "desc": "Cures paralysis.",
+  "cure": "par",
+  "usable_field": true
+ },
+ "full_heal": {
+  "name": "Full Heal",
+  "pocket": "items",
+  "price": 600,
+  "sell": 300,
+  "desc": "Cures any status.",
+  "heal_status": true,
+  "usable_field": true
+ },
+ "hp_up": {
+  "name": "HP Up",
+  "pocket": "items",
+  "price": 9800,
+  "sell": 4900,
+  "desc": "Raises HP EVs.",
+  "vitamin": "hp",
+  "usable_field": true
+ },
+ "protein": {
+  "name": "Protein",
+  "pocket": "items",
+  "price": 9800,
+  "sell": 4900,
+  "desc": "Raises Attack EVs.",
+  "vitamin": "atk",
+  "usable_field": true
+ },
+ "iron": {
+  "name": "Iron",
+  "pocket": "items",
+  "price": 9800,
+  "sell": 4900,
+  "desc": "Raises Defense EVs.",
+  "vitamin": "def",
+  "usable_field": true
+ },
+ "carbos": {
+  "name": "Carbos",
+  "pocket": "items",
+  "price": 9800,
+  "sell": 4900,
+  "desc": "Raises Speed EVs.",
+  "vitamin": "spe",
+  "usable_field": true
+ },
+ "calcium": {
+  "name": "Calcium",
+  "pocket": "items",
+  "price": 9800,
+  "sell": 4900,
+  "desc": "Raises Special EVs.",
+  "vitamin": "spa",
+  "usable_field": true
+ },
+ "rare_candy": {
+  "name": "Rare Candy",
+  "pocket": "items",
+  "price": 0,
+  "sell": 2400,
+  "desc": "Raises level by 1.",
+  "rare_candy": true,
+  "usable_field": true
+ },
+ "pp_up": {
+  "name": "PP Up",
+  "pocket": "items",
+  "price": 0,
+  "sell": 0,
+  "desc": "Raises a move's max PP.",
+  "pp_up": true,
+  "usable_field": true
+ },
+ "poke_ball": {
+  "name": "Fake Ball",
+  "pocket": "balls",
+  "price": 200,
+  "sell": 100,
+  "desc": "A ball for catching wild Fakemon.",
+  "ball": 1.0,
+  "usable_battle": true
+ },
+ "great_ball": {
+  "name": "Great Ball",
+  "pocket": "balls",
+  "price": 600,
+  "sell": 300,
+  "desc": "A better ball.",
+  "ball": 1.5,
+  "usable_battle": true
+ },
+ "ultra_ball": {
+  "name": "Ultra Ball",
+  "pocket": "balls",
+  "price": 1200,
+  "sell": 600,
+  "desc": "An even better ball.",
+  "ball": 2.0,
+  "usable_battle": true
+ },
+ "safari_ball": {
+  "name": "Safari Ball",
+  "pocket": "balls",
+  "price": 0,
+  "sell": 0,
+  "desc": "A ball for the Safari Zone.",
+  "ball": 1.5,
+  "usable_battle": true
+ },
+ "master_ball": {
+  "name": "Master Ball",
+  "pocket": "balls",
+  "price": 0,
+  "sell": 10,
+  "desc": "Never fails.",
+  "ball": 255,
+  "usable_battle": true
+ },
+ "x_accuracy": {
+  "name": "X Accuracy",
+  "pocket": "items",
+  "price": 950,
+  "sell": 475,
+  "desc": "Moves always hit this turn.",
+  "battle_acc": true,
+  "usable_battle": true
+ },
+ "guard_spec": {
+  "name": "Guard Spec.",
+  "pocket": "items",
+  "price": 700,
+  "sell": 350,
+  "desc": "Blocks stat drops.",
+  "battle_guard": true,
+  "usable_battle": true
+ },
+ "dire_hit": {
+  "name": "Dire Hit",
+  "pocket": "items",
+  "price": 650,
+  "sell": 325,
+  "desc": "Raises crit ratio.",
+  "battle_crit": true,
+  "usable_battle": true
+ },
+ "x_attack": {
+  "name": "X Attack",
+  "pocket": "items",
+  "price": 500,
+  "sell": 250,
+  "desc": "Raises Attack 1 stage.",
+  "battle_stat": {
+   "atk": 1
+  },
+  "usable_battle": true
+ },
+ "x_defend": {
+  "name": "X Defend",
+  "pocket": "items",
+  "price": 550,
+  "sell": 275,
+  "desc": "Raises Defense 1 stage.",
+  "battle_stat": {
+   "def": 1
+  },
+  "usable_battle": true
+ },
+ "x_speed": {
+  "name": "X Speed",
+  "pocket": "items",
+  "price": 350,
+  "sell": 175,
+  "desc": "Raises Speed 1 stage.",
+  "battle_stat": {
+   "spe": 1
+  },
+  "usable_battle": true
+ },
+ "x_special": {
+  "name": "X Special",
+  "pocket": "items",
+  "price": 350,
+  "sell": 175,
+  "desc": "Raises Special 1 stage.",
+  "battle_stat": {
+   "spa": 1,
+   "spd": 1
+  },
+  "usable_battle": true
+ },
+ "repel": {
+  "name": "Repel",
+  "pocket": "items",
+  "price": 350,
+  "sell": 175,
+  "desc": "Repels weak wild Fakemon for 100 steps.",
+  "repel": 100
+ },
+ "super_repel": {
+  "name": "Super Repel",
+  "pocket": "items",
+  "price": 500,
+  "sell": 250,
+  "desc": "Repels for 200 steps.",
+  "repel": 200
+ },
+ "max_repel": {
+  "name": "Max Repel",
+  "pocket": "items",
+  "price": 700,
+  "sell": 350,
+  "desc": "Repels for 250 steps.",
+  "repel": 250
+ },
+ "escape_rope": {
+  "name": "Escape Rope",
+  "pocket": "items",
+  "price": 550,
+  "sell": 275,
+  "desc": "Warps to the last Center used.",
+  "escape_rope": true,
+  "usable_field": true
+ },
+ "nugget": {
+  "name": "Nugget",
+  "pocket": "items",
+  "price": 0,
+  "sell": 5000,
+  "desc": "Sell for a high price."
+ },
+ "poke_doll": {
+  "name": "Fake Doll",
+  "pocket": "items",
+  "price": 1000,
+  "sell": 500,
+  "desc": "Flee from any wild battle.",
+  "flee": true,
+  "usable_battle": true
+ },
+ "moon_stone": {
+  "name": "Moon Stone",
+  "pocket": "items",
+  "price": 0,
+  "sell": 10,
+  "desc": "Evolves certain Fakemon.",
+  "stone": "moonstone",
+  "usable_field": true
+ },
+ "fire_stone": {
+  "name": "Fire Stone",
+  "pocket": "items",
+  "price": 2100,
+  "sell": 1050,
+  "desc": "Evolves certain Fakemon.",
+  "stone": "firestone",
+  "usable_field": true
+ },
+ "thunderstone": {
+  "name": "Thunderstone",
+  "pocket": "items",
+  "price": 2100,
+  "sell": 1050,
+  "desc": "Evolves certain Fakemon.",
+  "stone": "thunderstone",
+  "usable_field": true
+ },
+ "water_stone": {
+  "name": "Water Stone",
+  "pocket": "items",
+  "price": 2100,
+  "sell": 1050,
+  "desc": "Evolves certain Fakemon.",
+  "stone": "waterstone",
+  "usable_field": true
+ },
+ "leaf_stone": {
+  "name": "Leaf Stone",
+  "pocket": "items",
+  "price": 2100,
+  "sell": 1050,
+  "desc": "Evolves certain Fakemon.",
+  "stone": "leafstone",
+  "usable_field": true
+ },
+ "exp_all": {
+  "name": "Exp. All",
+  "pocket": "items",
+  "price": 0,
+  "sell": 10,
+  "desc": "Shares EXP with the party.",
+  "exp_all": true
+ },
+ "bicycle": {
+  "name": "Bicycle",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Travel fast; access Cycling Road.",
+  "bicycle": true
+ },
+ "bike_voucher": {
+  "name": "Bike Voucher",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Trade for a Bicycle."
+ },
+ "card_key": {
+  "name": "Card Key",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Opens Silph Co. gates."
+ },
+ "coin_case": {
+  "name": "Coin Case",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Holds Game Corner coins."
+ },
+ "gold_teeth": {
+  "name": "Gold Teeth",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Return to the Safari Zone warden."
+ },
+ "itemfinder": {
+  "name": "Itemfinder",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Detects hidden items.",
+  "itemfinder": true,
+  "usable_field": true
+ },
+ "lift_key": {
+  "name": "Lift Key",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Opens Rocket Hideout gates."
+ },
+ "oaks_parcel": {
+  "name": "Oak's Parcel",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Deliver to Professor Oak."
+ },
+ "poke_flute": {
+  "name": "Fake Flute",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Wakes sleeping Fakemon.",
+  "flute": true,
+  "usable_field": true
+ },
+ "ss_ticket": {
+  "name": "S.S. Ticket",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Board the S.S. Anne."
+ },
+ "secret_key": {
+  "name": "Secret Key",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Opens the Cinnabar Gym."
+ },
+ "silph_scope": {
+  "name": "Silph Scope",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Reveals ghosts."
+ },
+ "town_map": {
+  "name": "Town Map",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Map of the Kanto region.",
+  "usable_field": true
+ },
+ "old_rod": {
+  "name": "Old Rod",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Fish for Magikarp.",
+  "rod": "old",
+  "usable_field": true
+ },
+ "good_rod": {
+  "name": "Good Rod",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Fish for better Fakemon.",
+  "rod": "good",
+  "usable_field": true
+ },
+ "super_rod": {
+  "name": "Super Rod",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Fish for the best Fakemon.",
+  "rod": "super",
+  "usable_field": true
+ },
+ "dome_fossil": {
+  "name": "Dome Fossil",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Revives Kabuto."
+ },
+ "helix_fossil": {
+  "name": "Helix Fossil",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Revives Omanyte."
+ },
+ "old_amber": {
+  "name": "Old Amber",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Revives Aerodactyl."
+ },
+ "tm01": {
+  "name": "TM01 Mega Punch",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Mega Punch.",
+  "tm": "TM01",
+  "move": "Mega Punch",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm02": {
+  "name": "TM02 Razor Wind",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Razor Wind.",
+  "tm": "TM02",
+  "move": "Razor Wind",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm03": {
+  "name": "TM03 Swords Dance",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Swords Dance.",
+  "tm": "TM03",
+  "move": "Swords Dance",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm04": {
+  "name": "TM04 Whirlwind",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Whirlwind.",
+  "tm": "TM04",
+  "move": "Whirlwind",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm05": {
+  "name": "TM05 Mega Kick",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Mega Kick.",
+  "tm": "TM05",
+  "move": "Mega Kick",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm06": {
+  "name": "TM06 Toxic",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Toxic.",
+  "tm": "TM06",
+  "move": "Toxic",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm07": {
+  "name": "TM07 Horn Drill",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Horn Drill.",
+  "tm": "TM07",
+  "move": "Horn Drill",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm08": {
+  "name": "TM08 Body Slam",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Body Slam.",
+  "tm": "TM08",
+  "move": "Body Slam",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm09": {
+  "name": "TM09 Take Down",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Take Down.",
+  "tm": "TM09",
+  "move": "Take Down",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm10": {
+  "name": "TM10 Double-Edge",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Double-Edge.",
+  "tm": "TM10",
+  "move": "Double-Edge",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm11": {
+  "name": "TM11 BubbleBeam",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches BubbleBeam.",
+  "tm": "TM11",
+  "move": "BubbleBeam",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm12": {
+  "name": "TM12 Water Gun",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Water Gun.",
+  "tm": "TM12",
+  "move": "Water Gun",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm13": {
+  "name": "TM13 Ice Beam",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Ice Beam.",
+  "tm": "TM13",
+  "move": "Ice Beam",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm14": {
+  "name": "TM14 Blizzard",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Blizzard.",
+  "tm": "TM14",
+  "move": "Blizzard",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm15": {
+  "name": "TM15 Hyper Beam",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Hyper Beam.",
+  "tm": "TM15",
+  "move": "Hyper Beam",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm16": {
+  "name": "TM16 Pay Day",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Pay Day.",
+  "tm": "TM16",
+  "move": "Pay Day",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm17": {
+  "name": "TM17 Submission",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Submission.",
+  "tm": "TM17",
+  "move": "Submission",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm18": {
+  "name": "TM18 Counter",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Counter.",
+  "tm": "TM18",
+  "move": "Counter",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm19": {
+  "name": "TM19 Seismic Toss",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Seismic Toss.",
+  "tm": "TM19",
+  "move": "Seismic Toss",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm20": {
+  "name": "TM20 Rage",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Rage.",
+  "tm": "TM20",
+  "move": "Rage",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm21": {
+  "name": "TM21 Mega Drain",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Mega Drain.",
+  "tm": "TM21",
+  "move": "Mega Drain",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm22": {
+  "name": "TM22 SolarBeam",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches SolarBeam.",
+  "tm": "TM22",
+  "move": "SolarBeam",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm23": {
+  "name": "TM23 Dragon Rage",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Dragon Rage.",
+  "tm": "TM23",
+  "move": "Dragon Rage",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm24": {
+  "name": "TM24 Thunderbolt",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Thunderbolt.",
+  "tm": "TM24",
+  "move": "Thunderbolt",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm25": {
+  "name": "TM25 Thunder",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Thunder.",
+  "tm": "TM25",
+  "move": "Thunder",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm26": {
+  "name": "TM26 Earthquake",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Earthquake.",
+  "tm": "TM26",
+  "move": "Earthquake",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm27": {
+  "name": "TM27 Fissure",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Fissure.",
+  "tm": "TM27",
+  "move": "Fissure",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm28": {
+  "name": "TM28 Dig",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Dig.",
+  "tm": "TM28",
+  "move": "Dig",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm29": {
+  "name": "TM29 Psychic",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Psychic.",
+  "tm": "TM29",
+  "move": "Psychic",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm30": {
+  "name": "TM30 Teleport",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Teleport.",
+  "tm": "TM30",
+  "move": "Teleport",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm31": {
+  "name": "TM31 Mimic",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Mimic.",
+  "tm": "TM31",
+  "move": "Mimic",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm32": {
+  "name": "TM32 Double Team",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Double Team.",
+  "tm": "TM32",
+  "move": "Double Team",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm33": {
+  "name": "TM33 Reflect",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Reflect.",
+  "tm": "TM33",
+  "move": "Reflect",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm34": {
+  "name": "TM34 Bide",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Bide.",
+  "tm": "TM34",
+  "move": "Bide",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm35": {
+  "name": "TM35 Metronome",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Metronome.",
+  "tm": "TM35",
+  "move": "Metronome",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm36": {
+  "name": "TM36 Selfdestruct",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Selfdestruct.",
+  "tm": "TM36",
+  "move": "Selfdestruct",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm37": {
+  "name": "TM37 Egg Bomb",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Egg Bomb.",
+  "tm": "TM37",
+  "move": "Egg Bomb",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm38": {
+  "name": "TM38 Fire Blast",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Fire Blast.",
+  "tm": "TM38",
+  "move": "Fire Blast",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm39": {
+  "name": "TM39 Swift",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Swift.",
+  "tm": "TM39",
+  "move": "Swift",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm40": {
+  "name": "TM40 Skull Bash",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Skull Bash.",
+  "tm": "TM40",
+  "move": "Skull Bash",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm41": {
+  "name": "TM41 Softboiled",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Softboiled.",
+  "tm": "TM41",
+  "move": "Softboiled",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm42": {
+  "name": "TM42 Dream Eater",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Dream Eater.",
+  "tm": "TM42",
+  "move": "Dream Eater",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm43": {
+  "name": "TM43 Sky Attack",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Sky Attack.",
+  "tm": "TM43",
+  "move": "Sky Attack",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm44": {
+  "name": "TM44 Rest",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Rest.",
+  "tm": "TM44",
+  "move": "Rest",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm45": {
+  "name": "TM45 Thunder Wave",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Thunder Wave.",
+  "tm": "TM45",
+  "move": "Thunder Wave",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm46": {
+  "name": "TM46 Psywave",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Psywave.",
+  "tm": "TM46",
+  "move": "Psywave",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm47": {
+  "name": "TM47 Explosion",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Explosion.",
+  "tm": "TM47",
+  "move": "Explosion",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm48": {
+  "name": "TM48 Rock Slide",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Rock Slide.",
+  "tm": "TM48",
+  "move": "Rock Slide",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm49": {
+  "name": "TM49 Tri Attack",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Tri Attack.",
+  "tm": "TM49",
+  "move": "Tri Attack",
+  "hm": false,
+  "usable_field": false
+ },
+ "tm50": {
+  "name": "TM50 Substitute",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 10,
+  "desc": "Teaches Substitute.",
+  "tm": "TM50",
+  "move": "Substitute",
+  "hm": false,
+  "usable_field": false
+ },
+ "hm01": {
+  "name": "HM01 Cut",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 0,
+  "desc": "Teaches Cut.",
+  "tm": "HM01",
+  "move": "Cut",
+  "hm": true,
+  "usable_field": true
+ },
+ "hm02": {
+  "name": "HM02 Fly",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 0,
+  "desc": "Teaches Fly.",
+  "tm": "HM02",
+  "move": "Fly",
+  "hm": true,
+  "usable_field": true
+ },
+ "hm03": {
+  "name": "HM03 Surf",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 0,
+  "desc": "Teaches Surf.",
+  "tm": "HM03",
+  "move": "Surf",
+  "hm": true,
+  "usable_field": true
+ },
+ "hm04": {
+  "name": "HM04 Strength",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 0,
+  "desc": "Teaches Strength.",
+  "tm": "HM04",
+  "move": "Strength",
+  "hm": true,
+  "usable_field": true
+ },
+ "hm05": {
+  "name": "HM05 Flash",
+  "pocket": "tms",
+  "price": 0,
+  "sell": 0,
+  "desc": "Teaches Flash.",
+  "tm": "HM05",
+  "move": "Flash",
+  "hm": true,
+  "usable_field": true
+ }
+}

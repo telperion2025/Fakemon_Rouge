@@ -1,0 +1,186 @@
+"""Stack-based event script interpreter (doc 4.4). Ops:
+text, menu, give_item, take_item, give_mon, set_flag, clear_flag, if_flag,
+if_not_flag, set_var, warp, battle, battle_dynamic, move_npc, heal, sound,
+music, give_badge, mart, pc, choice_starter, autosave, end."""
+from battle.pokemon import Pokemon
+
+class ScriptRunner:
+    def __init__(self, game, scene, script, on_done=None, vars=None):
+        self.game = game
+        self.scene = scene
+        self.queue = list(script)
+        self.vars = vars or {}
+        self.on_done = on_done
+        self.waiting = False
+        self.done = False
+
+    def start(self):
+        self._advance()
+
+    def resume(self):
+        if self.waiting:
+            self.waiting = False
+            self._advance()
+
+    def _tokens(self):
+        st = self.game.state
+        t = {'player': st.name, 'rival': st.rival_name, 'mon': self.vars.get('mon', ''),
+             'money': st.money}
+        return t
+
+    def _advance(self):
+        st = self.game.state
+        while self.queue:
+            op = self.queue.pop(0)
+            name = op[0]
+            if name == 'end':
+                self.queue.clear()
+                break
+            elif name == 'text':
+                self._block_text(op[1])
+                return
+            elif name == 'menu':
+                self._block_menu(op[1], op[2])
+                return
+            elif name == 'if_flag':
+                branch = op[2] if op[1] in st.flags else op[3]
+                self.queue = list(branch) + self.queue
+            elif name == 'if_not_flag':
+                branch = op[2] if op[1] not in st.flags else op[3]
+                self.queue = list(branch) + self.queue
+            elif name == 'set_flag':
+                st.flags[op[1]] = True
+            elif name == 'clear_flag':
+                st.flags.pop(op[1], None)
+            elif name == 'set_var':
+                self.vars[op[1]] = op[2]
+            elif name == 'give_item':
+                ok = st.add_item(op[1], op[2] if len(op) > 2 else 1)
+                self.vars['bag_full'] = not ok
+                if ok:
+                    self.game.audio.play_sfx('item')
+            elif name == 'take_item':
+                st.remove_item(op[1], op[2] if len(op) > 2 else 1)
+            elif name == 'give_mon':
+                dex, level = op[1], op[2]
+                mon = Pokemon(dex, level, ot=st.name, trainer_id=st.flags.get('_pid', 0))
+                where = st.add_mon(mon)
+                self.vars['mon'] = mon.name
+                st.pokedex_seen.add(dex)
+                st.pokedex_caught.add(dex)
+                self.vars['got_where'] = where
+                self.game.audio.play_sfx('caught')
+            elif name == 'warp':
+                self.scene.warp_to(op[1], op[2], op[3], op[4] if len(op) > 4 else 'S')
+                return  # map change rebuilds the scene; runner is dropped
+            elif name == 'battle':
+                self._block_battle(op[1], op[2] if len(op) > 2 else None, dynamic=False)
+                return
+            elif name == 'battle_dynamic':
+                self._block_battle(op[1], op[2] if len(op) > 2 else None, dynamic=True)
+                return
+            elif name == 'move_npc':
+                npc = self.scene.npcs.get(op[1])
+                if npc:
+                    npc.move_to(op[2], op[3], op[4] if len(op) > 4 else None)
+            elif name == 'heal':
+                st.heal_party()
+            elif name == 'sound':
+                self.game.audio.play_sfx(op[1])
+            elif name == 'music':
+                self.game.audio.play_music(op[1])
+            elif name == 'give_badge':
+                if op[1] not in st.badges:
+                    st.badges.append(op[1])
+            elif name == 'mart':
+                self._block_mart(op[1])
+                return
+            elif name == 'pc':
+                self._block_pc()
+                return
+            elif name == 'choice_starter':
+                self._choice_starter(op[1])
+                return
+            elif name == 'autosave':
+                from engine import save as save_mod
+                save_mod.save_game(save_mod.AUTOSAVE_FILE, st.serialize())
+            else:
+                raise ValueError('unknown script op: %r' % (op,))
+        if not self.queue:
+            self.done = True
+            if self.on_done:
+                self.on_done()
+
+    # ---- blocking ops ----
+    def _block_text(self, text):
+        from ui.dialogue import DialogueScene
+        self.waiting = True
+        self.game.scenes.push(DialogueScene(self.game, [text], tokens=self._tokens(),
+                                             on_done=self.resume, speed=self.game.state.options['text_speed']))
+
+    def _block_menu(self, options, var):
+        from ui.menu import MenuScene
+        self.waiting = True
+        def on_choice(i):
+            self.vars[var] = i
+            self.resume()
+        self.game.scenes.push(MenuScene(self.game, options, on_choice=on_choice))
+
+    def _block_battle(self, trainer_id, win_flag, dynamic):
+        st = self.game.state
+        if dynamic and trainer_id == 'rival1':
+            starter = self.vars.get('starter_dex', st.rival_starter or 1)
+            counter = {1: 'charmander', 4: 'squirtle', 7: 'bulbasaur'}.get(starter, 'charmander')
+            trainer_id = 'rival1_' + counter
+        self.waiting = True
+        def on_end(won):
+            if won:
+                if win_flag:
+                    st.flags[win_flag] = True
+                if hasattr(self.scene, 'encounters_after_battle'):
+                    self.scene.encounters_after_battle()
+                self.resume()
+            else:
+                self.scene.whiteout()
+        self.game.start_battle(trainer_id=trainer_id, on_end=on_end)
+
+    def _block_mart(self, stock):
+        from ui.shop import ShopScene
+        self.waiting = True
+        self.game.scenes.push(ShopScene(self.game, stock, on_done=self.resume))
+
+    def _block_pc(self):
+        from ui.pc import PCScene
+        self.waiting = True
+        self.game.scenes.push(PCScene(self.game, on_done=self.resume))
+
+    def _choice_starter(self, dex):
+        st = self.game.state
+        mon = Pokemon(dex, 5, ot=st.name, trainer_id=0)
+        st.add_mon(mon)
+        st.pokedex_seen.add(dex)
+        st.pokedex_caught.add(dex)
+        st.flags['got_starter'] = True
+        st.flags['chose_starter'] = True
+        st.rival_starter = {1: 4, 4: 7, 7: 1}[dex]
+        self.vars['mon'] = mon.name
+        self.vars['starter_dex'] = dex
+        self.game.audio.play_sfx('caught')
+        expanded = [
+            ['text', 'OAK: So! You want the {mon} FAKEMON!'],
+            ['text', '{intro:got_mon}'],
+            ['move_npc', 'rival', 7, 5, 'W'],
+            ['text', '{intro:rival_picks}'],
+            ['battle_dynamic', 'rival1', 'rival1_done'],
+            ['text', '{intro:after_rival}'],
+            ['text', 'OAK: If you want to catch wild FAKEMON, buy FAKE BALLS at the MART! Head to VIRIDIAN CITY, north!'],
+        ]
+        # rival_picks token needs the counter mon name
+        counter = {1: 4, 4: 7, 7: 1}[dex]
+        from data import get_data
+        self.vars['mon'] = get_data().species(counter)['name']
+        expanded[3] = ['text', 'RIVAL: I\'ll take the %s, then! Come on, I\'ll take you on!' % self.vars['mon']]
+        self.vars['mon'] = mon.name
+        expanded[1] = ['text', 'OAK: {player} got the %s!' % mon.name]
+        self.queue = expanded + self.queue
+        self._advance()

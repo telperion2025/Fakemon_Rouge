@@ -1,0 +1,51 @@
+[
+ {
+  "a": "route1",
+  "edge_a": "S",
+  "b": "pallet_town",
+  "edge_b": "N",
+  "offset": 5
+ },
+ {
+  "a": "route1",
+  "edge_a": "N",
+  "b": "viridian_city",
+  "edge_b": "S",
+  "offset": 7
+ },
+ {
+  "a": "route2",
+  "edge_a": "S",
+  "b": "viridian_city",
+  "edge_b": "N",
+  "offset": 6
+ },
+ {
+  "a": "route2",
+  "edge_a": "N",
+  "b": "pewter_city",
+  "edge_b": "S",
+  "offset": 6
+ },
+ {
+  "a": "route3",
+  "edge_a": "W",
+  "b": "pewter_city",
+  "edge_b": "E",
+  "offset": 5
+ },
+ {
+  "a": "route4",
+  "edge_a": "E",
+  "b": "cerulean_city",
+  "edge_b": "W",
+  "offset": 1
+ },
+ {
+  "a": "route24",
+  "edge_a": "S",
+  "b": "cerulean_city",
+  "edge_b": "N",
+  "offset": 6
+ }
+]

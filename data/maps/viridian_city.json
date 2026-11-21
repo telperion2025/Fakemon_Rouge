@@ -1,0 +1,372 @@
+{
+ "id": "viridian_city",
+ "name": "VIRIDIAN CITY",
+ "tileset": "overworld",
+ "width": 24,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball",
+  "W": "town:wall",
+  "H": "town:house_wall",
+  "R": "town:roof",
+  "D": "town:roof_ridge",
+  "O": "town:window",
+  "d": "town:door",
+  "M": "town:mart_sign",
+  "C": "town:center_sign",
+  "Y": "town:gym_sign"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttptttttttttttt",
+   "t..........p...........t",
+   "tf...f...Y.p......f....t",
+   "t........DDDDDD.......ft",
+   "t..DDMDD.RRRRRR.DDCDD..t",
+   "t..RRRRR.RRRRRR.RRRRR..t",
+   "t..RRRRR.HOHHOH.RRRRR..t",
+   "t..HHOHH.HHddHH.HHOHH..t",
+   "t..HHdHHppppppppHHdHH..t",
+   "t..........p...........t",
+   "t.........np...........t",
+   "t...G......p....G......t",
+   "t.fDDDDD...p....DDDDD..t",
+   "t..RRRRR...p..G.RRRRRf.t",
+   "t..RRRRR...p....RRRRR..t",
+   "t..HHOHH...p....HHOHH..t",
+   "tG.HHdHHppppppppHHdHHG.t",
+   "t..........p.n.........t",
+   "t.f.....fG.p...f......ft",
+   "tttttttttttppttttttttttt"
+  ],
+  "objects": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ],
+  "overlay": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ]
+ },
+ "warps": [
+  {
+   "x": 5,
+   "y": 8,
+   "to": "viridian_mart",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "to": "viridian_center",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "to": "viridian_gym_lobby",
+   "x2": 5,
+   "y2": 7,
+   "dir": "S",
+   "event": "gym_door"
+  },
+  {
+   "x": 12,
+   "y": 7,
+   "to": "viridian_gym_lobby",
+   "x2": 6,
+   "y2": 7,
+   "dir": "S",
+   "event": "gym_door"
+  },
+  {
+   "x": 5,
+   "y": 16,
+   "to": "viridian_house",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 18,
+   "y": 16,
+   "to": "viridian_house2",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "old_man",
+   "sprite": "oak",
+   "x": 11,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "script": "old_man"
+  },
+  {
+   "id": "guard",
+   "sprite": "guard",
+   "x": 12,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "cond_flag": "old_man_moved",
+   "script": [
+    [
+     "text",
+     "The path north is clear now. ROUTE 2 awaits!"
+    ]
+   ]
+  },
+  {
+   "id": "lass",
+   "sprite": "lass",
+   "x": 8,
+   "y": 12,
+   "dir": "E",
+   "type": "wander"
+  },
+  {
+   "id": "youngster",
+   "sprite": "youngster",
+   "x": 15,
+   "y": 10,
+   "dir": "N",
+   "type": "look"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 10,
+   "slots": [
+    {
+     "species": 16,
+     "level": 3,
+     "weight": 20
+    },
+    {
+     "species": 19,
+     "level": 3,
+     "weight": 20
+    },
+    {
+     "species": 13,
+     "level": 4,
+     "weight": 10
+    },
+    {
+     "species": 10,
+     "level": 4,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 4,
+     "weight": 10
+    },
+    {
+     "species": 19,
+     "level": 5,
+     "weight": 10
+    },
+    {
+     "species": 25,
+     "level": 3,
+     "weight": 5
+    },
+    {
+     "species": 16,
+     "level": 5,
+     "weight": 5
+    },
+    {
+     "species": 19,
+     "level": 4,
+     "weight": 5
+    },
+    {
+     "species": 13,
+     "level": 5,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "x": 2,
+   "y": 18,
+   "item": "potion",
+   "count": 1,
+   "flag": "viridian_potion"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 6,
+   "y": 18,
+   "item": "antidote",
+   "count": 1,
+   "flag": "viridian_h_antidote"
+  },
+  {
+   "x": 20,
+   "y": 18,
+   "item": "ether",
+   "count": 1,
+   "flag": "viridian_h_ether"
+  },
+  {
+   "x": 21,
+   "y": 2,
+   "item": "great_ball",
+   "count": 1,
+   "flag": "viridian_h_greatball"
+  },
+  {
+   "x": 1,
+   "y": 9,
+   "item": "rare_candy",
+   "count": 1,
+   "flag": "viridian_h_candy"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_city",
+   "x": 10,
+   "y": 10,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "VIRIDIAN CITY - The Eternally Green Paradise"
+    ]
+   ]
+  },
+  {
+   "id": "sign_gate",
+   "x": 13,
+   "y": 17,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 2 north - VIRIDIAN FOREST beyond"
+    ]
+   ]
+  }
+ ],
+ "scripts": {
+  "old_man": [
+   [
+    "if_flag",
+    "pokedex_received",
+    [
+     [
+      "text",
+      "Ah, {player}! The north path is open! ROUTE 2 and VIRIDIAN FOREST await!"
+     ],
+     [
+      "set_flag",
+      "old_man_moved"
+     ],
+     [
+      "move_npc",
+      "old_man",
+      10,
+      1,
+      "W"
+     ]
+    ],
+    [
+     [
+      "text",
+      "Hold it there, kid! You can't go north until you help OAK! Deliver his PARCEL from the MART, get your FAKEDEX!"
+     ]
+    ]
+   ]
+  ],
+  "gym_door": [
+   [
+    "if_flag",
+    "earth_badge",
+    [
+     [
+      "warp",
+      "viridian_gym_lobby",
+      5,
+      7,
+      "S"
+     ]
+    ],
+    [
+     [
+      "text",
+      "The GYM door is locked... A sign reads: \"VIRIDIAN GYM - closed until 7 BADGES are earned!\""
+     ]
+    ]
+   ]
+  ]
+ }
+}

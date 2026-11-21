@@ -1,0 +1,1014 @@
+{
+ "1": {
+  "arch": "plant",
+  "scale": 0.7,
+  "features": [
+   "bulb",
+   "leaves"
+  ]
+ },
+ "2": {
+  "arch": "plant",
+  "scale": 0.9,
+  "features": [
+   "bud",
+   "leaves"
+  ]
+ },
+ "3": {
+  "arch": "plant",
+  "scale": 1.2,
+  "features": [
+   "flower",
+   "leaves"
+  ]
+ },
+ "4": {
+  "arch": "biped",
+  "scale": 0.75,
+  "features": [
+   "tail_flame"
+  ]
+ },
+ "5": {
+  "arch": "biped",
+  "scale": 0.9,
+  "features": [
+   "tail_flame",
+   "horn"
+  ]
+ },
+ "6": {
+  "arch": "biped",
+  "scale": 1.15,
+  "features": [
+   "tail_flame",
+   "wings_l"
+  ]
+ },
+ "7": {
+  "arch": "biped",
+  "scale": 0.7,
+  "features": [
+   "shell",
+   "tail"
+  ]
+ },
+ "8": {
+  "arch": "biped",
+  "scale": 0.85,
+  "features": [
+   "ears_p",
+   "shell",
+   "tail"
+  ]
+ },
+ "9": {
+  "arch": "biped",
+  "scale": 1.1,
+  "features": [
+   "shell",
+   "crest"
+  ]
+ },
+ "10": {
+  "arch": "worm",
+  "scale": 0.7,
+  "features": [
+   "antenna"
+  ]
+ },
+ "11": {
+  "arch": "blob",
+  "scale": 0.8,
+  "features": []
+ },
+ "12": {
+  "arch": "bug",
+  "scale": 1.0,
+  "features": [
+   "wings_l"
+  ]
+ },
+ "13": {
+  "arch": "worm",
+  "scale": 0.7,
+  "features": [
+   "antenna"
+  ]
+ },
+ "14": {
+  "arch": "blob",
+  "scale": 0.8,
+  "features": []
+ },
+ "15": {
+  "arch": "bug",
+  "scale": 1.0,
+  "features": [
+   "wings_l",
+   "pincers"
+  ]
+ },
+ "16": {
+  "arch": "bird",
+  "scale": 0.7,
+  "features": []
+ },
+ "17": {
+  "arch": "bird",
+  "scale": 0.85,
+  "features": [
+   "crest"
+  ]
+ },
+ "18": {
+  "arch": "bird",
+  "scale": 1.1,
+  "features": [
+   "crest",
+   "plume3"
+  ]
+ },
+ "19": {
+  "arch": "quad",
+  "scale": 0.7,
+  "features": []
+ },
+ "20": {
+  "arch": "quad",
+  "scale": 0.9,
+  "features": []
+ },
+ "21": {
+  "arch": "bird",
+  "scale": 0.7,
+  "features": [
+   "wings_l"
+  ]
+ },
+ "22": {
+  "arch": "bird",
+  "scale": 0.95,
+  "features": [
+   "wings_l",
+   "plume3"
+  ]
+ },
+ "23": {
+  "arch": "serpent",
+  "scale": 0.8,
+  "features": []
+ },
+ "24": {
+  "arch": "serpent",
+  "scale": 1.1,
+  "features": [
+   "hood"
+  ]
+ },
+ "25": {
+  "arch": "quad",
+  "scale": 0.65,
+  "features": [
+   "ears_L",
+   "tail_puff"
+  ]
+ },
+ "26": {
+  "arch": "quad",
+  "scale": 0.9,
+  "features": [
+   "ears_L",
+   "tail_puff"
+  ]
+ },
+ "27": {
+  "arch": "quad",
+  "scale": 0.65,
+  "features": [
+   "plates"
+  ]
+ },
+ "28": {
+  "arch": "quad",
+  "scale": 0.75,
+  "features": [
+   "spikeback"
+  ]
+ },
+ "29": {
+  "arch": "quad",
+  "scale": 0.65,
+  "features": [
+   "ears_L",
+   "horn"
+  ]
+ },
+ "30": {
+  "arch": "quad",
+  "scale": 0.85,
+  "features": [
+   "ears_L",
+   "horn"
+  ]
+ },
+ "31": {
+  "arch": "quad",
+  "scale": 1.0,
+  "features": [
+   "ears_L",
+   "horn",
+   "plates"
+  ]
+ },
+ "32": {
+  "arch": "quad",
+  "scale": 0.65,
+  "features": [
+   "ears_L",
+   "horn"
+  ]
+ },
+ "33": {
+  "arch": "quad",
+  "scale": 0.85,
+  "features": [
+   "ears_L",
+   "horn"
+  ]
+ },
+ "34": {
+  "arch": "quad",
+  "scale": 1.0,
+  "features": [
+   "ears_L",
+   "horn",
+   "spikeback"
+  ]
+ },
+ "35": {
+  "arch": "blob",
+  "scale": 0.7,
+  "features": []
+ },
+ "36": {
+  "arch": "blob",
+  "scale": 0.9,
+  "features": []
+ },
+ "37": {
+  "arch": "quad",
+  "scale": 0.7,
+  "features": [
+   "tail_puff"
+  ]
+ },
+ "38": {
+  "arch": "quad",
+  "scale": 0.95,
+  "features": [
+   "mane",
+   "tail_puff"
+  ]
+ },
+ "39": {
+  "arch": "blob",
+  "scale": 0.7,
+  "features": [
+   "ears_L",
+   "curl"
+  ]
+ },
+ "40": {
+  "arch": "blob",
+  "scale": 0.9,
+  "features": [
+   "ears_L",
+   "curl"
+  ]
+ },
+ "41": {
+  "arch": "bat",
+  "scale": 0.7,
+  "features": []
+ },
+ "42": {
+  "arch": "bat",
+  "scale": 1.0,
+  "features": [
+   "fangs"
+  ]
+ },
+ "43": {
+  "arch": "blob",
+  "scale": 0.7,
+  "features": [
+   "leaves"
+  ]
+ },
+ "44": {
+  "arch": "blob",
+  "scale": 0.85,
+  "features": [
+   "flower"
+  ]
+ },
+ "45": {
+  "arch": "blob",
+  "scale": 1.05,
+  "features": [
+   "flower"
+  ]
+ },
+ "46": {
+  "arch": "bug",
+  "scale": 0.7,
+  "features": []
+ },
+ "47": {
+  "arch": "bug",
+  "scale": 0.9,
+  "features": [
+   "mushroom"
+  ]
+ },
+ "48": {
+  "arch": "bug",
+  "scale": 0.75,
+  "features": []
+ },
+ "49": {
+  "arch": "bug",
+  "scale": 0.95,
+  "features": [
+   "wings_l"
+  ]
+ },
+ "50": {
+  "arch": "worm",
+  "scale": 0.6,
+  "features": []
+ },
+ "51": {
+  "arch": "multi3",
+  "scale": 0.7,
+  "features": []
+ },
+ "52": {
+  "arch": "quad",
+  "scale": 0.7,
+  "features": [
+   "tail_puff"
+  ]
+ },
+ "53": {
+  "arch": "quad",
+  "scale": 0.95,
+  "features": [
+   "tail_puff"
+  ]
+ },
+ "54": {
+  "arch": "biped",
+  "scale": 0.75,
+  "features": []
+ },
+ "55": {
+  "arch": "biped",
+  "scale": 0.95,
+  "features": [
+   "crest"
+  ]
+ },
+ "56": {
+  "arch": "biped",
+  "scale": 0.7,
+  "features": []
+ },
+ "57": {
+  "arch": "biped",
+  "scale": 0.9,
+  "features": [
+   "crest"
+  ]
+ },
+ "58": {
+  "arch": "quad",
+  "scale": 0.75,
+  "features": []
+ },
+ "59": {
+  "arch": "quad",
+  "scale": 1.05,
+  "features": [
+   "mane"
+  ]
+ },
+ "60": {
+  "arch": "blob",
+  "scale": 0.7,
+  "features": [
+   "curl"
+  ]
+ },
+ "61": {
+  "arch": "blob",
+  "scale": 0.85,
+  "features": [
+   "curl"
+  ]
+ },
+ "62": {
+  "arch": "blob",
+  "scale": 1.0,
+  "features": [
+   "curl"
+  ]
+ },
+ "63": {
+  "arch": "biped",
+  "scale": 0.7,
+  "features": [
+   "ears_p"
+  ]
+ },
+ "64": {
+  "arch": "biped",
+  "scale": 0.9,
+  "features": [
+   "ears_p",
+   "tail"
+  ]
+ },
+ "65": {
+  "arch": "biped",
+  "scale": 1.0,
+  "features": [
+   "ears_p"
+  ]
+ },
+ "66": {
+  "arch": "biped",
+  "scale": 0.7,
+  "features": []
+ },
+ "67": {
+  "arch": "biped",
+  "scale": 0.9,
+  "features": []
+ },
+ "68": {
+  "arch": "biped",
+  "scale": 1.05,
+  "features": []
+ },
+ "69": {
+  "arch": "plant",
+  "scale": 0.7,
+  "features": [
+   "leaves"
+  ]
+ },
+ "70": {
+  "arch": "plant",
+  "scale": 0.85,
+  "features": [
+   "leaves"
+  ]
+ },
+ "71": {
+  "arch": "plant",
+  "scale": 1.05,
+  "features": [
+   "leaves"
+  ]
+ },
+ "72": {
+  "arch": "blob",
+  "scale": 0.6,
+  "features": []
+ },
+ "73": {
+  "arch": "blob",
+  "scale": 0.85,
+  "features": []
+ },
+ "74": {
+  "arch": "rock",
+  "scale": 0.8,
+  "features": [
+   "arms",
+   "face"
+  ]
+ },
+ "75": {
+  "arch": "rock",
+  "scale": 1.0,
+  "features": [
+   "arms"
+  ]
+ },
+ "76": {
+  "arch": "rock",
+  "scale": 1.1,
+  "features": []
+ },
+ "77": {
+  "arch": "horse",
+  "scale": 0.85,
+  "features": [
+   "tail_flame"
+  ]
+ },
+ "78": {
+  "arch": "horse",
+  "scale": 1.1,
+  "features": [
+   "tail_flame",
+   "horn"
+  ]
+ },
+ "79": {
+  "arch": "quad",
+  "scale": 0.85,
+  "features": []
+ },
+ "80": {
+  "arch": "quad",
+  "scale": 1.0,
+  "features": [
+   "shell"
+  ]
+ },
+ "81": {
+  "arch": "ball",
+  "scale": 0.7,
+  "features": [
+   "bolt"
+  ]
+ },
+ "82": {
+  "arch": "multi3",
+  "scale": 0.7,
+  "features": [
+   "bolt"
+  ]
+ },
+ "83": {
+  "arch": "bird",
+  "scale": 0.75,
+  "features": [
+   "crest"
+  ]
+ },
+ "84": {
+  "arch": "bird",
+  "scale": 0.9,
+  "features": []
+ },
+ "85": {
+  "arch": "bird",
+  "scale": 1.05,
+  "features": [
+   "plume3"
+  ]
+ },
+ "86": {
+  "arch": "aqua",
+  "scale": 0.85,
+  "features": [
+   "ears_p"
+  ]
+ },
+ "87": {
+  "arch": "aqua",
+  "scale": 1.05,
+  "features": [
+   "fin",
+   "horn"
+  ]
+ },
+ "88": {
+  "arch": "blob",
+  "scale": 0.8,
+  "features": []
+ },
+ "89": {
+  "arch": "blob",
+  "scale": 1.05,
+  "features": []
+ },
+ "90": {
+  "arch": "egg",
+  "scale": 0.7,
+  "features": [
+   "spikes_shell"
+  ]
+ },
+ "91": {
+  "arch": "egg",
+  "scale": 0.95,
+  "features": [
+   "spikes_shell",
+   "horn"
+  ]
+ },
+ "92": {
+  "arch": "ghost",
+  "scale": 0.9,
+  "features": []
+ },
+ "93": {
+  "arch": "ghost",
+  "scale": 1.0,
+  "features": []
+ },
+ "94": {
+  "arch": "ghost",
+  "scale": 1.1,
+  "features": [
+   "spikeback"
+  ]
+ },
+ "95": {
+  "arch": "serpent",
+  "scale": 1.2,
+  "features": [
+   "horn",
+   "plates"
+  ]
+ },
+ "96": {
+  "arch": "biped",
+  "scale": 0.8,
+  "features": [
+   "ears_L"
+  ]
+ },
+ "97": {
+  "arch": "biped",
+  "scale": 0.95,
+  "features": [
+   "ears_L"
+  ]
+ },
+ "98": {
+  "arch": "crab",
+  "scale": 0.75,
+  "features": []
+ },
+ "99": {
+  "arch": "crab",
+  "scale": 1.0,
+  "features": []
+ },
+ "100": {
+  "arch": "ball",
+  "scale": 0.8,
+  "features": []
+ },
+ "101": {
+  "arch": "ball",
+  "scale": 1.0,
+  "features": []
+ },
+ "102": {
+  "arch": "egg",
+  "scale": 0.8,
+  "features": []
+ },
+ "103": {
+  "arch": "plant",
+  "scale": 1.1,
+  "features": [
+   "leaves"
+  ]
+ },
+ "104": {
+  "arch": "quad",
+  "scale": 0.7,
+  "features": []
+ },
+ "105": {
+  "arch": "quad",
+  "scale": 0.9,
+  "features": [
+   "crest"
+  ]
+ },
+ "106": {
+  "arch": "biped",
+  "scale": 0.9,
+  "features": []
+ },
+ "107": {
+  "arch": "biped",
+  "scale": 0.9,
+  "features": []
+ },
+ "108": {
+  "arch": "quad",
+  "scale": 0.9,
+  "features": [
+   "tail_long",
+   "tongue"
+  ]
+ },
+ "109": {
+  "arch": "ball",
+  "scale": 0.8,
+  "features": [
+   "spikes"
+  ]
+ },
+ "110": {
+  "arch": "multi3",
+  "scale": 0.95,
+  "features": []
+ },
+ "111": {
+  "arch": "quad",
+  "scale": 0.95,
+  "features": [
+   "horn",
+   "plates"
+  ]
+ },
+ "112": {
+  "arch": "biped",
+  "scale": 1.05,
+  "features": [
+   "horn",
+   "plates"
+  ]
+ },
+ "113": {
+  "arch": "blob",
+  "scale": 0.9,
+  "features": [
+   "pouch"
+  ]
+ },
+ "114": {
+  "arch": "blob",
+  "scale": 0.85,
+  "features": [
+   "vine"
+  ]
+ },
+ "115": {
+  "arch": "quad",
+  "scale": 1.05,
+  "features": [
+   "pouch",
+   "ears_p"
+  ]
+ },
+ "116": {
+  "arch": "fish",
+  "scale": 0.6,
+  "features": [
+   "fin"
+  ]
+ },
+ "117": {
+  "arch": "fish",
+  "scale": 0.8,
+  "features": [
+   "fin"
+  ]
+ },
+ "118": {
+  "arch": "fish",
+  "scale": 0.75,
+  "features": []
+ },
+ "119": {
+  "arch": "fish",
+  "scale": 0.95,
+  "features": [
+   "horn"
+  ]
+ },
+ "120": {
+  "arch": "star",
+  "scale": 0.8,
+  "features": []
+ },
+ "121": {
+  "arch": "star",
+  "scale": 1.0,
+  "features": []
+ },
+ "122": {
+  "arch": "biped",
+  "scale": 0.8,
+  "features": []
+ },
+ "123": {
+  "arch": "bug",
+  "scale": 1.0,
+  "features": [
+   "wings_l",
+   "pincers"
+  ]
+ },
+ "124": {
+  "arch": "biped",
+  "scale": 0.8,
+  "features": [
+   "hair_r"
+  ]
+ },
+ "125": {
+  "arch": "biped",
+  "scale": 0.95,
+  "features": [
+   "horns_bull"
+  ]
+ },
+ "126": {
+  "arch": "biped",
+  "scale": 0.95,
+  "features": [
+   "crest"
+  ]
+ },
+ "127": {
+  "arch": "bug",
+  "scale": 0.95,
+  "features": [
+   "pincers"
+  ]
+ },
+ "128": {
+  "arch": "quad",
+  "scale": 1.05,
+  "features": [
+   "horn2"
+  ]
+ },
+ "129": {
+  "arch": "fish",
+  "scale": 0.8,
+  "features": []
+ },
+ "130": {
+  "arch": "serpent",
+  "scale": 1.3,
+  "features": [
+   "horn"
+  ]
+ },
+ "131": {
+  "arch": "aqua",
+  "scale": 1.15,
+  "features": [
+   "shell",
+   "fin"
+  ]
+ },
+ "132": {
+  "arch": "blob",
+  "scale": 0.7,
+  "features": []
+ },
+ "133": {
+  "arch": "quad",
+  "scale": 0.7,
+  "features": [
+   "ears_L",
+   "tail_puff"
+  ]
+ },
+ "134": {
+  "arch": "quad",
+  "scale": 0.9,
+  "features": [
+   "fin",
+   "tail_fin"
+  ]
+ },
+ "135": {
+  "arch": "quad",
+  "scale": 0.9,
+  "features": [
+   "spikeback"
+  ]
+ },
+ "136": {
+  "arch": "quad",
+  "scale": 0.9,
+  "features": [
+   "tail_flame",
+   "mane"
+  ]
+ },
+ "137": {
+  "arch": "bird",
+  "scale": 0.85,
+  "features": []
+ },
+ "138": {
+  "arch": "aqua",
+  "scale": 0.6,
+  "features": [
+   "tentacle"
+  ]
+ },
+ "139": {
+  "arch": "aqua",
+  "scale": 0.8,
+  "features": [
+   "tentacle",
+   "spikeback"
+  ]
+ },
+ "140": {
+  "arch": "egg",
+  "scale": 0.6,
+  "features": []
+ },
+ "141": {
+  "arch": "biped",
+  "scale": 0.95,
+  "features": [
+   "wings_l",
+   "pincers"
+  ]
+ },
+ "142": {
+  "arch": "bird",
+  "scale": 1.1,
+  "features": [
+   "wings_l",
+   "horn2",
+   "fangs"
+  ]
+ },
+ "143": {
+  "arch": "blob",
+  "scale": 1.3,
+  "features": []
+ },
+ "144": {
+  "arch": "bird",
+  "scale": 1.1,
+  "features": [
+   "crest",
+   "wings_l"
+  ]
+ },
+ "145": {
+  "arch": "bird",
+  "scale": 1.1,
+  "features": [
+   "crest",
+   "wings_l"
+  ]
+ },
+ "146": {
+  "arch": "bird",
+  "scale": 1.1,
+  "features": [
+   "crest",
+   "wings_l",
+   "tail_flame"
+  ]
+ },
+ "147": {
+  "arch": "serpent",
+  "scale": 0.7,
+  "features": []
+ },
+ "148": {
+  "arch": "serpent",
+  "scale": 0.95,
+  "features": [
+   "horn"
+  ]
+ },
+ "149": {
+  "arch": "biped",
+  "scale": 1.2,
+  "features": [
+   "wings_l",
+   "horn2"
+  ]
+ },
+ "150": {
+  "arch": "biped",
+  "scale": 1.05,
+  "features": [
+   "tail"
+  ]
+ },
+ "151": {
+  "arch": "blob",
+  "scale": 0.7,
+  "features": [
+   "earsp_"
+  ]
+ }
+}

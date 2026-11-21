@@ -1,0 +1,192 @@
+{
+ "id": "route3",
+ "name": "ROUTE 3",
+ "tileset": "overworld",
+ "width": 30,
+ "height": 10,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttttttttttttttttttttt",
+   "t.G.f...G.......G.......Gf...t",
+   "t....G......G.......G......G.t",
+   "t...........................nt",
+   "pppppppppppppppppppppppppppppp",
+   "pppppppppppppppppppppppppppppp",
+   "t............................t",
+   "t..G.......G.......G......G..t",
+   "tG.....G......fG.......G....Gt",
+   "tttttttttttttttttttttttttttttt"
+  ],
+  "objects": [
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   ".............................."
+  ],
+  "overlay": [
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   "..............................",
+   ".............................."
+  ]
+ },
+ "warps": [
+  {
+   "x": 29,
+   "y": 4,
+   "to": "mt_moon",
+   "x2": 1,
+   "y2": 11,
+   "dir": "E"
+  },
+  {
+   "x": 29,
+   "y": 5,
+   "to": "mt_moon",
+   "x2": 1,
+   "y2": 12,
+   "dir": "E"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 16,
+     "level": 6,
+     "weight": 20
+    },
+    {
+     "species": 27,
+     "level": 6,
+     "weight": 20
+    },
+    {
+     "species": 39,
+     "level": 7,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 7,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 8,
+     "weight": 10
+    },
+    {
+     "species": 27,
+     "level": 8,
+     "weight": 10
+    },
+    {
+     "species": 39,
+     "level": 8,
+     "weight": 5
+    },
+    {
+     "species": 21,
+     "level": 9,
+     "weight": 5
+    },
+    {
+     "species": 16,
+     "level": 9,
+     "weight": 5
+    },
+    {
+     "species": 27,
+     "level": 9,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "npcs": [
+  {
+   "id": "r3a",
+   "sprite": "bug_catcher",
+   "x": 8,
+   "y": 6,
+   "dir": "N",
+   "type": "sight",
+   "sight": 3,
+   "battle": "route3_bugcatcher",
+   "flag": "r3a_done",
+   "dialog": "route3_bugcatcher"
+  },
+  {
+   "id": "r3b",
+   "sprite": "youngster",
+   "x": 18,
+   "y": 3,
+   "dir": "S",
+   "type": "sight",
+   "sight": 3,
+   "battle": "route3_youngster",
+   "flag": "r3b_done",
+   "dialog": "route3_youngster"
+  },
+  {
+   "id": "r3c",
+   "sprite": "lass",
+   "x": 24,
+   "y": 6,
+   "dir": "N",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route3_lass",
+   "flag": "r3c_done",
+   "dialog": "route3_lass"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign",
+   "x": 28,
+   "y": 3,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "MT. MOON ahead!"
+    ]
+   ]
+  }
+ ]
+}

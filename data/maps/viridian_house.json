@@ -1,0 +1,84 @@
+{
+ "id": "viridian_house",
+ "name": "VIRIDIAN HOUSE",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "WEEE...V.W",
+   "WEEE.....W",
+   "W........W",
+   "W.TTTTTT.W",
+   "W.TTTTTTLW",
+   "W........W",
+   "W........W",
+   "WWWWmWWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "viridian_city",
+   "x2": 5,
+   "y2": 17,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "woman",
+   "sprite": "lass",
+   "x": 6,
+   "y": 3,
+   "dir": "W",
+   "script": [
+    [
+     "text",
+     "A little bird told me... FAKEMON hide items in odd places. Try the ITEMFINDER!"
+    ]
+   ]
+  }
+ ],
+ "events": []
+}

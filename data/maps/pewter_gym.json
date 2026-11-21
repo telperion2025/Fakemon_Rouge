@@ -1,0 +1,161 @@
+{
+ "id": "pewter_gym",
+ "name": "PEWTER GYM",
+ "tileset": "interior",
+ "width": 14,
+ "height": 10,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs",
+  "k": "overworld:pokeball"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWWWWWW",
+   "WTTT,,,,,,TTTW",
+   "W,cccccccccc,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "Wk,,,,cc,,,,,W",
+   "WWWWWWccWWWWWW"
+  ],
+  "objects": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ],
+  "overlay": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ]
+ },
+ "warps": [
+  {
+   "x": 6,
+   "y": 9,
+   "to": "pewter_city",
+   "x2": 11,
+   "y2": 16,
+   "dir": "N"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "to": "pewter_city",
+   "x2": 12,
+   "y2": 16,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "jr_a",
+   "sprite": "youngster",
+   "x": 2,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "jr_trainer_a",
+   "flag": "jr_a_done",
+   "dialog": "jr_trainer_a"
+  },
+  {
+   "id": "brock",
+   "sprite": "gym_leader_brock",
+   "x": 6,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "brock",
+   "flag": "brock_done",
+   "script": [
+    [
+     "text",
+     "{intro:brock_pre}"
+    ],
+    [
+     "battle",
+     "brock",
+     "brock_defeated"
+    ],
+    [
+     "give_badge",
+     "boulder"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "give_item",
+     "tm34",
+     1
+    ],
+    [
+     "set_flag",
+     "brock_defeated"
+    ],
+    [
+     "text",
+     "BROCK: Take TM34! It's BIDE! You earned the BOULDER BADGE!"
+    ]
+   ]
+  },
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 10,
+   "y": 8,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "GYM GUIDE: Rock types are weak to WATER and GRASS!"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "x": 1,
+   "y": 8,
+   "item": "tm34",
+   "count": 1,
+   "flag": "gym_tm34",
+   "cond_flag": "brock_defeated"
+  }
+ ],
+ "events": []
+}

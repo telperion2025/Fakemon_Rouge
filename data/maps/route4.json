@@ -1,0 +1,187 @@
+{
+ "id": "route4",
+ "name": "ROUTE 4",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 18,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttppttttt",
+   "t....pp....t",
+   "t...fpp....t",
+   "tG...pp.G..t",
+   "t.G..pp....t",
+   "t....pp..G.t",
+   "t....pp....t",
+   "tG...ppf...t",
+   "pppppppppppp",
+   "pppppppppppp",
+   "t..G.pp....t",
+   "t....pp.G..t",
+   "t.k..pp....t",
+   "t..f.pp..G.t",
+   "t.G..pp....t",
+   "t....pp...Gt",
+   "tG...ppG...t",
+   "tttttppttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [
+  {
+   "x": 5,
+   "y": 0,
+   "to": "mt_moon",
+   "x2": 22,
+   "y2": 8,
+   "dir": "E"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "to": "mt_moon",
+   "x2": 22,
+   "y2": 9,
+   "dir": "E"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 23,
+     "level": 8,
+     "weight": 20
+    },
+    {
+     "species": 27,
+     "level": 8,
+     "weight": 20
+    },
+    {
+     "species": 16,
+     "level": 10,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 10,
+     "weight": 10
+    },
+    {
+     "species": 23,
+     "level": 10,
+     "weight": 10
+    },
+    {
+     "species": 27,
+     "level": 11,
+     "weight": 10
+    },
+    {
+     "species": 19,
+     "level": 10,
+     "weight": 5
+    },
+    {
+     "species": 16,
+     "level": 11,
+     "weight": 5
+    },
+    {
+     "species": 23,
+     "level": 11,
+     "weight": 5
+    },
+    {
+     "species": 21,
+     "level": 11,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "x": 2,
+   "y": 12,
+   "item": "great_ball",
+   "count": 1,
+   "flag": "route4_greatball"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "r4a",
+   "sprite": "lass",
+   "x": 8,
+   "y": 6,
+   "dir": "W",
+   "type": "sight",
+   "sight": 3,
+   "battle": "route4_lass",
+   "flag": "r4a_done",
+   "dialog": "route4_lass"
+  }
+ ]
+}

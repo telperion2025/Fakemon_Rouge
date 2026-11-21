@@ -1,0 +1,180 @@
+{
+ "id": "route1",
+ "name": "ROUTE 1",
+ "tileset": "overworld",
+ "width": 10,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "ttttpptttt",
+   "t...pp...t",
+   "t...pp...t",
+   "tG..pp.G.t",
+   "t.G.pp...t",
+   "t...pp..Gt",
+   "t...pp...t",
+   "t...pp...t",
+   "tG..pp.G.t",
+   "t.G.pp...t",
+   "t.k.pp..Gt",
+   "t...pp...t",
+   "t...pp...t",
+   "tG..pp...t",
+   "t.G.pp.G.t",
+   "t...pp...t",
+   "t...pp..Gt",
+   "t.G.pp...t",
+   "t...pp...t",
+   "ttttpptttt"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 16,
+     "level": 3,
+     "weight": 20
+    },
+    {
+     "species": 19,
+     "level": 3,
+     "weight": 20
+    },
+    {
+     "species": 16,
+     "level": 4,
+     "weight": 10
+    },
+    {
+     "species": 19,
+     "level": 4,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 2,
+     "weight": 10
+    },
+    {
+     "species": 19,
+     "level": 2,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 5,
+     "weight": 5
+    },
+    {
+     "species": 19,
+     "level": 5,
+     "weight": 5
+    },
+    {
+     "species": 19,
+     "level": 3,
+     "weight": 5
+    },
+    {
+     "species": 16,
+     "level": 3,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "x": 2,
+   "y": 10,
+   "item": "potion",
+   "count": 1,
+   "flag": "route1_potion"
+  }
+ ],
+ "npcs": [],
+ "events": [
+  {
+   "id": "sign",
+   "x": 3,
+   "y": 18,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "{sign:route1:0}"
+    ],
+    [
+     "text",
+     "{sign:route1:1}"
+    ]
+   ]
+  }
+ ]
+}

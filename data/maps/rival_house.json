@@ -1,0 +1,84 @@
+{
+ "id": "rival_house",
+ "name": "RIVAL'S HOUSE",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "WEEE...V.W",
+   "WEEE....LW",
+   "W........W",
+   "W.TTTTTT.W",
+   "W.TTTTTT.W",
+   "W........W",
+   "W........W",
+   "WWWWmWWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "pallet_town",
+   "x2": 15,
+   "y2": 6,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "daisy2",
+   "sprite": "girl_twin",
+   "x": 6,
+   "y": 3,
+   "dir": "N",
+   "script": [
+    [
+     "text",
+     "DAISY: Hi, {player}! My brother is a handful, isn't he?"
+    ]
+   ]
+  }
+ ],
+ "events": []
+}

@@ -1,0 +1,31 @@
+{
+ "tile_size": 16,
+ "tiles": {
+  "floor": 0,
+  "floor2": 1,
+  "ledge_face": 2,
+  "rubble": 3,
+  "wall": 4,
+  "water1": 5
+ },
+ "props": {
+  "floor": {
+   "encounter": "cave"
+  },
+  "floor2": {
+   "encounter": "cave"
+  },
+  "wall": {
+   "solid": true
+  },
+  "rubble": {
+   "solid": true
+  },
+  "water1": {
+   "water": true
+  },
+  "ledge_face": {
+   "ledge": "S"
+  }
+ }
+}

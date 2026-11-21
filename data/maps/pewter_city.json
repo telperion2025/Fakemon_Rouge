@@ -1,0 +1,227 @@
+{
+ "id": "pewter_city",
+ "name": "PEWTER CITY",
+ "tileset": "overworld",
+ "width": 24,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball",
+  "W": "town:wall",
+  "H": "town:house_wall",
+  "R": "town:roof",
+  "D": "town:roof_ridge",
+  "O": "town:window",
+  "d": "town:door",
+  "M": "town:mart_sign",
+  "C": "town:center_sign",
+  "Y": "town:gym_sign"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttppttttttttttt",
+   "t..........pp..........t",
+   "tf...f.....pp.f...f....t",
+   "t........n.pp.........ft",
+   "t..DDCDD.DDDDD..DDMDD..t",
+   "t..RRRRR.RRRRR..RRRRR..t",
+   "t..RRRRR.RRRRR..RRRRR..t",
+   "t..HHOHH.HOHOH..HHOHH..t",
+   "t..HHdHHpHHdHHppHHdHH..t",
+   "t..........pp..........p",
+   "t........Ynpp..........p",
+   "t........DDDDDD........t",
+   "t.fDDDDD.RRRRRR.DDDDD..t",
+   "t..RRRRR.RRRRRR.RRRRRf.t",
+   "t..RRRRR.HOHHOH.RRRRR..t",
+   "t..HHOHH.HHddHH.HHOHH..t",
+   "t..HHdHHppppppppHHdHH..t",
+   "t..........ppn.........t",
+   "t.f.....ff.pp..f......ft",
+   "tttttttttttppttttttttttt"
+  ],
+  "objects": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ],
+  "overlay": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ]
+ },
+ "warps": [
+  {
+   "x": 5,
+   "y": 8,
+   "to": "pewter_center",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "to": "pewter_mart",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 11,
+   "y": 8,
+   "to": "pewter_museum",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 11,
+   "y": 15,
+   "to": "pewter_gym",
+   "x2": 6,
+   "y2": 8,
+   "dir": "S"
+  },
+  {
+   "x": 12,
+   "y": 15,
+   "to": "pewter_gym",
+   "x2": 7,
+   "y2": 8,
+   "dir": "S"
+  },
+  {
+   "x": 5,
+   "y": 16,
+   "to": "pewter_house",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 18,
+   "y": 16,
+   "to": "pewter_house2",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "hiker",
+   "sprite": "hiker",
+   "x": 8,
+   "y": 12,
+   "dir": "E",
+   "type": "wander"
+  },
+  {
+   "id": "lass",
+   "sprite": "lass",
+   "x": 15,
+   "y": 10,
+   "dir": "N",
+   "type": "look"
+  },
+  {
+   "id": "youngster",
+   "sprite": "youngster",
+   "x": 20,
+   "y": 18,
+   "dir": "W",
+   "type": "look",
+   "script": [
+    [
+     "text",
+     "MT. MOON is east! Watch out for ROCKETS!"
+    ]
+   ]
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 0,
+   "slots": []
+  }
+ },
+ "items": [],
+ "events": [
+  {
+   "id": "sign_city",
+   "x": 10,
+   "y": 10,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "PEWTER CITY - Gray as stone!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_museum",
+   "x": 9,
+   "y": 3,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "PEWTER MUSEUM OF SCIENCE - 50\u00a5 admission"
+    ]
+   ]
+  }
+ ]
+}

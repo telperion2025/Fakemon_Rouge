@@ -1,0 +1,43 @@
+{
+ "tile_size": 16,
+ "tiles": {
+  "center_sign": 0,
+  "door": 1,
+  "gym_sign": 2,
+  "house_wall": 3,
+  "mart_sign": 4,
+  "roof": 5,
+  "roof_ridge": 6,
+  "wall": 7,
+  "window": 8
+ },
+ "props": {
+  "wall": {
+   "solid": true
+  },
+  "house_wall": {
+   "solid": true
+  },
+  "roof": {
+   "solid": true
+  },
+  "roof_ridge": {
+   "solid": true
+  },
+  "window": {
+   "solid": true
+  },
+  "door": {
+   "door": true
+  },
+  "mart_sign": {
+   "solid": true
+  },
+  "center_sign": {
+   "solid": true
+  },
+  "gym_sign": {
+   "solid": true
+  }
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "id": "route24",
+ "name": "ROUTE 24",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 8,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "wwwwwwwwwwww",
+   "tn...pp...kt",
+   "tG...pp.G.Gt",
+   "t..G.pp....t",
+   "t....pp...Gt",
+   "t.G..pp....t",
+   "tG...pp..G.t",
+   "tttttppttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "encounters": {
+  "grass": {
+   "rate": 20,
+   "slots": [
+    {
+     "species": 16,
+     "level": 8,
+     "weight": 20
+    },
+    {
+     "species": 43,
+     "level": 8,
+     "weight": 20
+    },
+    {
+     "species": 19,
+     "level": 9,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 9,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 10,
+     "weight": 10
+    },
+    {
+     "species": 43,
+     "level": 10,
+     "weight": 10
+    },
+    {
+     "species": 63,
+     "level": 8,
+     "weight": 5
+    },
+    {
+     "species": 19,
+     "level": 10,
+     "weight": 5
+    },
+    {
+     "species": 21,
+     "level": 10,
+     "weight": 5
+    },
+    {
+     "species": 43,
+     "level": 11,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "x": 10,
+   "y": 1,
+   "item": "nugget",
+   "count": 1,
+   "flag": "r24_nugget"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "rival3",
+   "sprite": "rival",
+   "x": 6,
+   "y": 2,
+   "dir": "S",
+   "type": "sight",
+   "sight": 4,
+   "battle": "rival3",
+   "flag": "rival3_done",
+   "dialog": "rival3"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign",
+   "x": 1,
+   "y": 1,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 24 - CERULEAN CAPE north, over the sea!"
+    ]
+   ]
+  }
+ ]
+}

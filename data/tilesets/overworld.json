@@ -1,0 +1,101 @@
+{
+ "tile_size": 16,
+ "tiles": {
+  "boulder": 0,
+  "cave_hole": 1,
+  "fence": 2,
+  "flowers": 3,
+  "flowers2": 4,
+  "forest": 5,
+  "grass": 6,
+  "grass2": 7,
+  "grass3": 8,
+  "ledge_face": 9,
+  "path": 10,
+  "path2": 11,
+  "path_edge_E": 12,
+  "path_edge_N": 13,
+  "path_edge_NE": 14,
+  "path_edge_NS": 15,
+  "path_edge_NW": 16,
+  "path_edge_S": 17,
+  "path_edge_SE": 18,
+  "path_edge_SW": 19,
+  "path_edge_W": 20,
+  "path_edge_WE": 21,
+  "pokeball": 22,
+  "rock_wall": 23,
+  "sand": 24,
+  "sign": 25,
+  "stump": 26,
+  "tallgrass": 27,
+  "tallgrass2": 28,
+  "tree": 29,
+  "water1": 30,
+  "water2": 31
+ },
+ "props": {
+  "grass": {},
+  "grass2": {},
+  "grass3": {},
+  "flowers": {},
+  "flowers2": {},
+  "path": {},
+  "path2": {},
+  "sand": {},
+  "path_edge_N": {},
+  "path_edge_S": {},
+  "path_edge_W": {},
+  "path_edge_E": {},
+  "path_edge_NE": {},
+  "path_edge_NW": {},
+  "path_edge_SE": {},
+  "path_edge_SW": {},
+  "path_edge_NS": {},
+  "path_edge_WE": {},
+  "tallgrass": {
+   "encounter": "grass"
+  },
+  "tallgrass2": {
+   "encounter": "grass"
+  },
+  "water1": {
+   "water": true
+  },
+  "water2": {
+   "water": true
+  },
+  "ledge_face": {
+   "ledge": "S"
+  },
+  "tree": {
+   "solid": true
+  },
+  "forest": {
+   "solid": true,
+   "encounter": "forest"
+  },
+  "stump": {},
+  "boulder": {
+   "solid": true
+  },
+  "rock_wall": {
+   "solid": true
+  },
+  "cave_hole": {
+   "solid": true,
+   "warp_hole": true
+  },
+  "sign": {
+   "solid": true,
+   "sign": true
+  },
+  "fence": {
+   "solid": true
+  },
+  "pokeball": {
+   "solid": true,
+   "sign": true
+  }
+ }
+}

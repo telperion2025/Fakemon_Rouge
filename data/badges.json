@@ -1,0 +1,82 @@
+[
+ {
+  "id": "boulder",
+  "name": "Boulder Badge",
+  "leader": "Brock",
+  "gym": "Pewter Gym",
+  "type": "Rock",
+  "stat_boost": "atk",
+  "obedience": null,
+  "hm": "HM05"
+ },
+ {
+  "id": "cascade",
+  "name": "Cascade Badge",
+  "leader": "Misty",
+  "gym": "Cerulean Gym",
+  "type": "Water",
+  "stat_boost": null,
+  "obedience": 30,
+  "hm": "HM01"
+ },
+ {
+  "id": "thunder",
+  "name": "Thunder Badge",
+  "leader": "Lt. Surge",
+  "gym": "Vermilion Gym",
+  "type": "Electric",
+  "stat_boost": "def",
+  "obedience": null,
+  "hm": "HM02"
+ },
+ {
+  "id": "rainbow",
+  "name": "Rainbow Badge",
+  "leader": "Erika",
+  "gym": "Celadon Gym",
+  "type": "Grass",
+  "stat_boost": null,
+  "obedience": 50,
+  "hm": "HM04"
+ },
+ {
+  "id": "soul",
+  "name": "Soul Badge",
+  "leader": "Koga",
+  "gym": "Fuchsia Gym",
+  "type": "Poison",
+  "stat_boost": "spe",
+  "obedience": null,
+  "hm": "HM03"
+ },
+ {
+  "id": "marsh",
+  "name": "Marsh Badge",
+  "leader": "Sabrina",
+  "gym": "Saffron Gym",
+  "type": "Psychic",
+  "stat_boost": null,
+  "obedience": 70,
+  "hm": null
+ },
+ {
+  "id": "volcano",
+  "name": "Volcano Badge",
+  "leader": "Blaine",
+  "gym": "Cinnabar Gym",
+  "type": "Fire",
+  "stat_boost": "spa",
+  "obedience": null,
+  "hm": null
+ },
+ {
+  "id": "earth",
+  "name": "Earth Badge",
+  "leader": "Giovanni",
+  "gym": "Viridian Gym",
+  "type": "Ground",
+  "stat_boost": null,
+  "obedience": 101,
+  "hm": null
+ }
+]

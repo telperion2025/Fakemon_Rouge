@@ -1,0 +1,466 @@
+{
+ "rival1_charmander": {
+  "name": "RIVAL",
+  "cls": "Rival",
+  "sprite": "rival",
+  "ai": "smart",
+  "prize": 175,
+  "party": [
+   {
+    "species": 4,
+    "level": 5,
+    "moves": [
+     "Scratch",
+     "Growl"
+    ]
+   }
+  ],
+  "intro": "RIVAL: Yo! {player}! Let's battle!",
+  "win": "RIVAL: What!?",
+  "lose": "RIVAL: Yeah! Am I great or what?"
+ },
+ "rival1_squirtle": {
+  "name": "RIVAL",
+  "cls": "Rival",
+  "sprite": "rival",
+  "ai": "smart",
+  "prize": 175,
+  "party": [
+   {
+    "species": 7,
+    "level": 5,
+    "moves": [
+     "Tackle",
+     "Tail Whip"
+    ]
+   }
+  ],
+  "intro": "RIVAL: Yo! {player}! Let's battle!",
+  "win": "RIVAL: What!?",
+  "lose": "RIVAL: Yeah! Am I great or what?"
+ },
+ "rival1_bulbasaur": {
+  "name": "RIVAL",
+  "cls": "Rival",
+  "sprite": "rival",
+  "ai": "smart",
+  "prize": 175,
+  "party": [
+   {
+    "species": 1,
+    "level": 5,
+    "moves": [
+     "Tackle",
+     "Growl"
+    ]
+   }
+  ],
+  "intro": "RIVAL: Yo! {player}! Let's battle!",
+  "win": "RIVAL: What!?",
+  "lose": "RIVAL: Yeah! Am I great or what?"
+ },
+ "bug_catcher_a": {
+  "name": "BUG CATCHER",
+  "cls": "Bug Catcher",
+  "sprite": "bug_catcher",
+  "ai": "basic",
+  "prize": 60,
+  "party": [
+   {
+    "species": 13,
+    "level": 6,
+    "moves": [
+     "Poison Sting",
+     "String Shot"
+    ]
+   },
+   {
+    "species": 10,
+    "level": 6,
+    "moves": [
+     "Tackle",
+     "String Shot"
+    ]
+   }
+  ],
+  "intro": "Yo! You have Fakemon! Come on!",
+  "win": "Hmm, that was fun.",
+  "lose": "Oh no! My bugs!"
+ },
+ "bug_catcher_b": {
+  "name": "BUG CATCHER",
+  "cls": "Bug Catcher",
+  "sprite": "bug_catcher",
+  "ai": "basic",
+  "prize": 70,
+  "party": [
+   {
+    "species": 13,
+    "level": 7,
+    "moves": [
+     "Poison Sting",
+     "String Shot"
+    ]
+   },
+   {
+    "species": 14,
+    "level": 7,
+    "moves": [
+     "Harden"
+    ]
+   },
+   {
+    "species": 13,
+    "level": 7,
+    "moves": [
+     "Poison Sting",
+     "String Shot"
+    ]
+   }
+  ],
+  "intro": "I just caught these! Let's go!",
+  "win": "My bugs lost...",
+  "lose": "I win! Yay!"
+ },
+ "bug_catcher_c": {
+  "name": "BUG CATCHER",
+  "cls": "Bug Catcher",
+  "sprite": "bug_catcher",
+  "ai": "basic",
+  "prize": 90,
+  "party": [
+   {
+    "species": 13,
+    "level": 9,
+    "moves": [
+     "Poison Sting",
+     "String Shot"
+    ]
+   }
+  ],
+  "intro": "Fakemon in the forest are mine!",
+  "win": "That wasn't fair!",
+  "lose": "Take that!"
+ },
+ "jr_trainer_a": {
+  "name": "JR. TRAINER",
+  "cls": "Jr. Trainer",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 220,
+  "party": [
+   {
+    "species": 50,
+    "level": 11,
+    "moves": [
+     "Scratch"
+    ]
+   },
+   {
+    "species": 27,
+    "level": 11,
+    "moves": [
+     "Scratch",
+     "Sand-Attack"
+    ]
+   }
+  ],
+  "intro": "Stop right there, kid!",
+  "win": "You're good!",
+  "lose": "Don't mess with me!"
+ },
+ "brock": {
+  "name": "BROCK",
+  "cls": "Gym Leader",
+  "sprite": "gym_brock",
+  "ai": "elite",
+  "prize": 1386,
+  "gym": "pewter",
+  "badge": "boulder",
+  "party": [
+   {
+    "species": 74,
+    "level": 12,
+    "moves": [
+     "Tackle",
+     "Defense Curl"
+    ]
+   },
+   {
+    "species": 95,
+    "level": 14,
+    "moves": [
+     "Tackle",
+     "Screech",
+     "Bide"
+    ]
+   }
+  ],
+  "intro": "I'm BROCK! I'm the PEWTER GYM LEADER! I believe in rock-solid defense!",
+  "win": "I took you for granted...",
+  "lose": "You're Champion material!"
+ },
+ "rocket_j": {
+  "name": "ROCKET",
+  "cls": "Team Rocket",
+  "sprite": "rocker",
+  "ai": "basic",
+  "prize": 480,
+  "party": [
+   {
+    "species": 20,
+    "level": 16,
+    "moves": [
+     "Tackle",
+     "Tail Whip",
+     "Quick Attack",
+     "Hyper Fang"
+    ]
+   }
+  ],
+  "intro": "Stop! This is a holdup!",
+  "win": "Oww! Beaten!",
+  "lose": "Ha! You're nothing!"
+ },
+ "rocket_k": {
+  "name": "ROCKET",
+  "cls": "Team Rocket",
+  "sprite": "rocker",
+  "ai": "basic",
+  "prize": 390,
+  "party": [
+   {
+    "species": 19,
+    "level": 13,
+    "moves": [
+     "Tackle",
+     "Tail Whip",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 41,
+    "level": 13,
+    "moves": [
+     "Leech Life",
+     "Supersonic"
+    ]
+   }
+  ],
+  "intro": "The Fossil? Hand it over!",
+  "win": "Fine, keep it!",
+  "lose": "Team Rocket blasts off again!"
+ },
+ "misty": {
+  "name": "MISTY",
+  "cls": "Gym Leader",
+  "sprite": "gym_misty",
+  "ai": "elite",
+  "prize": 2079,
+  "gym": "cerulean",
+  "badge": "cascade",
+  "party": [
+   {
+    "species": 120,
+    "level": 18,
+    "moves": [
+     "Tackle",
+     "Water Gun"
+    ]
+   },
+   {
+    "species": 121,
+    "level": 21,
+    "moves": [
+     "Tackle",
+     "Water Gun",
+     "BubbleBeam"
+    ]
+   }
+  ],
+  "intro": "Hi! I'm MISTY of CERULEAN GYM! Water-type Fakemon are my specialty!",
+  "win": "You're too much!",
+  "lose": "You earned the CASCADE BADGE!"
+ },
+ "rival3": {
+  "name": "RIVAL",
+  "cls": "Rival",
+  "sprite": "rival",
+  "ai": "elite",
+  "prize": 1300,
+  "party": [
+   {
+    "species": 17,
+    "level": 18,
+    "moves": [
+     "Gust",
+     "Sand-Attack",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 20,
+    "level": 16,
+    "moves": [
+     "Tackle",
+     "Tail Whip",
+     "Quick Attack",
+     "Hyper Fang"
+    ]
+   },
+   {
+    "species": 63,
+    "level": 20,
+    "moves": [
+     "Teleport",
+     "Confusion",
+     "Disable"
+    ]
+   },
+   {
+    "species": 5,
+    "level": 22,
+    "moves": [
+     "Scratch",
+     "Growl",
+     "Ember",
+     "Leer"
+    ]
+   }
+  ],
+  "intro": "RIVAL: {player}! Grr! You picked a good one!",
+  "win": "RIVAL: Argh!",
+  "lose": "RIVAL: Hmph! I'll get you next time!"
+ },
+ "route3_bugcatcher": {
+  "name": "BUG CATCHER",
+  "cls": "Bug Catcher",
+  "sprite": "bug_catcher",
+  "ai": "basic",
+  "prize": 90,
+  "party": [
+   {
+    "species": 10,
+    "level": 9,
+    "moves": [
+     "Tackle",
+     "String Shot"
+    ]
+   },
+   {
+    "species": 13,
+    "level": 9,
+    "moves": [
+     "Poison Sting",
+     "String Shot"
+    ]
+   },
+   {
+    "species": 10,
+    "level": 9,
+    "moves": [
+     "Tackle",
+     "String Shot"
+    ]
+   }
+  ],
+  "intro": "My bugs are tough!",
+  "win": "Beaten by bugs...",
+  "lose": "My bugs win!"
+ },
+ "route3_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 330,
+  "party": [
+   {
+    "species": 16,
+    "level": 11,
+    "moves": [
+     "Gust",
+     "Sand-Attack"
+    ]
+   },
+   {
+    "species": 19,
+    "level": 11,
+    "moves": [
+     "Tackle",
+     "Tail Whip",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 27,
+    "level": 11,
+    "moves": [
+     "Scratch",
+     "Sand-Attack"
+    ]
+   }
+  ],
+  "intro": "This tunnel is mine!",
+  "win": "Diglett would have won!",
+  "lose": "Haha! Take that!"
+ },
+ "route3_lass": {
+  "name": "LASS",
+  "cls": "Lass",
+  "sprite": "lass",
+  "ai": "basic",
+  "prize": 240,
+  "party": [
+   {
+    "species": 39,
+    "level": 12,
+    "moves": [
+     "Sing",
+     "Pound"
+    ]
+   },
+   {
+    "species": 16,
+    "level": 12,
+    "moves": [
+     "Gust",
+     "Quick Attack"
+    ]
+   }
+  ],
+  "intro": "I'm on my way to MT. MOON!",
+  "win": "I'll train more!",
+  "lose": "You're strong!"
+ },
+ "route4_lass": {
+  "name": "LASS",
+  "cls": "Lass",
+  "sprite": "lass",
+  "ai": "basic",
+  "prize": 420,
+  "party": [
+   {
+    "species": 16,
+    "level": 14,
+    "moves": [
+     "Gust",
+     "Sand-Attack",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 29,
+    "level": 14,
+    "moves": [
+     "Tackle",
+     "Scratch",
+     "Poison Sting"
+    ]
+   }
+  ],
+  "intro": "You're going to CERULEAN? Me too!",
+  "win": "I'll get stronger!",
+  "lose": "Wow! So strong!"
+ }
+}
