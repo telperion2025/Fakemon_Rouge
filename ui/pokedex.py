@@ -53,8 +53,8 @@ class PokedexScene(Scene):
                 break
             y = 18 + row * 13
             if d - 1 == self.idx:
-                ren.draw_text(4, y, '▶', 0)
+                ren.draw_text(4, y, '▶', 3)
             sp = self.game.data.species(d)
             mark = '●' if d in st.pokedex_caught else ('○' if d in st.pokedex_seen else ' ')
             name = sp['name'].upper() if d in st.pokedex_seen else '----------'
-            ren.draw_text(12, y, '%s %03d %s' % (mark, d, name), 0)
+            ren.draw_text(12, y, '%s %03d %s' % (mark, d, name), 3)

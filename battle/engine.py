@@ -756,29 +756,29 @@ class BattleScene(Scene):
     def _hp_box(self, ren, x, y, mon, enemy):
         ren.rect(x, y, 64, 24, 0)
         ren.rect(x + 1, y + 1, 62, 22, 3, fill=False)
-        ren.draw_text(x + 4, y + 3, mon.name.upper(), 0)
+        ren.draw_text(x + 4, y + 3, mon.name.upper(), 3)
         lvl = 'Lv%d' % mon.level
-        ren.draw_text(x + 64 - 6 - ren.text_width(lvl), y + 3, lvl, 0)
+        ren.draw_text(x + 64 - 6 - ren.text_width(lvl), y + 3, lvl, 3)
         # hp bar
         bw = 48
         frac = mon.hp / mon.max_hp()
-        ren.draw_text(x + 4, y + 11, 'HP', 0)
+        ren.draw_text(x + 4, y + 11, 'HP', 3)
         ren.rect(x + 16, y + 12, bw, 4, 3)
         col = 1 if frac > 0.5625 else (2 if frac > 0.207 else 3)  # A.11 thresholds
         ren.rect(x + 16, y + 12, int(bw * frac), 4, col)
         if not enemy:
-            ren.draw_text(x + 40, y + 16, '%d/%d' % (mon.hp, mon.max_hp()), 0)
+            ren.draw_text(x + 40, y + 16, '%d/%d' % (mon.hp, mon.max_hp()), 3)
         if mon.status:
-            ren.draw_text(x + 4, y + 16 if enemy else y + 16, mon.status, 0)
+            ren.draw_text(x + 4, y + 16 if enemy else y + 16, mon.status, 3)
 
     def _text_box(self, ren):
         ren.rect(0, 96, VW, 48, 0)
         ren.rect(0, 96, VW, 48, 3, fill=False)
         if self.cur_text:
             for i, line in enumerate(wrap(self.cur_text.visible(), 24)[:3]):
-                ren.draw_text(8, 104 + i * 9, line, 0)
+                ren.draw_text(8, 104 + i * 9, line, 3)
             if self.cur_text.done and (self.tick // 30) % 2 == 0:
-                ren.draw_text(VW - 12, 136, '▼', 0)
+                ren.draw_text(VW - 12, 136, '▼', 3)
 
     def _menu_box(self, ren, opts, idx):
         w = 56
@@ -786,8 +786,8 @@ class BattleScene(Scene):
         ren.rect(VW - w - 8, 96, w, 48, 3, fill=False)
         for i, o in enumerate(opts):
             col, row = i % 2, i // 2
-            ren.draw_text(VW - w - 2 + col * 28, 102 + row * 14, o, 0)
-        ren.draw_text(VW - w - 6 + (idx % 2) * 28, 102 + (idx // 2) * 14, '▶', 0)
+            ren.draw_text(VW - w - 2 + col * 28, 102 + row * 14, o, 3)
+        ren.draw_text(VW - w - 6 + (idx % 2) * 28, 102 + (idx // 2) * 14, '▶', 3)
 
     def _move_box(self, ren):
         mon = self.player_side.current
@@ -796,10 +796,10 @@ class BattleScene(Scene):
         ren.rect(VW - w - 8, 96, w, 48, 3, fill=False)
         for i, mv in enumerate(mon.moves):
             col, row = i % 2, i // 2
-            ren.draw_text(VW - w - 2 + col * 38, 102 + row * 14, mv['name'].upper()[:9], 0)
-        ren.draw_text(VW - w - 6 + (self.move_idx % 2) * 38, 102 + (self.move_idx // 2) * 14, '▶', 0)
+            ren.draw_text(VW - w - 2 + col * 38, 102 + row * 14, mv['name'].upper()[:9], 3)
+        ren.draw_text(VW - w - 6 + (self.move_idx % 2) * 38, 102 + (self.move_idx // 2) * 14, '▶', 3)
         mv = mon.moves[self.move_idx]
-        ren.draw_text(8, 100, 'PP %d/%d' % (mv['pp'], mv['max_pp']), 0)
+        ren.draw_text(8, 100, 'PP %d/%d' % (mv['pp'], mv['max_pp']), 3)
 
     def _list_box(self, ren, entries, idx, title=''):
         w = 88
@@ -809,10 +809,10 @@ class BattleScene(Scene):
         for i, (name, sub) in enumerate(entries[:4]):
             y = 100 + i * 11
             if i == idx:
-                ren.draw_text(VW - w - 4, y, '▶', 0)
-            ren.draw_text(VW - w + 4, y, name[:12], 0)
+                ren.draw_text(VW - w - 4, y, '▶', 3)
+            ren.draw_text(VW - w + 4, y, name[:12], 3)
             sub = str(sub)
-            ren.draw_text(VW - 12 - ren.text_width(sub), y, sub, 0)
+            ren.draw_text(VW - 12 - ren.text_width(sub), y, sub, 3)
 
     def exit(self):
         pass

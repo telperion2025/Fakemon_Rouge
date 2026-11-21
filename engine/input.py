@@ -29,12 +29,29 @@ class Input:
         self._repeat = {}      # button -> frames until repeat fires
         self.repeat_delay = 24  # frames before auto-repeat starts
         self.repeat_rate = 6
+        self.text_mode = False  # name entry: letters type instead of pressing buttons
 
     # GB: only the D-pad auto-repeats; A/B/START/SELECT fire once per tap
     NO_REPEAT = ('a', 'b', 'start', 'select')
 
     def handle_event(self, ev):
         if ev.type == pygame.KEYDOWN:
+            if self.text_mode:
+                # only Backspace/Esc (=B) and Enter/M (=START) act as buttons;
+                # every other printable key is text input, never a GB button
+                if ev.key in (pygame.K_BACKSPACE, pygame.K_ESCAPE):
+                    b = 'b'
+                elif ev.key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_m):
+                    b = 'start'
+                else:
+                    b = None
+                if b:
+                    if b not in self.held:
+                        self.pressed.add(b)
+                    self.held.add(b)
+                elif getattr(ev, 'unicode', '') and ev.unicode.isprintable():
+                    self.chars.append(ev.unicode)
+                return
             b = KEYMAP.get(ev.key)
             if b:
                 if b not in self.held:

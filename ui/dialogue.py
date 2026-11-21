@@ -46,6 +46,6 @@ class DialogueScene(Scene):
         ren.rect(0, 96, VW, 48, 3, fill=False)
         if self.tb:
             for i, line in enumerate(wrap(self.tb.visible(), 24)[:3]):
-                ren.draw_text(8, 104 + i * 9, line, 0)
+                ren.draw_text(8, 104 + i * 9, line, 3)
             if self.tb.done:
-                ren.draw_text(VW - 12, 136, '▼', 0)
+                ren.draw_text(VW - 12, 136, '▼', 3)

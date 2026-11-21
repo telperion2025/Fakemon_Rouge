@@ -94,8 +94,8 @@ class ShopScene(Scene):
             for i, o in enumerate(self.root_opts):
                 y = 52 + i * 14
                 if i == self.idx:
-                    ren.draw_text(16, y, '▶', 0)
-                ren.draw_text(24, y, o, 0)
+                    ren.draw_text(16, y, '▶', 3)
+                ren.draw_text(24, y, o, 3)
         elif self.mode == 'buy':
             ren.draw_text(8, 44, 'BUY WHAT?', 3)
             for i, iid in enumerate(self.stock):
@@ -103,25 +103,25 @@ class ShopScene(Scene):
                 if i > 6:
                     break
                 if i == self.idx:
-                    ren.draw_text(12, y, '▶', 0)
-                ren.draw_text(20, y, self.game.data.item(iid)['name'].upper(), 0)
-                ren.draw_text(VW - 40, y, '¥%d' % self.game.data.item(iid)['price'], 0)
+                    ren.draw_text(12, y, '▶', 3)
+                ren.draw_text(20, y, self.game.data.item(iid)['name'].upper(), 3)
+                ren.draw_text(VW - 40, y, '¥%d' % self.game.data.item(iid)['price'], 3)
             if len(self.stock) > 6:
-                ren.draw_text(12, 58 + 7 * 11, '...', 0)
+                ren.draw_text(12, 58 + 7 * 11, '...', 3)
             y = 58 + min(7, len(self.stock)) * 11
             if self.idx == len(self.stock):
-                ren.draw_text(12, y, '▶', 0)
-            ren.draw_text(20, y, 'QUIT', 0)
+                ren.draw_text(12, y, '▶', 3)
+            ren.draw_text(20, y, 'QUIT', 3)
         else:
             sellables = [(iid, c) for iid, c in st.bag.items() if self.game.data.item(iid).get('sell', 0) > 0]
             ren.draw_text(8, 44, 'SELL WHAT?', 3)
             for i, (iid, c) in enumerate(sellables[:7]):
                 y = 58 + i * 11
                 if i == self.idx:
-                    ren.draw_text(12, y, '▶', 0)
-                ren.draw_text(20, y, self.game.data.item(iid)['name'].upper(), 0)
-                ren.draw_text(VW - 40, y, '¥%d' % self.game.data.item(iid)['sell'], 0)
+                    ren.draw_text(12, y, '▶', 3)
+                ren.draw_text(20, y, self.game.data.item(iid)['name'].upper(), 3)
+                ren.draw_text(VW - 40, y, '¥%d' % self.game.data.item(iid)['sell'], 3)
             y = 58 + min(7, len(sellables)) * 11
             if self.idx == len(sellables):
-                ren.draw_text(12, y, '▶', 0)
-            ren.draw_text(20, y, 'QUIT', 0)
+                ren.draw_text(12, y, '▶', 3)
+            ren.draw_text(20, y, 'QUIT', 3)

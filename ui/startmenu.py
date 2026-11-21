@@ -57,5 +57,5 @@ class StartMenuScene(Scene):
         for i, (label, _k) in enumerate(self.ITEMS):
             col, row = i % 2, i // 2
             txt = st.name.upper() if label == 'NAME' else label
-            ren.draw_text(x + 8 + col * 30, y + 8 + row * 14, txt[:5], 0)
-        ren.draw_text(x + 3 + (self.idx % 2) * 30, y + 8 + (self.idx // 2) * 14, '▶', 0)
+            ren.draw_text(x + 8 + col * 30, y + 8 + row * 14, txt[:5], 3)
+        ren.draw_text(x + 3 + (self.idx % 2) * 30, y + 8 + (self.idx // 2) * 14, '▶', 3)

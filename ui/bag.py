@@ -161,15 +161,15 @@ class BagScene(Scene):
         ren.draw_text(8, 6, 'BAG', 3, scale=2)
         # pocket tabs
         for i, p in enumerate(['ITEMS', 'BALLS', 'TM/HM', 'KEY']):
-            ren.draw_text(8 + i * 38, 30, ('<' + p + '>') if i == self.pocket else p, 0 if i == self.pocket else 3)
+            ren.draw_text(8 + i * 38, 30, ('<' + p + '>') if i == self.pocket else p, 3 if i == self.pocket else 2)
         items = self._items()
         if not items:
             ren.draw_text(8, 48, '(empty)', 3)
         for i, (iid, c) in enumerate(items[:9]):
             y = 44 + i * 11
             if i == self.idx:
-                ren.draw_text(4, y, '▶', 0)
+                ren.draw_text(4, y, '▶', 3)
             name = self.game.data.item(iid)['name'].upper()
-            ren.draw_text(12, y, name[:16], 0)
-            ren.draw_text(VW - 20, y, 'x%d' % c, 0)
+            ren.draw_text(12, y, name[:16], 3)
+            ren.draw_text(VW - 20, y, 'x%d' % c, 3)
         ren.draw_text(8, 136, 'SELECT: REORDER   B: BACK', 2)

@@ -39,9 +39,9 @@ class MenuScene(Scene):
         ren.rect(self.x, self.y, w, h, 3, fill=False)
         yy = self.y + 4
         if self.title:
-            ren.draw_text(self.x + 6, yy, self.title, 0)
+            ren.draw_text(self.x + 6, yy, self.title, 3)
             yy += 10
         for i, o in enumerate(self.options):
             if i == self.idx:
-                ren.draw_text(self.x + 3, yy + i * 10, '▶', 0)
-            ren.draw_text(self.x + 9, yy + i * 10, o, 0)
+                ren.draw_text(self.x + 3, yy + i * 10, '▶', 3)
+            ren.draw_text(self.x + 9, yy + i * 10, o, 3)

@@ -76,18 +76,18 @@ class PartyScene(Scene):
         for i, m in enumerate(st.party):
             y = 8 + i * 22
             if i == self.idx and self.mode in ('list', 'actions'):
-                ren.draw_text(4, y + 4, '▶', 0)
-            ren.draw_text(12, y, m.name.upper(), 0)
-            ren.draw_text(96, y, 'Lv%d' % m.level, 0)
+                ren.draw_text(4, y + 4, '▶', 3)
+            ren.draw_text(12, y, m.name.upper(), 3)
+            ren.draw_text(96, y, 'Lv%d' % m.level, 3)
             # hp bar
             ren.rect(48, y + 9, 72, 5, 3)
             ren.rect(48, y + 9, int(72 * m.hp / m.max_hp()), 5, hp_color(m))
-            ren.draw_text(124, y + 9, '%d/%d' % (m.hp, m.max_hp()), 0)
+            ren.draw_text(124, y + 9, '%d/%d' % (m.hp, m.max_hp()), 3)
             if m.status:
-                ren.draw_text(12, y + 10, m.status, 0)
+                ren.draw_text(12, y + 10, m.status, 3)
         if self.mode == 'actions':
             ren.rect(VW - 70, 96, 62, 40, 0)
             ren.rect(VW - 70, 96, 62, 40, 3, fill=False)
             for i, o in enumerate(['SUMMARY', 'SWITCH', 'CANCEL']):
-                ren.draw_text(VW - 62, 102 + i * 11, o, 0)
-            ren.draw_text(VW - 66, 102 + getattr(self, 'act_idx', 0) * 11, '▶', 0)
+                ren.draw_text(VW - 62, 102 + i * 11, o, 3)
+            ren.draw_text(VW - 66, 102 + getattr(self, 'act_idx', 0) * 11, '▶', 3)
