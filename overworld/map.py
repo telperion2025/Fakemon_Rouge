@@ -127,7 +127,7 @@ class GameMap:
         """Pre-render ground+objects+overlay to one surface (doc 4.3)."""
         if self._surface:
             return self._surface
-        surf = pygame.Surface((self.w * TILE, self.h * TILE))
+        surf = pygame.Surface((self.w * TILE, self.h * TILE), pygame.SRCALPHA)
         self._anim_tiles = []
         for ln in ('ground', 'objects', 'overlay'):
             if ln not in self.layers:
@@ -213,7 +213,7 @@ class World:
         maxx = max(p[0] + self.get_map(k).w for k, p in placed.items())
         maxy = max(p[1] + self.get_map(k).h for k, p in placed.items())
         W, H = maxx - minx, maxy - miny
-        surf = pygame.Surface((W * TILE, H * TILE))
+        surf = pygame.Surface((W * TILE, H * TILE), pygame.SRCALPHA)
         owner = [[None] * W for _ in range(H)]
         origin = {}
         for mid, (ox, oy) in placed.items():

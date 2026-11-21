@@ -70,3 +70,31 @@ def test_render_smoke(game):
             g.tick()
         n += 1
     assert not isinstance(g.scenes.top(), BattleScene)
+
+
+def test_map_edges_no_black(game):
+    """Gap cells between connected maps must be transparent, not opaque black:
+    the composed map surface is SRCALPHA and the renderer clears to the light
+    background, so out-of-map areas blend into the background."""
+    import pygame
+    from data import get_data
+    from overworld.map import World
+    w = World(get_data())
+    w.set_current('pallet_town')
+    surf = w.composed()['surface']
+    assert surf.get_flags() & pygame.SRCALPHA
+    black = pygame.Color(0, 0, 0, 255)
+    assert not any(surf.get_at((x, y)) == black
+                   for x in range(0, surf.get_width(), 4)
+                   for y in range(0, surf.get_height(), 4)), 'opaque black gap pixels in composed map'
+    g = game
+    press(g, START)
+    press(g, START)
+    g.start_overworld('pallet_town', 9, 1, 'N')   # north seam with route1
+    for _ in range(10):
+        g.tick()
+    g.renderer.clear(0)
+    g.scenes.render(g.renderer)
+    buf = g.renderer.buffer
+    assert not any(buf.get_at((x, y)) == black for x in range(160) for y in range(144)), \
+        'black pixels in the rendered viewport'
