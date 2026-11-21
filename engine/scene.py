@@ -47,6 +47,13 @@ class SceneManager:
             self.stack.append(scene)
         scene.enter()
 
+    def reset(self, scene):
+        """Drop the whole stack (e.g. leaving the title screen) and push one scene."""
+        while self.stack:
+            self.stack.pop().exit()
+        self.stack.append(scene)
+        scene.enter()
+
     def top(self):
         return self.stack[-1] if self.stack else None
 

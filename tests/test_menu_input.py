@@ -17,7 +17,7 @@ def test_start_menu_hold_start_no_autoselect(game):
     assert isinstance(g.scenes.top(), OverworldScene)
     hold(g, START, 60)                    # held START: open once, select nothing
     assert isinstance(g.scenes.top(), StartMenuScene)
-    assert names(g) == ['TitleScene', 'OverworldScene', 'StartMenuScene']
+    assert names(g) == ['OverworldScene', 'StartMenuScene']
     press(g, A)                           # open DEX
     assert isinstance(g.scenes.top(), PokedexScene)
     press(g, B)                           # back to START menu

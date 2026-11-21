@@ -98,3 +98,34 @@ def test_map_edges_no_black(game):
     buf = g.renderer.buffer
     assert not any(buf.get_at((x, y)) == black for x in range(160) for y in range(144)), \
         'black pixels in the rendered viewport'
+
+
+def test_only_water_animates(game):
+    """Gen 1: only water tiles animate. Grass/path must stay static between
+    animation frames (they used to flicker, looking erratic)."""
+    from battle.pokemon import Pokemon
+    import random
+    g = game
+    press(g, START)
+    press(g, START)
+    g.state.party.append(Pokemon(1, 20, ot='TESTER', rng=random.Random(1)))
+    g.start_overworld('route2', 6, 12, 'S')     # grass/path map, no water
+    ow = g.scenes.top()
+    for _ in range(5):
+        g.tick()
+    assert ow.world.get_map('route2')._anim_tiles == []
+    g.renderer.clear(0)
+    g.scenes.render(g.renderer)
+    a = g.renderer.buffer.copy()
+    for _ in range(20):
+        g.tick()
+    g.renderer.clear(0)
+    g.scenes.render(g.renderer)
+    b = g.renderer.buffer.copy()
+    assert all(a.get_at((x, y)) == b.get_at((x, y)) for x in range(0, 160, 2) for y in range(0, 144, 2)), \
+        'non-water tiles must not flicker'
+    g.start_overworld('cerulean_city', 10, 14, 'S')   # has water
+    ow = g.scenes.top()
+    for _ in range(5):
+        g.tick()
+    assert ow.world.get_map('cerulean_city')._anim_tiles, 'water should animate'

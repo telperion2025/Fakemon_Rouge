@@ -151,7 +151,7 @@ class Game:
         if x is not None:
             self.state.x, self.state.y = x, y
         self.state.direction = direction
-        self.scenes.replace(OverworldScene(self))
+        self.scenes.reset(OverworldScene(self))
 
     def start_battle(self, trainer_id=None, wild=None, on_end=None, back_to=None):
         from battle.engine import BattleScene

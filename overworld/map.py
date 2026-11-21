@@ -7,9 +7,11 @@ import pygame
 from engine.spritesheet import load_image
 from engine.renderer import TILE
 
-ANIM = {'water1': 'water2', 'tallgrass': 'tallgrass2', 'grass': 'grass2', 'grass2': 'grass3',
-        'flowers': 'flowers2', 'path': 'path2', 'floor': 'floor2'}
+ANIM = {'water1': 'water2'}   # Gen 1 only animates water; grass/path stay static
 SKIP_TILES = {'pokeball'}  # drawn dynamically from the items list
+# ground tiles that auto-join with edge tiles at group boundaries (path edges)
+JOIN_GROUPS = {'path': 'path', 'path2': 'path', 'sand': 'sand'}
+EDGE_SIDES = ('N', 'S', 'W', 'E')
 
 class Tileset:
     def __init__(self, data, name):
@@ -123,6 +125,39 @@ class GameMap:
                 return it
         return None
 
+    def _connected_edges(self):
+        """Sides of this map that have a seamless connection (no edge fringe)."""
+        out = set()
+        for c in self.data.connections:
+            if c['a'] == self.id:
+                out.add(c['edge_a'])
+            if c['b'] == self.id:
+                out.add(c['edge_b'])
+        return out
+
+    def _edge_tile(self, x, y, ts_name, tile):
+        """Auto edge-join: ground cells at a group boundary get the matching
+        edge tile from the tileset (path_edge_N, _NE, _NS, ...). Cells on a
+        connected map edge keep the plain tile so paths continue seamlessly."""
+        grp = JOIN_GROUPS.get(tile)
+        if grp != 'path':
+            return tile
+        conn = self._connected_edges()
+        sides = ''
+        for d, (dx, dy) in (('N', (0, -1)), ('S', (0, 1)), ('W', (-1, 0)), ('E', (1, 0))):
+            if d in conn:
+                continue
+            nt = self.tile_at('ground', x + dx, y + dy)
+            if not (nt and JOIN_GROUPS.get(nt[1]) == grp):
+                sides += d
+        if not sides:
+            return tile
+        key = 'path_edge_' + sides
+        ts = self.tileset(ts_name)
+        if key in ts.tiles:
+            return key
+        return tile
+
     def render_surface(self):
         """Pre-render ground+objects+overlay to one surface (doc 4.3)."""
         if self._surface:
@@ -138,6 +173,8 @@ class GameMap:
                     if not t:
                         continue
                     ts_name, tile = t
+                    if ln == 'ground' and tile in JOIN_GROUPS:
+                        tile = self._edge_tile(x, y, ts_name, tile)
                     if tile in SKIP_TILES:
                         continue
                     ts = self.tileset(ts_name)
