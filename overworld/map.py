@@ -172,7 +172,11 @@ class World:
 
     def set_current(self, map_id):
         self.current = map_id
-        self._composed = None
+        # keep the composed frame (and its coordinate system) when moving into
+        # an already-stitched neighbour; only re-anchor when warping somewhere new
+        c = self._composed
+        if c is None or map_id not in c['origin']:
+            self._composed = None
 
     def connections_for(self, map_id):
         out = []

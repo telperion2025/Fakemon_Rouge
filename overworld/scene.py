@@ -30,7 +30,9 @@ class OverworldScene(Scene):
         self.world.set_current(map_id)
         st.map_id = map_id
         st.x, st.y, st.direction = x, y, direction
-        self.player = Player(x, y, direction)
+        cx, cy = self.world.to_composed(map_id, x, y)
+        self.player = Player(cx, cy, direction)
+        self.player.x, self.player.y = x, y
         m = self.world.get_map(map_id)
         self.npcs = {}
         for spec in m.npcs_def:
@@ -49,7 +51,7 @@ class OverworldScene(Scene):
     def try_step(self, dx, dy):
         st = self.game.state
         p = self.player
-        cx, cy = self.world.to_composed(self.world.current, p.x + dx, p.y + dy)
+        cx, cy = p.cx + dx, p.cy + dy
         comp = self.world.composed()
         if not (0 <= cx < comp['w'] and 0 <= cy < comp['h']):
             self.game.audio.play_sfx('bump')
@@ -62,9 +64,7 @@ class OverworldScene(Scene):
         props = m.props_at(lx, ly)
         # ledges: one-way hop down (doc 4.1)
         if props.get('ledge'):
-            if dy == 1:
-                pass  # allowed
-            else:
+            if dy != 1:
                 self.game.audio.play_sfx('bump')
                 return False
         elif props.get('solid'):
@@ -75,22 +75,18 @@ class OverworldScene(Scene):
             if not (st.has_item('hm03') and 'soul' in st.badges and self._knows_surf()):
                 self.game.audio.play_sfx('bump')
                 return False
-        # npcs block
-        for npc in self.npcs.values():
-            if npc.visible(st.flags) and npc.x == lx and npc.y == ly and self.world.current == mid:
-                self.game.audio.play_sfx('bump')
-                return False
-        # cross into a connected neighbour map seamlessly (doc 4.2)
-        if mid != self.world.current:
-            ox, oy = comp['origin'][mid]
-            p.x, p.y = cx - ox, cy - oy
-            self.world.set_current(mid)
-            self.map = self.world.get_map(mid)
-            st.map_id = mid
-            st.x, st.y = p.x, p.y
-            self._refresh_npcs()
-            from engine import save as save_mod
-            save_mod.save_game(save_mod.AUTOSAVE_FILE, st.serialize())
+        # npcs block (live positions in the current map, static defs in a neighbour)
+        if mid == self.world.current:
+            blockers = [(n.x, n.y) for n in self.npcs.values() if n.visible(st.flags)]
+        else:
+            blockers = [(s['x'], s['y']) for s in m.npcs_def
+                         if s.get('cond_flag') is None or s['cond_flag'] in st.flags]
+        if (lx, ly) in blockers:
+            self.game.audio.play_sfx('bump')
+            return False
+        # crossing into a connected neighbour is seamless (doc 4.2): composed
+        # coords above already landed in the right cell; the map switch and
+        # local x/y sync happen in on_arrive()
         return True
 
     def _refresh_npcs(self):
@@ -114,7 +110,20 @@ class OverworldScene(Scene):
     def on_arrive(self):
         st = self.game.state
         p = self.player
-        st.x, st.y = p.x, p.y
+        mid, lx, ly = self.world.to_local(p.cx, p.cy)
+        if mid is None:
+            return
+        if mid != self.world.current:
+            self.world.set_current(mid)
+            st.map_id = mid
+            self._refresh_npcs()
+            from engine import save as save_mod
+            save_mod.save_game(save_mod.AUTOSAVE_FILE, st.serialize())
+        # re-anchor into the (possibly rebuilt) composed frame, then sync local
+        p.cx, p.cy = self.world.to_composed(mid, lx, ly)
+        p.px, p.py = p.cx * 16, p.cy * 16
+        p.x, p.y = lx, ly
+        st.x, st.y = lx, ly
         # repel
         if st.repel_steps > 0:
             st.repel_steps -= 1
@@ -175,7 +184,7 @@ class OverworldScene(Scene):
             return
         p = self.player
         dx, dy = {'N': (0, -1), 'S': (0, 1), 'W': (-1, 0), 'E': (1, 0)}[p.dir]
-        cx, cy = self.world.to_composed(self.world.current, p.x + dx, p.y + dy)
+        cx, cy = p.cx + dx, p.cy + dy
         mid, lx, ly = self.world.to_local(cx, cy)
         if mid is None:
             return
@@ -335,7 +344,8 @@ class OverworldScene(Scene):
                 frame = player_char.frame(self.player.dir, step)
                 ren.buffer.blit(frame, (int(self.player.px) - self.cam_x, int(self.player.py) - self.cam_y))
             else:
-                obj.render(ren, self.cam_x, self.cam_y, self.tick)
+                ox, oy = self.world.to_composed(self.world.current, obj.x, obj.y)
+                obj.render(ren, ox * 16 - self.cam_x, oy * 16 - self.cam_y, self.tick)
         # exclamation mark
         if self.exclaim:
             npc = self.exclaim[0]

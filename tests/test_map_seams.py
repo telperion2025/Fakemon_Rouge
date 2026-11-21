@@ -1,0 +1,58 @@
+"""Map-seam regression tests: crossing a seamless connection must keep the
+player's composed pixel position consistent with the camera (sprite stays
+centered, no double-advance, no wrong map), and battles must never start with
+an empty/fainted party (used to crash BattleScene.render with IndexError)."""
+import random
+import pygame
+from conftest import press, START, hold, walk, UP, LEFT
+from battle.engine import BattleScene
+from battle.pokemon import Pokemon
+from overworld.scene import OverworldScene
+
+def test_seam_crossing_coordinates(game):
+    g = game
+    press(g, START)
+    press(g, START)
+    g.state.party.append(Pokemon(1, 20, ot='TESTER', rng=random.Random(1)))
+    g.start_overworld('pallet_town', 12, 6, 'S')
+    ow = g.scenes.top()
+    walk(g, 'left', 3)                    # -> (9,6)
+    walk(g, 'up', 6)                      # -> pallet (9,0)
+    assert g.state.map_id == 'pallet_town' and (g.state.x, g.state.y) == (9, 0)
+    walk(g, 'up', 1)                      # cross into route1
+    assert g.state.map_id == 'route1', g.state.map_id
+    assert g.state.y == 19, g.state.y     # no double-advance past the seam
+    p = ow.player
+    cx, cy = ow.world.to_composed('route1', g.state.x, g.state.y)
+    assert (p.cx, p.cy) == (cx, cy)
+    assert (p.px, p.py) == (cx * 16, cy * 16)
+    for _ in range(5):
+        g.tick()
+    # sprite is rendered at composed pos minus camera: always on screen
+    sx, sy = p.px - ow.cam_x, p.py - ow.cam_y
+    assert 0 <= sx < 160 and 0 <= sy < 144, (sx, sy)
+
+def test_no_black_in_viewport_across_seam(game):
+    g = game
+    press(g, START)
+    press(g, START)
+    g.state.party.append(Pokemon(1, 20, ot='TESTER', rng=random.Random(1)))
+    g.start_overworld('pallet_town', 9, 1, 'N')
+    black = pygame.Color(0, 0, 0, 255)
+    for _ in range(4):
+        hold(g, UP, 12)                   # walk across the pallet/route1 seam
+        g.renderer.clear(0)
+        g.scenes.render(g.renderer)
+        buf = g.renderer.buffer
+        assert not any(buf.get_at((x, y)) == black for x in range(160) for y in range(144)), \
+            'black pixels visible while crossing a map seam at %s (%d,%d)' % (g.state.map_id, g.state.x, g.state.y)
+
+def test_battle_with_no_living_mon_does_not_crash(game):
+    g = game
+    press(g, START)
+    press(g, START)
+    assert not g.state.party
+    g.start_battle(wild=Pokemon(16, 3, ot='WILD', rng=random.Random(2)))
+    for _ in range(10):
+        g.tick()                           # must not raise IndexError in render
+    assert not isinstance(g.scenes.top(), BattleScene)

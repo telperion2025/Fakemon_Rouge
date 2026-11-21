@@ -155,6 +155,12 @@ class Game:
 
     def start_battle(self, trainer_id=None, wild=None, on_end=None, back_to=None):
         from battle.engine import BattleScene
+        if not any(m.hp > 0 for m in self.state.party):
+            # no living FAKEMON: cannot battle (would crash the battle scene);
+            # resolve immediately as a loss so scripted battles can whiteout
+            if on_end:
+                on_end(False)
+            return
         scene = BattleScene(self, trainer_id=trainer_id, wild=wild, on_end=on_end)
         self.scenes.push(scene)
 

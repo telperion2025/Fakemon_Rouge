@@ -59,7 +59,8 @@ class NPC:
         d = {'N': (0, -1), 'S': (0, 1), 'W': (-1, 0), 'E': (1, 0)}[self.dir]
         return [(self.x + d[0] * i, self.y + d[1] * i) for i in range(1, self.sight + 1)]
 
-    def render(self, ren, cam_x, cam_y, tick):
+    def render(self, ren, px, py, tick):
+        """px, py = composed pixel position on screen (already camera-adjusted)."""
         step = 0 if self.moving == 0 else (1 if (tick // 8) % 2 == 0 else 2)
         frame = self.char.frame(self.dir, step)
-        ren.buffer.blit(frame, (self.x * 16 - cam_x, self.y * 16 - cam_y))
+        ren.buffer.blit(frame, (px, py))

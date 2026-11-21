@@ -30,7 +30,9 @@ class BattleSide:
 
     @property
     def current(self):
-        return self.mons[self.active]
+        if 0 <= self.active < len(self.mons):
+            return self.mons[self.active]
+        return self.mons[0] if self.mons else None
 
 class BattleScene(Scene):
     def __init__(self, game, trainer_id=None, wild=None, on_end=None):
@@ -723,6 +725,8 @@ class BattleScene(Scene):
         ren.clear(0)
         pmon = self.player_side.current
         emon = self.enemy_side.current
+        if pmon is None or emon is None:
+            return
         # enemy sprite
         es = battle_sprite(self.data, emon.dex, back=False)
         if self.is_trainer and self.enemy_sprite_name:
