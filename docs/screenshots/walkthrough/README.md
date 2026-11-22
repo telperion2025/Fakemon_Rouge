@@ -1,6 +1,6 @@
 # Scripted walkthrough — frame every 10 ticks
 
-137 frames (`f0001.png` … `f0137.png`, 480x432 = 160x144 buffer at 3x) captured
+133 frames (`f0001.png` … `f0133.png`, 480x432 = 160x144 buffer at 3x) captured
 while running the scripted headless playthrough
 (`tests/test_playthrough.py::test_full_playthrough`) via
 `tools/capture_walkthrough.py` (seed 1234, deterministic).

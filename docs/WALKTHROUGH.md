@@ -1,0 +1,134 @@
+# FakeMon Rouge — Walkthrough & progress checklist
+
+A checkable playthrough of the implemented slice. Tick each box as you verify
+it in the real game (`python3 main.py`); the **Auto** column points at the
+headless test that proves the same step, and **Frames** points at captured
+screenshots in `docs/screenshots/walkthrough/` (see `walkthrough_log.txt` for
+the tick/map/position of each frame).
+
+## Running the game
+
+```bash
+python3 main.py          # windowed, 160x144 Game Boy screen scaled x4
+python3 -m pytest tests/ -q   # headless verification (60 tests)
+```
+
+| Action | Keys |
+|--------|------|
+| Move | Arrow keys or WASD (hold **X** = run) |
+| A (confirm / talk) | **Z** or **Enter** |
+| B (cancel / back) | **X** or **Backspace** |
+| START (menu) | **M** |
+| SELECT | **Shift** or **Tab** |
+| Type a name | letter keys, Backspace deletes, Enter confirms |
+
+## 1. Boot & title — [ ] — Auto: `test_render_smoke`, `test_ui_visibility` — Frames: f0001–f0002
+
+- [ ] Game boots to the title screen; `FAKEMON ROUGE` logo and the version
+      line at the bottom are fully on screen (nothing cut off)
+- [ ] `PRESS START` blinks; pressing START (M/Enter) opens NEW GAME / CONTINUE
+- [ ] Name entry: type your name, Backspace edits, Enter confirms; the typed
+      name shows inside the box
+
+## 2. Player's house, Pallet Town — [ ] — Auto: `test_full_playthrough` — Frames: f0001–f0019
+
+- [ ] You start in your house in Pallet Town; room tiles, table, TV, bed render
+- [ ] START menu opens over the map: DEX / FAKEMON / BAG / (name) / SAVE /
+      OPTION, all labels fully readable, B or START closes it
+- [ ] Talk to Mom: dialogue box appears at the bottom, text scrolls line by
+      line, A advances, B/after-lines closes
+- [ ] Walk out the front door: **no black/blank gap** around the map edges;
+      the `PALLET TOWN` name toast appears top-left
+- [ ] Signposts (e.g. the lab sign) are solid tiles; facing one + A reads it
+- [ ] Map seams: walking off the north edge of Pallet crosses into Route 1
+      seamlessly — no black bars, path lines up, sprite stays centered
+
+## 3. Oak's Lab — starter & rival — [ ] — Auto: `test_full_playthrough`, `test_review_fixes::test_rival_no_battle_before_starter` — Frames: f0020–f0062
+
+- [ ] Enter the lab (NE building in Pallet); the three starter balls are
+      visible on the table (no blank squares)
+- [ ] Talk to Oak (top middle): intro text
+- [ ] Talk to the rival **before** picking a ball: he talks, **no battle**
+      (previously this instantly blacked you out)
+- [ ] Examine a ball on the table: starter choice menu, pick one
+- [ ] Rival battle starts automatically: FIGHT → pick a move → win;
+      EXP gain + level-up text work
+- [ ] Leave the lab; the exit warps you back to Pallet
+
+## 4. Route 1 — wild battles & catching — [ ] — Auto: `test_full_playthrough` — Frames: f0063–f0094
+
+- [ ] Walk north into the tall grass: a wild battle can trigger
+      (wild intro: "Wild X appeared!")
+- [ ] Battle menu: FIGHT / BAG / FAKEMON / RUN — all four labels inside the box
+- [ ] FIGHT → move list (2 columns) fits the box; PP shown; pick best move
+- [ ] BAG → throw a POKE BALL at a weakened wild mon → catch sequence
+      (wobble… gotcha!), FAKEDEX registers it, party grows
+- [ ] RUN from a wild battle works; RUN from a trainer battle says "Can't escape!"
+- [ ] Pick up the item ball on Route 1 (sparkles on the ground); after pickup
+      the ground tile shows through (no hole)
+- [ ] If your party faints: "X blacked out!" and you wake in front of your
+      house (or the last FAKEMON CENTER you healed at), money halved
+
+## 5. Viridian City — mart errand, center, gate — [ ] — Auto: `test_full_playthrough` — Frames: f0087–f0114
+
+- [ ] Enter Viridian (north of Route 1); buildings, signs, NPCs render
+- [ ] FAKEMON MART: counter row renders; talk to the clerk behind the counter:
+      greeting → shop menu BUY/SELL/QUIT; buy a POTION (money decreases);
+      he gives you OAK'S PARCEL (first visit)
+- [ ] FAKEMON CENTER: talk to the nurse → party healed (HP/PP restored);
+      this sets your respawn point; PC access works (store/withdraw)
+- [ ] The old man blocks the north gate until you deliver the parcel and get
+      the FAKEDEX
+
+## 6. Back to Oak — FAKEDEX — [ ] — Auto: `test_full_playthrough`
+
+- [ ] Deliver the parcel to Oak in the lab → FAKEDEX + TOWN MAP items;
+      the old man in Viridian moves aside (north gate open → Route 2)
+
+## 7. Pewter City & Gym — Boulder Badge — [ ] — Auto: `test_full_playthrough` — Frames: f0115–f0133
+
+- [ ] Route 2 → Viridian Forest → Pewter City (seamless edges, forest tiles)
+- [ ] Pewter Gym: battle the youngster trainer (sightline exclamation "!"),
+      then BROCK → **BOULDER BADGE** + TM34
+- [ ] Badge count shows in START → (name) stats
+
+## 8. Route 3 → Mt. Moon → Route 4 → Cerulean City — Cascade Badge — [ ] — Auto: connection crossings in `test_full_playthrough`
+
+- [ ] Route 3, Mt. Moon (cave tiles, item balls, trainers), Route 4
+- [ ] Cerulean City: mart (bigger stock), center, bike-shop NPC dialogue
+- [ ] Cerulean Gym: trainer + MISTY → **CASCADE BADGE** + TM11
+
+## 9. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
+
+- [ ] Every menu: text stays inside the 160×144 screen (regression-tested)
+- [ ] B always closes a menu; D-pad auto-repeats, A/B/START fire once per tap
+- [ ] SAVE from the START menu; CONTINUE from the title restores party, bag,
+      badges, position (versioned atomic save file)
+- [ ] OPTIONS: text speed, battle anim, sound, palette, Nostalgia (Gen-1
+      damage math), reusable TMs
+- [ ] Pokedex lists seen/caught counts; party screen shows HP bars with
+      Gen-1 color thresholds; PC boxes hold 20 per box
+
+## Automated progress tracker
+
+| Milestone | Test | Status |
+|-----------|------|--------|
+| Full scripted run house→Boulder Badge | `tests/test_playthrough.py::test_full_playthrough` | passing (60/60 suite) |
+| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 133 frames + log |
+| Text always on screen | `test_review_fixes.py::test_no_text_outside_buffer` | passing |
+| No blank map cells / item balls on ground | `test_review_fixes.py::test_no_blank_map_cells` | passing |
+| Whiteout respawn at home/last center | `test_review_fixes.py::test_whiteout_respawn_at_home`, `test_heal_records_last_center` | passing |
+| Rival waits until you have a FAKEMON | `test_review_fixes.py::test_rival_no_battle_before_starter` | passing |
+
+Regenerate the frame capture after any visual change:
+
+```bash
+python3 tools/capture_walkthrough.py docs/screenshots/walkthrough 10
+```
+
+## Known limits of this slice (see README "Playable slice")
+
+- Playable content ends at Cerulean (2 badges: Boulder, Cascade); maps beyond
+  are data-only extensions of the same schema
+- No EXP-All, no trades, HM field use limited to Surf gating (water),
+  no battle animations beyond the HP-bar flash, map-name toast is fixed 2 s
