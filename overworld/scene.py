@@ -312,6 +312,18 @@ class OverworldScene(Scene):
     def render(self, ren):
         comp = self.world.composed()
         ren.blit(comp['surface'], 0, 0)
+        # void cells (outside every stitched map, e.g. beside a narrower
+        # neighbour): paint them with the darkest palette shade - Gen 1 shows
+        # black outside map bounds, and it keeps light paths/obstacles at the
+        # map border clearly visible against it
+        x0 = max(0, self.cam_x // TILE)
+        y0 = max(0, self.cam_y // TILE)
+        x1 = min(comp['w'], (self.cam_x + VW) // TILE + 1)
+        y1 = min(comp['h'], (self.cam_y + VH) // TILE + 1)
+        for cy in range(y0, y1):
+            for cx in range(x0, x1):
+                if comp['owner'][cy][cx] is None:
+                    ren.rect(cx * TILE - self.cam_x, cy * TILE - self.cam_y, TILE, TILE, 3)
         # animated tiles for each visible map
         for mid, (ox, oy) in comp['origin'].items():
             m = self.world.get_map(mid)

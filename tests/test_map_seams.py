@@ -47,6 +47,32 @@ def test_no_black_in_viewport_across_seam(game):
         assert not any(buf.get_at((x, y)) == black for x in range(160) for y in range(144)), \
             'black pixels visible while crossing a map seam at %s (%d,%d)' % (g.state.map_id, g.state.x, g.state.y)
 
+def test_void_cells_render_dark_not_light(game):
+    """Out-of-map void cells (beside a narrower stitched neighbour) must render
+    as the darkest palette shade - Gen 1 shows dark outside map bounds - so
+    light paths/obstacles at the map border stay visible against them (they
+    used to blend into the light background and look invisible)."""
+    g = game
+    press(g, START)
+    press(g, START)
+    g.state.party.append(Pokemon(1, 20, ot='TESTER', rng=random.Random(1)))
+    g.start_overworld('route1', 9, 5, 'S')     # east edge: void columns on the right
+    ow = g.scenes.top()
+    for _ in range(10):
+        g.tick()
+    g.renderer.clear(0)
+    g.scenes.render(g.renderer)
+    buf = g.renderer.buffer
+    dark = tuple(g.renderer.colors[3])[:3]
+    # rightmost visible column region is void when player hugs the east edge
+    right_dark = sum(1 for y in range(144) if tuple(buf.get_at((159, y)))[:3] == dark)
+    assert right_dark > 100, 'void at route1 east edge should render dark, got %d' % right_dark
+    # the player's own tile (map content) must NOT be void-dark
+    p = ow.player
+    px, py = int(p.px - ow.cam_x) + 8, int(p.py - ow.cam_y) + 8
+    light = tuple(g.renderer.colors[0])[:3]
+    assert tuple(buf.get_at((px, py)))[:3] != dark, 'player tile should not be void-dark'
+
 def test_battle_with_no_living_mon_does_not_crash(game):
     g = game
     press(g, START)
