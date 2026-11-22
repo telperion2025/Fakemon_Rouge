@@ -311,6 +311,7 @@ class OverworldScene(Scene):
 
     def render(self, ren):
         comp = self.world.composed()
+        ren.cam_x, ren.cam_y = self.cam_x, self.cam_y   # renderer blit/text use ren.cam
         ren.blit(comp['surface'], 0, 0)
         # void cells (outside every stitched map, e.g. beside a narrower
         # neighbour): paint them with the darkest palette shade - Gen 1 shows
@@ -323,7 +324,7 @@ class OverworldScene(Scene):
         for cy in range(y0, y1):
             for cx in range(x0, x1):
                 if comp['owner'][cy][cx] is None:
-                    ren.rect(cx * TILE - self.cam_x, cy * TILE - self.cam_y, TILE, TILE, 3)
+                    ren.rect(cx * TILE, cy * TILE, TILE, TILE, 3)   # ren.rect applies ren.cam
         # animated tiles for each visible map
         for mid, (ox, oy) in comp['origin'].items():
             m = self.world.get_map(mid)
@@ -362,7 +363,7 @@ class OverworldScene(Scene):
         if self.exclaim:
             npc = self.exclaim[0]
             ox, oy = self.world.to_composed(self.world.current, npc.x, npc.y)
-            ren.draw_text(ox * TILE + 4 - self.cam_x, oy * TILE - 10 - self.cam_y, '!', 3)
+            ren.draw_text(ox * TILE + 4, oy * TILE - 10, '!', 3)   # draw_text applies ren.cam
         # map name toast on entry
         if self.tick < 120:
             ren.rect(24, 8, ren.text_width(self.map.name) + 8, 12, 0)

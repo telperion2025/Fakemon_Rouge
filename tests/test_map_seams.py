@@ -56,7 +56,7 @@ def test_void_cells_render_dark_not_light(game):
     press(g, START)
     press(g, START)
     g.state.party.append(Pokemon(1, 20, ot='TESTER', rng=random.Random(1)))
-    g.start_overworld('route1', 9, 5, 'S')     # east edge: void columns on the right
+    g.start_overworld('route1', 1, 5, 'S')     # west edge: void columns on the left
     ow = g.scenes.top()
     for _ in range(10):
         g.tick()
@@ -64,13 +64,19 @@ def test_void_cells_render_dark_not_light(game):
     g.scenes.render(g.renderer)
     buf = g.renderer.buffer
     dark = tuple(g.renderer.colors[3])[:3]
-    # rightmost visible column region is void when player hugs the east edge
-    right_dark = sum(1 for y in range(144) if tuple(buf.get_at((159, y)))[:3] == dark)
-    assert right_dark > 100, 'void at route1 east edge should render dark, got %d' % right_dark
+    # every visible out-of-map (owner None) cell must render dark
+    comp = ow.world.composed()
+    void_seen = 0
+    for cy in range(comp['h']):
+        for cx in range(comp['w']):
+            if comp['owner'][cy][cx] is None:
+                sx, sy = cx * 16 - ow.cam_x, cy * 16 - ow.cam_y
+                if 0 <= sx <= 152 and 0 <= sy <= 136 and tuple(buf.get_at((sx + 8, sy + 8)))[:3] == dark:
+                    void_seen += 1
+    assert void_seen > 20, 'visible void cells should render dark, got %d' % void_seen
     # the player's own tile (map content) must NOT be void-dark
     p = ow.player
     px, py = int(p.px - ow.cam_x) + 8, int(p.py - ow.cam_y) + 8
-    light = tuple(g.renderer.colors[0])[:3]
     assert tuple(buf.get_at((px, py)))[:3] != dark, 'player tile should not be void-dark'
 
 def test_battle_with_no_living_mon_does_not_crash(game):

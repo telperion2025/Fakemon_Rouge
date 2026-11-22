@@ -176,6 +176,8 @@ class Game:
         self.scenes.update(STEP)
         self.state.play_time += STEP
         self.renderer.clear(0)
+        self.renderer.cam_x = 0
+        self.renderer.cam_y = 0
         self.scenes.render(self.renderer)
         if not self.headless:
             self.renderer.present()
