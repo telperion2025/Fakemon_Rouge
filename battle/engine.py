@@ -793,22 +793,22 @@ class BattleScene(Scene):
                 ren.draw_text(VW - 12, 136, '▼', 3)
 
     def _menu_box(self, ren, opts, idx):
-        w = 56
+        w = 72
         ren.rect(VW - w - 8, 96, w, 48, 0)
         ren.rect(VW - w - 8, 96, w, 48, 3, fill=False)
         for i, o in enumerate(opts):
             col, row = i % 2, i // 2
-            ren.draw_text(VW - w - 2 + col * 28, 102 + row * 14, o, 3)
-        ren.draw_text(VW - w - 6 + (idx % 2) * 28, 102 + (idx // 2) * 14, '▶', 3)
+            ren.draw_text(VW - w - 2 + col * 32, 102 + row * 14, o, 3)
+        ren.draw_text(VW - w - 6 + (idx % 2) * 32, 102 + (idx // 2) * 14, '▶', 3)
 
     def _move_box(self, ren):
         mon = self.player_side.current
-        w = 76
+        w = 84
         ren.rect(VW - w - 8, 96, w, 48, 0)
         ren.rect(VW - w - 8, 96, w, 48, 3, fill=False)
         for i, mv in enumerate(mon.moves):
             col, row = i % 2, i // 2
-            ren.draw_text(VW - w - 2 + col * 38, 102 + row * 14, mv['name'].upper()[:9], 3)
+            ren.draw_text(VW - w - 2 + col * 38, 102 + row * 14, mv['name'].upper()[:8], 3)
         ren.draw_text(VW - w - 6 + (self.move_idx % 2) * 38, 102 + (self.move_idx // 2) * 14, '▶', 3)
         mv = mon.moves[self.move_idx]
         ren.draw_text(8, 100, 'PP %d/%d' % (mv['pp'], mv['max_pp']), 3)

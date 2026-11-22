@@ -197,6 +197,7 @@ TEXT = {
    'rival_picks': 'RIVAL: I\'ll take this one, then! {mon}, I choose you!',
    'rival_challenge': 'RIVAL: Wait, {player}! Let\'s check out our FAKEMON! Come on, I\'ll take you on!',
    'after_rival': 'OAK: {player}! Raise your young FAKEMON by making it battle! It will grow strong!',
+   'rival_wait': 'RIVAL: Heh! You don\'t even have a FAKEMON yet! Pick one from the table first!',
  },
  'menus': {'pokedex':'FAKEDEX','pokemon':'FAKEMON','bag':'BAG','player':'{player}','save':'SAVE','option':'OPTION','exit':'EXIT'},
  'mart': {'greeting':'Welcome! May I help you?','buy':'Buy','sell':'Sell','quit':'Quit','thanks':'Thanks for shopping!','no_money':'You don\'t have enough money.','bag_full':'Your BAG is full.','sold':'Sold {item} for ¥{money}!'},

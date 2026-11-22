@@ -87,7 +87,8 @@ class PartyScene(Scene):
             # hp bar
             ren.rect(48, y + 9, 72, 5, 3)
             ren.rect(48, y + 9, int(72 * m.hp / m.max_hp()), 5, hp_color(m))
-            ren.draw_text(124, y + 9, '%d/%d' % (m.hp, m.max_hp()), 3)
+            hp_s = '%d/%d' % (m.hp, m.max_hp())
+            ren.draw_text(VW - 6 - ren.text_width(hp_s), y + 9, hp_s, 3)
             if m.status:
                 ren.draw_text(12, y + 10, m.status, 3)
         if self.mode == 'actions':

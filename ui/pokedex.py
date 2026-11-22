@@ -38,7 +38,7 @@ class PokedexScene(Scene):
         if self.mode == 'entry':
             d = self.idx + 1
             sp = self.game.data.species(d)
-            ren.draw_text(8, 8, '%03d %s' % (d, sp['name'].upper()), 3, scale=2)
+            ren.draw_text(8, 8, '%03d %s' % (d, sp['name'].upper()[:8]), 3, scale=2)
             ren.draw_text(8, 34, 'TYPE: ' + '/'.join(sp['types']), 3)
             b = sp['base']
             ren.draw_text(8, 48, 'HP %d ATK %d DEF %d' % (b['hp'], b['atk'], b['def']), 3)

@@ -74,18 +74,18 @@ class PCScene(Scene):
         st = self.game.state
         ren.clear(0)
         if self.mode == 'menu':
-            ren.draw_text(8, 8, 'FAKEMON STORAGE', 3, scale=2)
+            ren.draw_text(8, 8, 'FAKEMON STORAGE', 3)
             for i, o in enumerate(['WITHDRAW FAKEMON', 'DEPOSIT FAKEMON', 'SEE BOX', 'LOGOFF']):
                 y = 44 + i * 14
                 if i == self.idx:
                     ren.draw_text(16, y, '▶', 3)
                 ren.draw_text(24, y, o, 3)
             return
-        ren.draw_text(8, 6, 'BOX %d  (%d/20)   PARTY %d/6' % (self.box + 1, len(st.pc[self.box]), len(st.party)), 3)
+        ren.draw_text(8, 6, 'BOX %d (%d/20) PARTY %d/6' % (self.box + 1, len(st.pc[self.box]), len(st.party)), 3)
         src = st.pc[self.box] if self.mode == 'box' else st.party
         for i, m in enumerate(src[:12]):
             y = 22 + i * 10
             if i == self.idx:
                 ren.draw_text(4, y, '▶', 3)
-            ren.draw_text(12, y, '%s Lv%d HP %d/%d' % (m.name.upper(), m.level, m.hp, m.max_hp()), 3)
+            ren.draw_text(12, y, '%s Lv%d %d/%d' % (m.name.upper()[:9], m.level, m.hp, m.max_hp()), 3)
         ren.draw_text(8, 136, 'L/R: BOX  A: MOVE  B: BACK', 2)

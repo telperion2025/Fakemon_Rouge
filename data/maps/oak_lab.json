@@ -26,7 +26,7 @@
    "WWWWWWWWWWWW",
    "WBBBTTTTBBBW",
    "W..........W",
-   "W....kkk...W",
+   "W..........W",
    "W..........W",
    "W.P......P.W",
    "W..........W",
@@ -37,7 +37,7 @@
    "............",
    "............",
    "............",
-   "............",
+   ".....kkk....",
    "............",
    "............",
    "............",
@@ -219,13 +219,25 @@
     "{intro:rival_challenge}"
    ],
    [
-    "battle_dynamic",
-    "rival1",
-    "rival1_done"
-   ],
-   [
-    "text",
-    "{intro:after_rival}"
+    "if_flag",
+    "got_starter",
+    [
+     [
+      "battle_dynamic",
+      "rival1",
+      "rival1_done"
+     ],
+     [
+      "text",
+      "{intro:after_rival}"
+     ]
+    ],
+    [
+     [
+      "text",
+      "{intro:rival_wait}"
+     ]
+    ]
    ]
   ]
  }

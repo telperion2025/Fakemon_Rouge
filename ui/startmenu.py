@@ -13,11 +13,11 @@ class StartMenuScene(Scene):
         self.idx = 0
 
     def handle_input(self, inp):
-        if inp.was_pressed('left') or inp.was_pressed('right'):
-            self.idx = (self.idx + (2 if inp.was_pressed('right') else -2)) % 6
+        if inp.was_pressed('left') or inp.was_pressed('up'):
+            self.idx = (self.idx - 1) % 6
             self.game.audio.play_sfx('cursor')
-        if inp.was_pressed('up') or inp.was_pressed('down'):
-            self.idx = (self.idx + (3 if inp.was_pressed('down') else -3)) % 6
+        if inp.was_pressed('right') or inp.was_pressed('down'):
+            self.idx = (self.idx + 1) % 6
             self.game.audio.play_sfx('cursor')
         if inp.was_pressed('a'):
             self.game.audio.play_sfx('select')
@@ -50,12 +50,13 @@ class StartMenuScene(Scene):
 
     def render(self, ren):
         st = self.game.state
-        w, h = 64, 52
+        w, h = 72, 64
         x, y = VW - w - 8, 8
         ren.rect(x, y, w, h, 0)
         ren.rect(x, y, w, h, 3, fill=False)
         for i, (label, _k) in enumerate(self.ITEMS):
-            col, row = i % 2, i // 2
-            txt = st.name.upper() if label == 'NAME' else label
-            ren.draw_text(x + 8 + col * 30, y + 8 + row * 14, txt[:5], 3)
-        ren.draw_text(x + 3 + (self.idx % 2) * 30, y + 8 + (self.idx // 2) * 14, '▶', 3)
+            txt = st.name.upper()[:7] if label == 'NAME' else label
+            yy = y + 6 + i * 9
+            if i == self.idx:
+                ren.draw_text(x + 3, yy, '▶', 3)
+            ren.draw_text(x + 9, yy, txt, 3)

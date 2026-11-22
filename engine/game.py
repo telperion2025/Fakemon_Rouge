@@ -30,7 +30,7 @@ class GameState:
         self.pokedex_caught = set()
         self.options = {'text_speed': 1, 'battle_anim': True, 'sound': True,
                         'palette': 'classic', 'nostalgia': False, 'reusable_tm': True}
-        self.last_center = ['pallet_town', 9, 17]
+        self.last_center = ['pallet_town', 4, 6]   # in front of the player's house
         self.play_time = 0.0
         self.repel_steps = 0
         self.rival_starter = None

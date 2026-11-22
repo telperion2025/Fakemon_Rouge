@@ -175,8 +175,9 @@ class GameMap:
                     ts_name, tile = t
                     if ln == 'ground' and tile in JOIN_GROUPS:
                         tile = self._edge_tile(x, y, ts_name, tile)
-                    if tile in SKIP_TILES:
-                        continue
+                    if tile in SKIP_TILES and self.item_at(x, y):
+                        continue   # item balls draw dynamically and vanish once taken;
+                        # cells without an item entry (lab/gym balls) draw statically
                     ts = self.tileset(ts_name)
                     s = ts.surface(tile)
                     surf.blit(s, (x * TILE, y * TILE))

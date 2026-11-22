@@ -52,6 +52,6 @@ class OptionsScene(Scene):
             y = 44 + i * 14
             ren.draw_text(24, y, label, 3)
             cur = self._cur(key, vals)
-            ren.draw_text(96, y, '< %s >' % opts[cur], 3)
+            ren.draw_text(94, y, '<%s>' % opts[cur], 3)
         if True:
             ren.draw_text(24, 136, 'B: BACK', 2)

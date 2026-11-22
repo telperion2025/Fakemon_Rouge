@@ -39,7 +39,7 @@ class TitleScene(Scene):
         ren.draw_text_c(76, 'A KANTO TRIBUTE', 3)
         if (self.tick // 30) % 2 == 0:
             ren.draw_text_c(96, 'PRESS START', 3)
-        ren.draw_text_c(128, 'v1.0 (c) FAKEMON PROJECT', 2)
+        ren.draw_text_c(128, 'v1.0 (c) FAKEMON PROJECT', 1)
 
 class NameScene(Scene):
     """Text entry: type letters, BACKSPACE/B deletes, START/ENTER confirms."""

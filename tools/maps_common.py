@@ -30,6 +30,20 @@ def M(mid, name, tileset, legend, ground, objects=None, overlay=None, **kw):
     w = len(ground[0])
     for r in ground:
         assert len(r) == w, (mid, 'ground row width', len(r), w)
+    # item balls ('k' -> pokeball) belong to the objects layer so the ground
+    # tile underneath still renders once the ball has been picked up
+    from collections import Counter
+    fill = Counter(ch for r in ground for ch in r).most_common(1)[0][0]
+    obj = [list(r) for r in objects] if objects else [['.'] * w for _ in range(h)]
+    g2 = [list(r) for r in ground]
+    for y in range(h):
+        for x in range(w):
+            v = legend.get(g2[y][x])
+            if v and v.split(':')[-1] == 'pokeball':
+                obj[y][x] = g2[y][x]
+                g2[y][x] = fill
+    ground = [''.join(r) for r in g2]
+    objects = [''.join(r) for r in obj]
     def norm(layer):
         if layer is None:
             return ['.' * w for _ in range(h)]

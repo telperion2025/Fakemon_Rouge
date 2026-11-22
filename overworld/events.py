@@ -85,6 +85,8 @@ class ScriptRunner:
                     npc.move_to(op[2], op[3], op[4] if len(op) > 4 else None)
             elif name == 'heal':
                 st.heal_party()
+                # blacking out / ESCAPE ROPE returns here (the last healed spot)
+                st.last_center = [self.scene.world.current, self.scene.player.x, self.scene.player.y]
             elif name == 'sound':
                 self.game.audio.play_sfx(op[1])
             elif name == 'music':

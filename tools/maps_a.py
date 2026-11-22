@@ -66,7 +66,7 @@ def build():
     g.rect(10, 1, 5, 1, 'D'); g.rect(10, 2, 5, 2, 'R')
     g.rect(10, 4, 5, 1, 'H'); g.set(11, 4, 'O'); g.set(13, 4, 'O')
     g.rect(10, 5, 5, 1, 'H'); g.set(12, 5, 'd')
-    g.set(8, 5, 'k')                # lab pokeball sign (off the street)
+    g.set(8, 5, 'n')                # lab sign (off the street)
     # signs
     g.set(8, 7, 'n'); g.set(8, 2, 'n')
     write(M('pallet_town', 'PALLET TOWN', 'overworld', legend(OW, TOWN),
@@ -147,8 +147,10 @@ def build():
         scripts={
             'oak_greeting': OAK_GREETING,
             'rival_greeting': [['text', '{intro:rival_challenge}'],
-                               ['battle_dynamic', 'rival1', 'rival1_done'],
-                               ['text', '{intro:after_rival}']],
+                               ['if_flag', 'got_starter',
+                                [['battle_dynamic', 'rival1', 'rival1_done'],
+                                 ['text', '{intro:after_rival}']],
+                                [['text', '{intro:rival_wait}']]]],
         }))
 
     # ---------------- ROUTE 1 10x20 ----------------

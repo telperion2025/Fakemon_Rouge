@@ -15,8 +15,7 @@
   "rival_picks": "RIVAL: I'll take this one, then! {mon}, I choose you!",
   "rival_challenge": "RIVAL: Wait, {player}! Let's check out our FAKEMON! Come on, I'll take you on!",
   "after_rival": "OAK: {player}! Raise your young FAKEMON by making it battle! It will grow strong!",
-  "brock_pre": "BROCK: I'm BROCK! The PEWTER GYM LEADER! My rock-solid FAKEMON are unbeatable!",
-  "misty_pre": "MISTY: Hi! I'm MISTY of CERULEAN GYM! Water-type FAKEMON are my specialty!"
+  "rival_wait": "RIVAL: Heh! You don't even have a FAKEMON yet! Pick one from the table first!"
  },
  "menus": {
   "pokedex": "FAKEDEX",

@@ -22,3 +22,12 @@ bug fixed. All are current `main` behavior unless marked "was".
 Regenerate/verify any time with: `python3 -m pytest tests/ -q` (46 tests,
 including pixel-level assertions for text visibility, black-pixel absence at
 seams, seam coordinate consistency, and water-only animation).
+| `20_exit_house_fixed.png` | Exiting the house: camera synced, no blank space outside the door |
+| `21_title_version_on_screen.png` | Title version line at scale 1: fully on screen (was 286px wide, cut off) |
+| `22_pallet_lab_sign_no_blank.png` | Pallet lab signpost renders as a sign tile (was a blank square) |
+| `23_lab_starter_balls.png` | Oak's lab: three starter balls visible on the table (were blank holes) |
+| `24_mart_counter.png` | Mart interior: counter row rendered, clerk behind it |
+| `25_whiteout_at_home.png` | Blacking out before any FAKEMON CENTER respawns in front of your house (was pallet_town 9,17, the map's bottom edge) |
+| `26_startmenu_full_labels.png` | START menu: full labels DEX/FAKEMON/BAG/name/SAVE/OPTION, single column (were truncated to 5 chars) |
+| `27_battle_menu.png` | Battle command menu: FIGHT/BAG/FAKEMON/RUN inside the box (FAKEMON was cut off) |
+| `28_battle_fight_menu.png` | Battle FIGHT menu: move names fit the box, PP line visible, nothing off-screen |
