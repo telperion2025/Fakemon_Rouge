@@ -46,4 +46,9 @@ def battle_sprite(data, dex, back=False):
 
 def trainer_sprite(data, name, back=False):
     suffix = '_back' if back else ''
-    return load_image(data.gfx('battle', 'trainers', name + suffix + '.png'))
+    path = data.gfx('battle', 'trainers', name + suffix + '.png')
+    if not os.path.exists(path):
+        # never crash a battle over a missing portrait: fall back to the
+        # overworld character sheet image
+        path = data.gfx('overworld', name + '.png')
+    return load_image(path)

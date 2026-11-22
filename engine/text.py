@@ -54,7 +54,12 @@ class TextBox:
         return self.full[:self.shown]
 
 def wrap(text, width):
-    words = text.split(' ')
+    words = []
+    for w in text.split(' '):
+        while len(w) > width:          # hard-split words longer than a line
+            words.append(w[:width])
+            w = w[width:]
+        words.append(w)
     lines, cur = [], ''
     for w in words:
         if cur and len(cur) + 1 + len(w) > width:

@@ -281,10 +281,13 @@ class BattleScene(Scene):
                 self._begin_turn()
                 return
             idx = self.ai.choose_move(self.enemy_side.current, self.player_side.current, self)
-            self.actions['enemy'] = ('move', idx)
+            self.actions['enemy'] = ('struggle',) if idx >= len(self.enemy_side.current.moves) else ('move', idx)
         else:
-            idx = self.rng.randrange(len(self.enemy_side.current.moves))
-            self.actions['enemy'] = ('move', idx)
+            usable = [i for i, m in enumerate(self.enemy_side.current.moves) if m['pp'] > 0]
+            if usable:
+                self.actions['enemy'] = ('move', self.rng.choice(usable))
+            else:
+                self.actions['enemy'] = ('struggle',)
         self._begin_turn()
 
     # ---- turn resolution ----
@@ -374,6 +377,9 @@ class BattleScene(Scene):
     def _do_move(self, side, foe, move_idx):
         me = side.current
         foe_mon = foe.current
+        if move_idx >= len(me.moves):      # out-of-range (e.g. AI struggle slot)
+            self._do_struggle(side, foe)
+            return
         mv_slot = me.moves[move_idx]
         mv = dict(self.data.move(mv_slot['name']))
         mv['name'] = mv_slot['name']

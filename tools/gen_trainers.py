@@ -89,6 +89,11 @@ TRAINERS = {
     'bruno': ({'hair': 'short', 'outfit': 'sleeveless', 'muscle': True, 'belt': True}, 'elite_bruno'),
     'agatha': ({'hair': 'bun', 'outfit': 'dress'}, 'elite_agatha'),
     'lance': ({'hair': 'spiky', 'outfit': 'coat', 'belt': True}, 'elite_lance'),
+    # generic trainer classes (used by route trainers in data/trainers.json)
+    'youngster': ({'hair': 'short', 'outfit': 'shorts'}, 'youngster'),
+    'lass': ({'hair': 'long', 'outfit': 'dress'}, 'lass'),
+    'bug_catcher': ({'hat': True, 'hair': 'short', 'outfit': 'shorts'}, 'bug_catcher'),
+    'rocker': ({'hat': True, 'hair': 'spiky', 'outfit': 'sleeveless'}, 'rocker'),
 }
 
 def build(outroot):

@@ -28,8 +28,8 @@ class MenuScene(Scene):
                 cb(self.idx)
         elif inp.was_pressed('b'):
             self.game.audio.play_sfx('select')
+            self.game.scenes.pop()
             if self.on_cancel:
-                self.game.scenes.pop()
                 self.on_cancel()
 
     def render(self, ren):

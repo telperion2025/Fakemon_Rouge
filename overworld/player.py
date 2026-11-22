@@ -16,13 +16,13 @@ class Player:
         self.moving = False
         self.progress = 0.0
         self.step = 0
-        self.speed = 2.0
+        self.speed = 1.0   # px/tick: walk ~3.75 tiles/s, run (hold B) x2 - GB feel
 
     def update(self, inp, world, scene):
         """scene provides try_step(dx,dy)->bool, on_arrive(), interact()."""
         # hold B = run x2 (doc 4.1)
         running = inp.is_held('b')
-        self.speed = 4.0 if running else 2.0
+        self.speed = 2.0 if running else 1.0
         if self.moving:
             self.progress += self.speed
             if self.progress >= 16:

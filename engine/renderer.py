@@ -42,10 +42,13 @@ class Renderer:
             pygame.draw.rect(self.buffer, self.colors[idx], r, 1)
 
     def px(self, x, y, idx):
-        self.buffer.set_at((int(x) - self.cam_x, int(y) - self.cam_y), self.colors[idx])
+        sx, sy = int(x) - self.cam_x, int(y) - self.cam_y
+        if 0 <= sx < VW and 0 <= sy < VH:
+            self.buffer.set_at((sx, sy), self.colors[idx])
 
     def draw_text(self, x, y, s, idx=3, scale=1):
-        """Draw string with the built-in 5x7 font. idx is palette index of ink."""
+        """Draw string with the built-in 5x7 font. idx is palette index of ink.
+        Clipped to the 160x144 buffer (text can never run off the screen)."""
         cx = x
         for ch in s:
             if ch == '\n':
@@ -54,12 +57,18 @@ class Renderer:
                 continue
             g = glyph(ch)
             for j, row in enumerate(g):
+                py = int(y + j * scale) - self.cam_y
+                if not (0 <= py < VH):
+                    continue
                 for i, c in enumerate(row):
                     if c == '#':
+                        px = int(cx + i * scale) - self.cam_x
+                        if not (0 <= px < VW):
+                            continue
                         if scale == 1:
-                            self.buffer.set_at((int(cx + i) - self.cam_x, int(y + j) - self.cam_y), self.colors[idx])
+                            self.buffer.set_at((px, py), self.colors[idx])
                         else:
-                            self.rect(cx + i * scale, y + j * scale, scale, scale, idx)
+                            self.buffer.fill(self.colors[idx], pygame.Rect(px, py, scale, scale))
             cx += ADVANCE * scale
         return cx
 

@@ -53,7 +53,7 @@ def walk(g, direction, tiles):
     moved = 0
     idle = 0
     last = None
-    while moved < tiles and idle < 12:
+    while moved < tiles and idle < 24:   # one tile = up to 16 ticks at walk speed
         g.tick()
         top = g.scenes.top()
         if isinstance(top, OverworldScene):
