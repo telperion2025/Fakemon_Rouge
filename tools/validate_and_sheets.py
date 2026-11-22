@@ -96,7 +96,7 @@ if __name__ == '__main__':
     root = sys.argv[1] if len(sys.argv) > 1 else 'out'
     probs = validate(root)
     print('validation problems:', probs if probs else 'NONE')
-    prev = os.path.join(root, '_previews')
+    prev = os.path.join(root, 'assets', 'gfx', '_previews')
     os.makedirs(prev, exist_ok=True)
     n = sheet_from_dir(os.path.join(root, 'assets/gfx/battle/front'), 13, 56, 56,
                        os.path.join(prev, 'dex_front_contact_sheet.png'))
