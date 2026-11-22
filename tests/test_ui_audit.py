@@ -126,3 +126,19 @@ def test_movement_soak_no_desync(game):
                 p.moving = True
                 p.progress = 16
             hold(g, key, 16)
+
+def test_party_scene_empty_party_no_crash(game):
+    """Empty party: the FAKEMON list must not ZeroDivisionError on the cursor
+    modulo; every key is a no-op except B, which pops back to the overworld."""
+    from ui.party import PartyScene
+    g = game
+    press(g, START)
+    press(g, START)
+    g.state.party.clear()
+    g.scenes.push(PartyScene(g))
+    assert isinstance(g.scenes.top(), PartyScene)
+    for k in (UP, DOWN, A):
+        press(g, k)          # must not raise
+        assert isinstance(g.scenes.top(), PartyScene)
+    press(g, B)
+    assert isinstance(g.scenes.top(), OverworldScene), 'B must pop an empty party list'

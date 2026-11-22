@@ -52,7 +52,6 @@ class ShopScene(Scene):
                     self._say('Your BAG is full!')
                     return
                 st.money -= price
-                st.remove_item  # noop
                 self.game.audio.play_sfx('buy')
                 self._say('Here you go! %s!' % self.game.data.item(iid)['name'].upper())
             if inp.was_pressed('b'):

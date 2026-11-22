@@ -17,6 +17,11 @@ class PartyScene(Scene):
     def handle_input(self, inp):
         st = self.game.state
         if self.mode == 'list':
+            if not st.party:
+                if inp.was_pressed('b'):
+                    self.game.audio.play_sfx('select')
+                    self.game.scenes.pop()
+                return
             if inp.was_pressed('up'):
                 self.idx = (self.idx - 1) % len(st.party)
                 self.game.audio.play_sfx('cursor')

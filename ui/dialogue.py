@@ -45,7 +45,9 @@ class DialogueScene(Scene):
         ren.rect(0, 96, VW, 48, 0)
         ren.rect(0, 96, VW, 48, 3, fill=False)
         if self.tb:
-            for i, line in enumerate(wrap(self.tb.visible(), 24)[:3]):
+            lines = wrap(self.tb.visible(), 24)
+            start = max(0, len(lines) - 3)   # scroll window follows the latest lines
+            for i, line in enumerate(lines[start:start + 3]):
                 ren.draw_text(8, 104 + i * 9, line, 3)
             if self.tb.done:
                 ren.draw_text(VW - 12, 136, '▼', 3)

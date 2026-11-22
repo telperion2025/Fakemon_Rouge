@@ -785,7 +785,9 @@ class BattleScene(Scene):
         ren.rect(0, 96, VW, 48, 0)
         ren.rect(0, 96, VW, 48, 3, fill=False)
         if self.cur_text:
-            for i, line in enumerate(wrap(self.cur_text.visible(), 24)[:3]):
+            lines = wrap(self.cur_text.visible(), 24)
+            start = max(0, len(lines) - 3)
+            for i, line in enumerate(lines[start:start + 3]):
                 ren.draw_text(8, 104 + i * 9, line, 3)
             if self.cur_text.done and (self.tick // 30) % 2 == 0:
                 ren.draw_text(VW - 12, 136, '▼', 3)
