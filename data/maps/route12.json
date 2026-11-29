@@ -82,6 +82,18 @@
    "battle": "fisher_a",
    "flag": "fisher_a_done",
    "dialog": "I am fishing!"
+  },
+  {
+   "id": "trainer_a",
+   "sprite": "youngster",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "youngster_a",
+   "flag": "route12_trainer_done",
+   "dialog": "I am a YOUNGSTER!"
   }
  ],
  "items": [],
