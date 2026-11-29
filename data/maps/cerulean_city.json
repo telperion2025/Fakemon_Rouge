@@ -202,6 +202,20 @@
      "CERULEAN CITY - A Mysterious Blue Aura!"
     ]
    ]
+  },
+  {
+   "id": "psychic",
+   "sprite": "psychic",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I see your future!"
+    ]
+   ]
   }
  ],
  "encounters": {
