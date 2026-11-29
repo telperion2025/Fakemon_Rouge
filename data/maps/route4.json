@@ -194,6 +194,20 @@
    "battle": "lass_a",
    "flag": "lass_a2_done",
    "dialog": "I am a LASS!"
+  },
+  {
+   "id": "lass2",
+   "sprite": "lass",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I am a LASS!"
+    ]
+   ]
   }
  ]
 }

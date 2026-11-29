@@ -226,6 +226,20 @@
    "battle": "bugcatcher_a",
    "flag": "bugcatcher_a_done",
    "dialog": "I catch bugs!"
+  },
+  {
+   "id": "psychic2",
+   "sprite": "psychic",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I see your future!"
+    ]
+   ]
   }
  ]
 }

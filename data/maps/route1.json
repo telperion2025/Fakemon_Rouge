@@ -170,6 +170,20 @@
    "battle": "youngster_a",
    "flag": "youngster_a_done",
    "dialog": "I am a YOUNGSTER!"
+  },
+  {
+   "id": "fisher2",
+   "sprite": "fisher",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I am fishing!"
+    ]
+   ]
   }
  ],
  "events": [
