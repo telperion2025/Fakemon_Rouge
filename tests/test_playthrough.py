@@ -742,3 +742,64 @@ def test_fisher_battle(game):
             g.tick()
         n+=1
     assert not isinstance(g.scenes.top(), BattleScene)
+
+
+def test_hiker_battle(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(65, 60))
+    set_level(g.state.party[0], 60)
+    m = g.state.party[0]
+    md = m.data.move('Psychic')
+    m.moves = [{'name': 'Psychic', 'pp': md['pp'], 'max_pp': md['pp']}]
+    g.start_battle(trainer_id='hiker_a', on_end=lambda w: None)
+    from battle.engine import BattleScene
+    n=0
+    while isinstance(g.scenes.top(), BattleScene) and n<20000:
+        bs=g.scenes.top()
+        if bs.phase=='menu':
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='fight':
+            bs.move_idx=0
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='msg':
+            from conftest import press, A
+            press(g,A)
+        else:
+            g.tick()
+        n+=1
+    assert not isinstance(g.scenes.top(), BattleScene)
+
+def test_juggler_battle(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(65, 60))
+    set_level(g.state.party[0], 60)
+    m = g.state.party[0]
+    md = m.data.move('Psychic')
+    m.moves = [{'name': 'Psychic', 'pp': md['pp'], 'max_pp': md['pp']}]
+    g.start_battle(trainer_id='juggler_a', on_end=lambda w: None)
+    from battle.engine import BattleScene
+    n=0
+    while isinstance(g.scenes.top(), BattleScene) and n<20000:
+        bs=g.scenes.top()
+        if bs.phase=='menu':
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='fight':
+            bs.move_idx=0
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='msg':
+            from conftest import press, A
+            press(g,A)
+        else:
+            g.tick()
+        n+=1
+    assert not isinstance(g.scenes.top(), BattleScene)
