@@ -1,0 +1,129 @@
+{
+ "id": "route9",
+ "name": "ROUTE 9",
+ "tileset": "overworld",
+ "width": 14,
+ "height": 12,
+ "legend": {
+  ".": "grass",
+  "p": "path",
+  "t": "tree",
+  "w": "water1",
+  "G": "tallgrass",
+  "g": "grass2",
+  "f": "flowers",
+  "n": "sign",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "X": "fence",
+  "s": "sand"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttttt",
+   "t.....pp.....t",
+   "t.G...pp..G..t",
+   "t..G..pp.....t",
+   "t.....pp...G.t",
+   "t.....pp.....t",
+   "t.....pp.....t",
+   "t.....pp.....t",
+   "t.....pp.....t",
+   "t.G...pp...G.t",
+   "t.....pp.....t",
+   "tttttttttttttt"
+  ],
+  "objects": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ],
+  "overlay": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ]
+ },
+ "warps": [],
+ "npcs": [],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {
+  "grass": {
+   "rate": 20,
+   "slots": [
+    {
+     "species": 16,
+     "level": 14,
+     "weight": 15
+    },
+    {
+     "species": 19,
+     "level": 14,
+     "weight": 15
+    },
+    {
+     "species": 21,
+     "level": 15,
+     "weight": 10
+    },
+    {
+     "species": 43,
+     "level": 14,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 16,
+     "weight": 10
+    },
+    {
+     "species": 19,
+     "level": 16,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 16,
+     "weight": 5
+    },
+    {
+     "species": 43,
+     "level": 16,
+     "weight": 5
+    },
+    {
+     "species": 63,
+     "level": 14,
+     "weight": 5
+    },
+    {
+     "species": 43,
+     "level": 17,
+     "weight": 15
+    }
+   ]
+  }
+ }
+}
