@@ -640,3 +640,13 @@ def test_credits_render(game):
     for _ in range(5):
         g.tick()
     assert isinstance(g.scenes.top(), CreditsScene)
+
+
+def test_hall_of_fame_render(game):
+    g = game
+    g.state.name = 'TESTER'
+    from ui.halloffame import HallOfFameScene
+    g.scenes.push(HallOfFameScene(g))
+    for _ in range(5):
+        g.tick()
+    assert isinstance(g.scenes.top(), HallOfFameScene)
