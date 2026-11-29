@@ -64,7 +64,20 @@
   ]
  },
  "warps": [],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "trainer_a",
+   "sprite": "youngster",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "youngster_a",
+   "flag": "route9_trainer_done",
+   "dialog": "I am a YOUNGSTER!"
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],
