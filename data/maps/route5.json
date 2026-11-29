@@ -63,7 +63,20 @@
   ]
  },
  "warps": [],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "youngster_a2",
+   "sprite": "youngster",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "youngster_a",
+   "flag": "youngster_a2_done",
+   "dialog": "I am a YOUNGSTER!"
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],

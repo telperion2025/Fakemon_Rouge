@@ -182,6 +182,18 @@
    "battle": "route4_lass",
    "flag": "r4a_done",
    "dialog": "route4_lass"
+  },
+  {
+   "id": "lass_a2",
+   "sprite": "lass",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "lass_a",
+   "flag": "lass_a2_done",
+   "dialog": "I am a LASS!"
   }
  ]
 }
