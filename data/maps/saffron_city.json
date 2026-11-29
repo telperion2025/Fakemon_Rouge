@@ -72,9 +72,43 @@
    "x2": 4,
    "y2": 8,
    "dir": "S"
+  },
+  {
+   "x": 8,
+   "y": 3,
+   "to": "silph_co",
+   "x2": 5,
+   "y2": 8,
+   "dir": "S"
   }
  ],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 3,
+   "y": 5,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "SAFFRON CITY is the biggest city in KANTO!"
+    ]
+   ]
+  },
+  {
+   "id": "rocket_grunt",
+   "sprite": "rocker",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "battle": "rocket_grunt",
+   "flag": "saffron_rocket_done",
+   "dialog": "Stop right there!"
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],

@@ -68,7 +68,22 @@
    "dir": "S"
   }
  ],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 3,
+   "y": 4,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "INDIGO PLATEAU - POKEMON LEAGUE!"
+    ]
+   ]
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],

@@ -51,8 +51,73 @@
    "............"
   ]
  },
- "warps": [],
- "npcs": [],
+ "warps": [
+  {
+   "x": 5,
+   "y": 8,
+   "to": "saffron_city",
+   "x2": 8,
+   "y2": 3,
+   "dir": "N"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "to": "saffron_city",
+   "x2": 8,
+   "y2": 3,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "rocket_grunt",
+   "sprite": "rocker",
+   "x": 3,
+   "y": 3,
+   "dir": "E",
+   "type": "static",
+   "battle": "rocket_grunt",
+   "flag": "silph_grunt1_done",
+   "dialog": "Stop!"
+  },
+  {
+   "id": "rocket_admin",
+   "sprite": "rocker",
+   "x": 7,
+   "y": 3,
+   "dir": "W",
+   "type": "static",
+   "battle": "rocket_admin",
+   "flag": "silph_admin_done",
+   "dialog": "Halt!"
+  },
+  {
+   "id": "giovanni",
+   "sprite": "gym_giovanni",
+   "x": 5,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "giovanni_silph",
+   "flag": "giovanni_silph_done",
+   "script": [
+    [
+     "battle",
+     "giovanni_silph",
+     "giovanni_silph_defeated"
+    ],
+    [
+     "set_flag",
+     "giovanni_silph_defeated"
+    ],
+    [
+     "text",
+     "GIOVANNI: You have defeated TEAM ROCKET!"
+    ]
+   ]
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],

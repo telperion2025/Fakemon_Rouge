@@ -74,7 +74,22 @@
    "dir": "S"
   }
  ],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 3,
+   "y": 5,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "Welcome to FUCHSIA CITY!"
+    ]
+   ]
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],
