@@ -613,3 +613,20 @@ def test_lance_battle2(game):
             g.tick()
         n+=1
     assert not isinstance(g.scenes.top(), BattleScene)
+
+
+def test_champion_trainer_exists(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(65, 90))
+    set_level(g.state.party[0], 90)
+    m = g.state.party[0]
+    md = m.data.move('Psychic')
+    m.moves = [{'name': 'Psychic', 'pp': md['pp'], 'max_pp': md['pp']}]
+    # verify champion trainer data loads
+    t = g.data.trainer('champion')
+    assert t['name'] == 'CHAMPION'
+    assert len(t['party']) == 6
+    assert 'champion_room' in [f.replace('.json','') for f in __import__('os').listdir('/Users/andrewchristison/Fakemon_Rouge/data/maps')]
