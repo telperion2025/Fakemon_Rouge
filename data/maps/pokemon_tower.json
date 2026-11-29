@@ -78,6 +78,20 @@
    "battle": "hiker_a",
    "flag": "pokemon_tower_trainer_done",
    "dialog": "I love caves!"
+  },
+  {
+   "id": "psychic2",
+   "sprite": "psychic",
+   "x": 7,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I see ghosts!"
+    ]
+   ]
   }
  ],
  "items": [],

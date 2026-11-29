@@ -66,6 +66,20 @@
    "battle": "safari_grunt",
    "flag": "safari_grunt_done",
    "dialog": "Welcome to the SAFARI ZONE!"
+  },
+  {
+   "id": "warden2",
+   "sprite": "hiker",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "SAFARI ZONE!"
+    ]
+   ]
   }
  ],
  "items": [],

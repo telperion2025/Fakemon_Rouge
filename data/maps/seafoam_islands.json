@@ -60,6 +60,20 @@
    "battle": "hiker_a",
    "flag": "seafoam_islands_trainer_done",
    "dialog": "I love caves!"
+  },
+  {
+   "id": "swimmer",
+   "sprite": "fisher",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "The water is cold!"
+    ]
+   ]
   }
  ],
  "items": [],

@@ -72,6 +72,20 @@
    "battle": "hiker_a",
    "flag": "victory_road_trainer_done",
    "dialog": "I love caves!"
+  },
+  {
+   "id": "juggler2",
+   "sprite": "rocker",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "Almost there!"
+    ]
+   ]
   }
  ],
  "items": [],

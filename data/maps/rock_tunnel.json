@@ -72,6 +72,20 @@
    "battle": "hiker_a",
    "flag": "rock_tunnel_trainer_done",
    "dialog": "I love caves!"
+  },
+  {
+   "id": "hiker2",
+   "sprite": "hiker",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I love caves!"
+    ]
+   ]
   }
  ],
  "items": [],
