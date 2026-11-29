@@ -1351,5 +1351,65 @@
   "prize": 1050,
   "sprite": "psychic",
   "win": "You are strong!"
+ },
+ "blackbelt_a": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Black Belt",
+  "gym": null,
+  "intro": "My fists are like steel!",
+  "lose": "You are strong!",
+  "name": "BLACK BELT",
+  "party": [
+   {
+    "level": 35,
+    "moves": [
+     "Karate Chop",
+     "Seismic Toss"
+    ],
+    "species": 57
+   },
+   {
+    "level": 37,
+    "moves": [
+     "Karate Chop",
+     "Mega Kick"
+    ],
+    "species": 67
+   }
+  ],
+  "prize": 1110,
+  "sprite": "youngster",
+  "win": "You are strong!"
+ },
+ "cooltrainer_a": {
+  "ai": "elite",
+  "badge": null,
+  "cls": "Cool Trainer",
+  "gym": null,
+  "intro": "I am a COOL TRAINER!",
+  "lose": "You are cooler!",
+  "name": "COOL TRAINER",
+  "party": [
+   {
+    "level": 40,
+    "moves": [
+     "Thunderbolt",
+     "Ice Beam"
+    ],
+    "species": 112
+   },
+   {
+    "level": 42,
+    "moves": [
+     "Psychic",
+     "Recover"
+    ],
+    "species": 65
+   }
+  ],
+  "prize": 1260,
+  "sprite": "rocker",
+  "win": "You are strong!"
  }
 }
