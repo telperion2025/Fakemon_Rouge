@@ -57,6 +57,8 @@ class BattleScene(Scene):
         self.faint_ticks = 0
         self.faint_side = None
         self.ball_ticks = 0
+        self.sparkle_ticks = 0
+        self.sparkle_side = None
         # sides
         self.player_side = BattleSide(list(game.state.party), is_player=True)
         if wild is not None:
@@ -719,6 +721,8 @@ class BattleScene(Scene):
         mon.gain_evs(self.enemy_side.current.species)
         for ev in events:
             if ev[0] == 'level':
+                self.sparkle_ticks = 20
+                self.sparkle_side = 'player' if mon in self.player_side.mons else 'enemy'
                 self._enqueue(['%s grew to level %d!' % (mon.name, ev[1]), 'levelup'])
             elif ev[0] == 'learn':
                 if len(mon.moves) < 4:
@@ -842,6 +846,8 @@ class BattleScene(Scene):
             self.faint_ticks -= 1
         if self.ball_ticks > 0:
             self.ball_ticks -= 1
+        if self.sparkle_ticks > 0:
+            self.sparkle_ticks -= 1
         if self.phase == 'msg':
             if self.cur_text is None:
                 self._next_msg()
@@ -882,6 +888,18 @@ class BattleScene(Scene):
         draw_player = not (self.flash_side == 'player' and self.flash_ticks > 0 and (self.flash_ticks % 2 == 0))
         if draw_player:
             ren.blit(ps, px, py)
+        # level-up sparkle
+        if self.sparkle_ticks > 0:
+            side = self.sparkle_side
+            base_x = 96 if side == 'enemy' else 24
+            base_y = 24 if side == 'enemy' else 72
+            for i in range(6):
+                ang = (self.sparkle_ticks * 3 + i * 60) % 360
+                import math
+                rx = base_x + int(20 * math.cos(math.radians(ang)))
+                ry = base_y + int(20 * math.sin(math.radians(ang)))
+                if 0 <= rx < VW and 0 <= ry < VH:
+                    ren.rect(rx, ry, 2, 2, 1)
         # enemy HP box
         self._hp_box(ren, 8, 8, emon, enemy=True)
         # player HP box
@@ -918,7 +936,10 @@ class BattleScene(Scene):
         if not enemy:
             ren.draw_text(x + 40, y + 16, '%d/%d' % (mon.hp, mon.max_hp()), 3)
         if mon.status:
-            ren.draw_text(x + 4, y + 16 if enemy else y + 16, mon.status, 3)
+            # status icon: small colored square
+            col = {'BRN': 2, 'PSN': 3, 'PAR': 2, 'SLP': 1, 'FRZ': 1, 'TOX': 3}.get(mon.status, 3)
+            ren.rect(x + 4, y + 16, 6, 6, col)
+            ren.draw_text(x + 12, y + 16 if enemy else y + 16, mon.status, 3)
 
     def _text_box(self, ren):
         ren.rect(0, 96, VW, 48, 0)
