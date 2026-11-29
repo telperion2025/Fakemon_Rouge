@@ -1,0 +1,85 @@
+{
+ "id": "vermilion_house",
+ "name": "VERMILION HOUSE",
+ "tileset": "interior",
+ "width": 6,
+ "height": 6,
+ "legend": {
+  ".": "interior:wood_floor",
+  "W": "interior:wall",
+  "m": "interior:door_mat",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "P": "interior:pc",
+  "N": "interior:plant",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "E": "interior:bed",
+  "V": "interior:tv"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWW",
+   "W....W",
+   "W....W",
+   "W....W",
+   "W....W",
+   "WWmmWW"
+  ],
+  "objects": [
+   "......",
+   "..B...",
+   "......",
+   "......",
+   "......",
+   "......"
+  ],
+  "overlay": [
+   "......",
+   "......",
+   "......",
+   "......",
+   "......",
+   "......"
+  ]
+ },
+ "warps": [
+  {
+   "x": 2,
+   "y": 5,
+   "to": "vermilion_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "N"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "to": "vermilion_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "mom",
+   "sprite": "mother",
+   "x": 2,
+   "y": 2,
+   "dir": "S",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "Welcome to VERMILION CITY!"
+    ]
+   ]
+  }
+ ],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}
