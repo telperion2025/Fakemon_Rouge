@@ -130,6 +130,17 @@
    "battle": "rocket_grunt",
    "flag": "saffron_rocket_done",
    "dialog": "Stop right there!"
+  },
+  {
+   "id": "rocket",
+   "sprite": "rocker",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "battle": "rocket_grunt",
+   "flag": "saffron_rocket_done",
+   "dialog": "Stop!"
   }
  ],
  "items": [],
