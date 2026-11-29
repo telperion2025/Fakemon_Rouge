@@ -104,6 +104,10 @@ class ScriptRunner:
                 from ui.credits import CreditsScene
                 self.game.scenes.push(CreditsScene(self.game))
                 return
+            elif name == 'hall_of_fame':
+                from ui.halloffame import HallOfFameScene
+                self.game.scenes.push(HallOfFameScene(self.game))
+                return
             elif name == 'choice_starter':
                 self._choice_starter(op[1])
                 return

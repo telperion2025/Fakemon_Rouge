@@ -34,6 +34,7 @@ class GameState:
         self.visited_centers = []
         self.play_time = 0.0
         self.repel_steps = 0
+        self.flying_ticks = 0
         self.rival_starter = None
 
     # ---- inventory ----
@@ -97,7 +98,7 @@ class GameState:
             'bag': self.bag, 'money': self.money, 'badges': self.badges, 'flags': self.flags,
             'pokedex_seen': sorted(self.pokedex_seen), 'pokedex_caught': sorted(self.pokedex_caught),
             'options': self.options, 'last_center': self.last_center, 'visited_centers': self.visited_centers,
-            'play_time': self.play_time, 'repel_steps': self.repel_steps,
+            'play_time': self.play_time, 'repel_steps': self.repel_steps, 'flying_ticks': self.flying_ticks,
             'rival_starter': self.rival_starter,
         }
 
@@ -111,7 +112,7 @@ class GameState:
         self.pokedex_seen = set(d['pokedex_seen']); self.pokedex_caught = set(d['pokedex_caught'])
         self.options = d['options']; self.last_center = d['last_center']
         self.visited_centers = d.get('visited_centers', [])
-        self.play_time = d.get('play_time', 0.0); self.repel_steps = d.get('repel_steps', 0)
+        self.play_time = d.get('play_time', 0.0); self.repel_steps = d.get('repel_steps', 0); self.flying_ticks = d.get('flying_ticks', 0)
         self.rival_starter = d.get('rival_starter')
 
 class Game:
@@ -177,6 +178,8 @@ class Game:
         self.scenes.handle_input(self.input)
         self.scenes.update(STEP)
         self.state.play_time += STEP
+        if getattr(self.state, 'flying_ticks', 0) > 0:
+            self.state.flying_ticks -= 1
         self.renderer.clear(0)
         self.renderer.cam_x = 0
         self.renderer.cam_y = 0

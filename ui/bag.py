@@ -188,6 +188,7 @@ class BagScene(Scene):
                 ow = self.game.scenes.top()
                 if isinstance(ow, OverworldScene):
                     mc = st.last_center
+                    st.flying_ticks = 30
                     ow.warp_to(mc[0], mc[1], mc[2], 'S')
                     self.game.scenes.push(DialogueScene(self.game, ['Flew to %s!' % mc[0].replace('_',' ').upper()]))
                 return

@@ -418,6 +418,11 @@ class OverworldScene(Scene):
             dark = pygame.Surface((VW, VH), pygame.SRCALPHA)
             dark.fill((0, 0, 0, 180))
             self.game.renderer.buffer.blit(dark, (0, 0))
+        # Fly visual: brief overlay when flying
+        if getattr(self.game.state, 'flying_ticks', 0) > 0:
+            fly = pygame.Surface((VW, VH), pygame.SRCALPHA)
+            fly.fill((100, 150, 255, 80))
+            self.game.renderer.buffer.blit(fly, (0, 0))
         # map name toast on entry
         if self.tick < 120:
             ren.rect(24, 8, ren.text_width(self.map.name) + 8, 12, 0)
