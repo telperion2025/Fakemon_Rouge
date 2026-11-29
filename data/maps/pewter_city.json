@@ -189,6 +189,20 @@
      "MT. MOON is east! Watch out for ROCKETS!"
     ]
    ]
+  },
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 3,
+   "y": 5,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "PEWTER CITY - Between Rock and a Hard Place!"
+    ]
+   ]
   }
  ],
  "encounters": {

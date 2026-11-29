@@ -164,7 +164,7 @@
  "npcs": [
   {
    "id": "old_man",
-   "sprite": "oak",
+   "sprite": "guard",
    "x": 11,
    "y": 1,
    "dir": "S",

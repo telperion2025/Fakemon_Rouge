@@ -188,6 +188,20 @@
    "y": 12,
    "dir": "E",
    "type": "wander"
+  },
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 3,
+   "y": 5,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "CERULEAN CITY - A Mysterious Blue Aura!"
+    ]
+   ]
   }
  ],
  "encounters": {
