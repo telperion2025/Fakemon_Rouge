@@ -5,23 +5,20 @@
  "width": 12,
  "height": 10,
  "legend": {
-  ".": "cave:floor",
   "w": "cave:water1",
-  "r": "cave:wall",
-  "b": "cave:rubble",
-  "l": "cave:ledge",
-  "f": "cave:floor"
+  ".": "cave:floor",
+  "p": "cave:floor2"
  },
  "layers": {
   "ground": [
    "wwwwwwwwwwww",
    "w..........w",
+   "w..pppppp..w",
+   "w..p....p..w",
+   "w..p....p..w",
+   "w..pppppp..w",
    "w..........w",
-   "w..........w",
-   "w..........w",
-   "w..........w",
-   "w..........w",
-   "w..........w",
+   "w..pppppp..w",
    "w..........w",
    "wwwwwwwwwwww"
   ],
