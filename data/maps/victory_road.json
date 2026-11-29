@@ -60,6 +60,18 @@
    "battle": "juggler_a",
    "flag": "juggler_a_done",
    "dialog": "Juggling is my art!"
+  },
+  {
+   "id": "trainer_a",
+   "sprite": "hiker",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "hiker_a",
+   "flag": "victory_road_trainer_done",
+   "dialog": "I love caves!"
   }
  ],
  "items": [],

@@ -60,6 +60,18 @@
    "battle": "hiker_a",
    "flag": "hiker_a_done",
    "dialog": "I love hiking!"
+  },
+  {
+   "id": "trainer_a",
+   "sprite": "hiker",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "hiker_a",
+   "flag": "rock_tunnel_trainer_done",
+   "dialog": "I love caves!"
   }
  ],
  "items": [],

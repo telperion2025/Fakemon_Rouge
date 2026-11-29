@@ -66,6 +66,18 @@
    "battle": "psychic_a",
    "flag": "psychic_a_done",
    "dialog": "I see your future!"
+  },
+  {
+   "id": "trainer_a",
+   "sprite": "hiker",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "hiker_a",
+   "flag": "pokemon_tower_trainer_done",
+   "dialog": "I love caves!"
   }
  ],
  "items": [],

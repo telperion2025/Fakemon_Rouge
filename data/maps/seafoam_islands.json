@@ -48,7 +48,20 @@
   ]
  },
  "warps": [],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "trainer_a",
+   "sprite": "hiker",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "hiker_a",
+   "flag": "seafoam_islands_trainer_done",
+   "dialog": "I love caves!"
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],
