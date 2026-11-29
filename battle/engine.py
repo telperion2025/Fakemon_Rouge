@@ -63,7 +63,7 @@ class BattleScene(Scene):
             self.trainer = t
             mons = []
             for m in t['party']:
-                p = Pokemon(m['species'], m['level'], moves=m['moves'], ot=t['name'], trainer_id=1)
+                p = Pokemon(m['species'], m['level'], moves=m['moves'], ot=t['name'], trainer_id=1, rng=self.rng)
                 mons.append(p)
             self.enemy_side = BattleSide(mons, trainer_name=t['name'], trainer_data=t, is_player=False)
             self.is_trainer = True

@@ -1,7 +1,9 @@
-import os, sys
+import os, sys, random
 os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
 os.environ.setdefault('SDL_AUDIODRIVER', 'dummy')
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+random.seed(1234)   # deterministic IVs etc. for any code path that falls back to the global RNG
 
 import pygame
 import pytest
