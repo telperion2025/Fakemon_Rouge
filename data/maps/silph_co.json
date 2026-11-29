@@ -116,6 +116,18 @@
      "GIOVANNI: You have defeated TEAM ROCKET!"
     ]
    ]
+  },
+  {
+   "id": "scientist_a",
+   "sprite": "psychic",
+   "x": 3,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "scientist_a",
+   "flag": "scientist_a_done",
+   "dialog": "I am a SCIENTIST!"
   }
  ],
  "items": [],

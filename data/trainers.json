@@ -1291,5 +1291,65 @@
   "prize": 660,
   "sprite": "fisher",
   "win": "You are strong!"
+ },
+ "rocket_grunt_3": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Team Rocket",
+  "gym": null,
+  "intro": "TEAM ROCKET rules!",
+  "lose": "No!",
+  "name": "ROCKET GRUNT",
+  "party": [
+   {
+    "level": 28,
+    "moves": [
+     "Bite",
+     "Poison Sting"
+    ],
+    "species": 41
+   },
+   {
+    "level": 28,
+    "moves": [
+     "Bite",
+     "Leer"
+    ],
+    "species": 32
+   }
+  ],
+  "prize": 840,
+  "sprite": "rocker",
+  "win": "You got lucky!"
+ },
+ "scientist_a": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Scientist",
+  "gym": null,
+  "intro": "I am a SCIENTIST!",
+  "lose": "Impossible!",
+  "name": "SCIENTIST",
+  "party": [
+   {
+    "level": 34,
+    "moves": [
+     "Sludge",
+     "Toxic"
+    ],
+    "species": 109
+   },
+   {
+    "level": 35,
+    "moves": [
+     "Sludge",
+     "Acid"
+    ],
+    "species": 89
+   }
+  ],
+  "prize": 1050,
+  "sprite": "psychic",
+  "win": "You are strong!"
  }
 }
