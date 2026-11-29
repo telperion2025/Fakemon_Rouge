@@ -1231,5 +1231,65 @@
   "prize": 870,
   "sprite": "rocker",
   "win": "You are strong!"
+ },
+ "safari_grunt": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Safari Warden",
+  "gym": null,
+  "intro": "Welcome to the SAFARI ZONE!",
+  "lose": "Good!",
+  "name": "WARDEN",
+  "party": [
+   {
+    "level": 30,
+    "moves": [
+     "Bite",
+     "Leer"
+    ],
+    "species": 29
+   },
+   {
+    "level": 32,
+    "moves": [
+     "Bite",
+     "Poison Sting"
+    ],
+    "species": 32
+   }
+  ],
+  "prize": 960,
+  "sprite": "hiker",
+  "win": "You are strong!"
+ },
+ "fisher_a": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Fisher",
+  "gym": null,
+  "intro": "I'm fishing!",
+  "lose": "You beat me!",
+  "name": "FISHER",
+  "party": [
+   {
+    "level": 20,
+    "moves": [
+     "Water Gun",
+     "Tackle"
+    ],
+    "species": 118
+   },
+   {
+    "level": 22,
+    "moves": [
+     "Water Gun",
+     "Horn Attack"
+    ],
+    "species": 129
+   }
+  ],
+  "prize": 660,
+  "sprite": "fisher",
+  "win": "You are strong!"
  }
 }

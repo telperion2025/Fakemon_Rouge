@@ -55,7 +55,19 @@
   ]
  },
  "warps": [],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "warden",
+   "sprite": "hiker",
+   "x": 6,
+   "y": 5,
+   "dir": "S",
+   "type": "static",
+   "battle": "safari_grunt",
+   "flag": "safari_grunt_done",
+   "dialog": "Welcome to the SAFARI ZONE!"
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],
