@@ -57,7 +57,20 @@
   ]
  },
  "warps": [],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "psychic_a",
+   "sprite": "psychic",
+   "x": 4,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "psychic_a",
+   "flag": "psychic_a_done",
+   "dialog": "I see your future!"
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],

@@ -51,7 +51,20 @@
   ]
  },
  "warps": [],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "juggler_a",
+   "sprite": "rocker",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "juggler_a",
+   "flag": "juggler_a_done",
+   "dialog": "Juggling is my art!"
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],

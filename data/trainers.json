@@ -1141,5 +1141,95 @@
   "prize": 4100,
   "sprite": "gym_giovanni",
   "win": "You have defeated TEAM ROCKET!"
+ },
+ "hiker_a": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Hiker",
+  "gym": null,
+  "intro": "I love hiking!",
+  "lose": "Good battle!",
+  "name": "HIKER",
+  "party": [
+   {
+    "level": 18,
+    "moves": [
+     "Rock Throw",
+     "Tackle"
+    ],
+    "species": 74
+   },
+   {
+    "level": 19,
+    "moves": [
+     "Rock Throw",
+     "Bind"
+    ],
+    "species": 95
+   }
+  ],
+  "prize": 570,
+  "sprite": "hiker",
+  "win": "You are strong!"
+ },
+ "psychic_a": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Psychic",
+  "gym": null,
+  "intro": "I see your future!",
+  "lose": "Impossible!",
+  "name": "PSYCHIC",
+  "party": [
+   {
+    "level": 32,
+    "moves": [
+     "Confusion",
+     "Disable"
+    ],
+    "species": 63
+   },
+   {
+    "level": 34,
+    "moves": [
+     "Confusion",
+     "Psybeam"
+    ],
+    "species": 64
+   }
+  ],
+  "prize": 1020,
+  "sprite": "psychic",
+  "win": "You are strong!"
+ },
+ "juggler_a": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Juggler",
+  "gym": null,
+  "intro": "Juggling is my art!",
+  "lose": "You juggled me!",
+  "name": "JUGGLER",
+  "party": [
+   {
+    "level": 29,
+    "moves": [
+     "Confusion",
+     "Hypnosis"
+    ],
+    "species": 96
+   },
+   {
+    "level": 29,
+    "moves": [
+     "Psybeam",
+     "Disable"
+    ],
+    "species": 100
+   }
+  ],
+  "prize": 870,
+  "sprite": "rocker",
+  "win": "You are strong!"
  }
 }

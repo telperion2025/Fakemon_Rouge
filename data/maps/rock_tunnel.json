@@ -51,7 +51,20 @@
   ]
  },
  "warps": [],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "hiker_a",
+   "sprite": "hiker",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "hiker_a",
+   "flag": "hiker_a_done",
+   "dialog": "I love hiking!"
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],
