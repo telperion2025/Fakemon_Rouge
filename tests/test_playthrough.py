@@ -490,3 +490,34 @@ def test_credits_scene_renders(game):
     from ui.credits import CreditsScene
     # may have transitioned
     print('top after press:', type(g.scenes.top()).__name__)
+
+
+def test_safari_warden_battle(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(6, 50))
+    set_level(g.state.party[0], 50)
+    m = g.state.party[0]
+    md = m.data.move('Surf')
+    m.moves = [{'name': 'Surf', 'pp': md['pp'], 'max_pp': md['pp']}]
+    g.start_battle(trainer_id='safari_grunt', on_end=lambda w: None)
+    from battle.engine import BattleScene
+    n=0
+    while isinstance(g.scenes.top(), BattleScene) and n<20000:
+        bs=g.scenes.top()
+        if bs.phase=='menu':
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='fight':
+            bs.move_idx=0
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='msg':
+            from conftest import press, A
+            press(g,A)
+        else:
+            g.tick()
+        n+=1
+    assert not isinstance(g.scenes.top(), BattleScene)
