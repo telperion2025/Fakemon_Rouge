@@ -462,5 +462,578 @@
   "intro": "You're going to CERULEAN? Me too!",
   "win": "I'll get stronger!",
   "lose": "Wow! So strong!"
+ },
+ "surge": {
+  "ai": "elite",
+  "badge": "thunder",
+  "cls": "Gym Leader",
+  "gym": "vermilion",
+  "intro": "I'm LT. SURGE! The lightning American! You won't survive my electric shocks!",
+  "lose": "You're the real deal, kid!",
+  "name": "LT. SURGE",
+  "party": [
+   {
+    "level": 21,
+    "moves": [
+     "Thunder Shock",
+     "Quick Attack"
+    ],
+    "species": 100
+   },
+   {
+    "level": 18,
+    "moves": [
+     "Thunder Shock",
+     "Quick Attack"
+    ],
+    "species": 25
+   },
+   {
+    "level": 24,
+    "moves": [
+     "Thunderbolt",
+     "Swift",
+     "Quick Attack"
+    ],
+    "species": 26
+   }
+  ],
+  "prize": 2400,
+  "sprite": "gym_surge",
+  "win": "Ooh, you got me!"
+ },
+ "erika": {
+  "ai": "elite",
+  "badge": "rainbow",
+  "cls": "Gym Leader",
+  "gym": "celadon",
+  "intro": "I am ERIKA, the CELADON GYM LEADER! I love flowers... and FAKEMON!",
+  "lose": "Oh! I concede!",
+  "name": "ERIKA",
+  "party": [
+   {
+    "level": 29,
+    "moves": [
+     "Mega Drain",
+     "Poison Powder",
+     "Stun Spore"
+    ],
+    "species": 70
+   },
+   {
+    "level": 24,
+    "moves": [
+     "Vine Whip",
+     "Growth"
+    ],
+    "species": 44
+   },
+   {
+    "level": 29,
+    "moves": [
+     "Petal Dance",
+     "Mega Drain"
+    ],
+    "species": 45
+   }
+  ],
+  "prize": 2900,
+  "sprite": "gym_erika",
+  "win": "You are remarkably strong!"
+ },
+ "koga": {
+  "ai": "elite",
+  "badge": "soul",
+  "cls": "Gym Leader",
+  "gym": "fuchsia",
+  "intro": "I am KOGA, the FUCHSIA GYM LEADER! My ninja arts will confuse you!",
+  "lose": "You have proven your worth!",
+  "name": "KOGA",
+  "party": [
+   {
+    "level": 37,
+    "moves": [
+     "Toxic",
+     "Minimize",
+     "Double Team"
+    ],
+    "species": 109
+   },
+   {
+    "level": 39,
+    "moves": [
+     "Toxic",
+     "Sludge",
+     "Minimize"
+    ],
+    "species": 89
+   },
+   {
+    "level": 43,
+    "moves": [
+     "Toxic",
+     "Double Team",
+     "Hyper Beam"
+    ],
+    "species": 110
+   }
+  ],
+  "prize": 4300,
+  "sprite": "gym_koga",
+  "win": "You are a true ninja!"
+ },
+ "sabrina": {
+  "ai": "elite",
+  "badge": "marsh",
+  "cls": "Gym Leader",
+  "gym": "saffron",
+  "intro": "I am SABRINA! My psychic power will crush you!",
+  "lose": "Your power... exceeds mine!",
+  "name": "SABRINA",
+  "party": [
+   {
+    "level": 38,
+    "moves": [
+     "Confusion",
+     "Disable"
+    ],
+    "species": 64
+   },
+   {
+    "level": 37,
+    "moves": [
+     "Confusion",
+     "Psybeam"
+    ],
+    "species": 122
+   },
+   {
+    "level": 38,
+    "moves": [
+     "Psybeam",
+     "Recover"
+    ],
+    "species": 64
+   },
+   {
+    "level": 43,
+    "moves": [
+     "Psybeam",
+     "Recover",
+     "Psychic"
+    ],
+    "species": 65
+   }
+  ],
+  "prize": 4300,
+  "sprite": "gym_sabrina",
+  "win": "I am defeated!"
+ },
+ "blaine": {
+  "ai": "elite",
+  "badge": "volcano",
+  "cls": "Gym Leader",
+  "gym": "cinnabar",
+  "intro": "I am BLAINE! My fire burns bright!",
+  "lose": "You burned me!",
+  "name": "BLAINE",
+  "party": [
+   {
+    "level": 42,
+    "moves": [
+     "Ember",
+     "Fire Spin",
+     "Take Down"
+    ],
+    "species": 58
+   },
+   {
+    "level": 40,
+    "moves": [
+     "Confuse Ray",
+     "Fire Blast",
+     "Quick Attack"
+    ],
+    "species": 37
+   },
+   {
+    "level": 47,
+    "moves": [
+     "Fire Blast",
+     "Take Down",
+     "Bide"
+    ],
+    "species": 78
+   }
+  ],
+  "prize": 4700,
+  "sprite": "gym_blaine",
+  "win": "My fire... extinguished!"
+ },
+ "giovanni": {
+  "ai": "elite",
+  "badge": "earth",
+  "cls": "Gym Leader",
+  "gym": "viridian",
+  "intro": "I am GIOVANNI, leader of TEAM ROCKET! And this gym's leader!",
+  "lose": "You have defeated TEAM ROCKET!",
+  "name": "GIOVANNI",
+  "party": [
+   {
+    "level": 45,
+    "moves": [
+     "Earthquake",
+     "Rock Slide"
+    ],
+    "species": 111
+   },
+   {
+    "level": 42,
+    "moves": [
+     "Earthquake",
+     "Poison Sting"
+    ],
+    "species": 51
+   },
+   {
+    "level": 44,
+    "moves": [
+     "Body Slam",
+     "Earthquake"
+    ],
+    "species": 34
+   },
+   {
+    "level": 45,
+    "moves": [
+     "Thunderbolt",
+     "Ice Beam"
+    ],
+    "species": 112
+   },
+   {
+    "level": 50,
+    "moves": [
+     "Earthquake",
+     "Fissure",
+     "Horn Drill"
+    ],
+    "species": 112
+   }
+  ],
+  "prize": 5000,
+  "sprite": "gym_giovanni",
+  "win": "You are the champion!"
+ },
+ "lorelei": {
+  "ai": "elite",
+  "badge": null,
+  "cls": "Elite Four",
+  "gym": "indigo",
+  "intro": "I am LORELEI of the ELITE FOUR! My ice FAKEMON will freeze you!",
+  "lose": "You are strong!",
+  "name": "LORELEI",
+  "party": [
+   {
+    "level": 54,
+    "moves": [
+     "Blizzard",
+     "Surf"
+    ],
+    "species": 87
+   },
+   {
+    "level": 53,
+    "moves": [
+     "Ice Beam",
+     "Body Slam"
+    ],
+    "species": 91
+   },
+   {
+    "level": 52,
+    "moves": [
+     "Ice Beam",
+     "Barrier"
+    ],
+    "species": 124
+   },
+   {
+    "level": 54,
+    "moves": [
+     "Blizzard",
+     "Hyper Beam"
+    ],
+    "species": 80
+   },
+   {
+    "level": 56,
+    "moves": [
+     "Blizzard",
+     "Surf",
+     "Hyper Beam"
+    ],
+    "species": 131
+   }
+  ],
+  "prize": 5600,
+  "sprite": "elite_lorelei",
+  "win": "You are truly powerful!"
+ },
+ "bruno": {
+  "ai": "elite",
+  "badge": null,
+  "cls": "Elite Four",
+  "gym": "indigo",
+  "intro": "I am BRUNO! My fists of steel will crush you!",
+  "lose": "You are strong!",
+  "name": "BRUNO",
+  "party": [
+   {
+    "level": 53,
+    "moves": [
+     "Karate Chop",
+     "Seismic Toss"
+    ],
+    "species": 95
+   },
+   {
+    "level": 54,
+    "moves": [
+     "Submission",
+     "Seismic Toss"
+    ],
+    "species": 107
+   },
+   {
+    "level": 55,
+    "moves": [
+     "Karate Chop",
+     "Seismic Toss"
+    ],
+    "species": 106
+   },
+   {
+    "level": 56,
+    "moves": [
+     "Hi Jump Kick",
+     "Mega Kick"
+    ],
+    "species": 68
+   },
+   {
+    "level": 58,
+    "moves": [
+     "Karate Chop",
+     "Seismic Toss",
+     "Fissure"
+    ],
+    "species": 68
+   }
+  ],
+  "prize": 5800,
+  "sprite": "elite_bruno",
+  "win": "You are truly powerful!"
+ },
+ "agatha": {
+  "ai": "elite",
+  "badge": null,
+  "cls": "Elite Four",
+  "gym": "indigo",
+  "intro": "I am AGATHA! Ghosts are my specialty!",
+  "lose": "You are strong!",
+  "name": "AGATHA",
+  "party": [
+   {
+    "level": 56,
+    "moves": [
+     "Lick",
+     "Night Shade"
+    ],
+    "species": 92
+   },
+   {
+    "level": 56,
+    "moves": [
+     "Hypnosis",
+     "Dream Eater"
+    ],
+    "species": 93
+   },
+   {
+    "level": 55,
+    "moves": [
+     "Lick",
+     "Confuse Ray"
+    ],
+    "species": 24
+   },
+   {
+    "level": 58,
+    "moves": [
+     "Night Shade",
+     "Toxic"
+    ],
+    "species": 94
+   },
+   {
+    "level": 60,
+    "moves": [
+     "Night Shade",
+     "Hyper Beam"
+    ],
+    "species": 94
+   }
+  ],
+  "prize": 6000,
+  "sprite": "elite_agatha",
+  "win": "You are truly powerful!"
+ },
+ "lance": {
+  "ai": "elite",
+  "badge": null,
+  "cls": "Elite Four",
+  "gym": "indigo",
+  "intro": "I am LANCE, the dragon master!",
+  "lose": "You are strong!",
+  "name": "LANCE",
+  "party": [
+   {
+    "level": 58,
+    "moves": [
+     "Thunderbolt",
+     "Hyper Beam"
+    ],
+    "species": 130
+   },
+   {
+    "level": 56,
+    "moves": [
+     "Slash",
+     "Dragon Rage"
+    ],
+    "species": 148
+   },
+   {
+    "level": 56,
+    "moves": [
+     "Thunderbolt",
+     "Hyper Beam"
+    ],
+    "species": 148
+   },
+   {
+    "level": 60,
+    "moves": [
+     "Fire Blast",
+     "Hyper Beam"
+    ],
+    "species": 142
+   },
+   {
+    "level": 62,
+    "moves": [
+     "Blizzard",
+     "Hyper Beam",
+     "Thunderbolt"
+    ],
+    "species": 149
+   }
+  ],
+  "prize": 6200,
+  "sprite": "elite_lance",
+  "win": "You are truly powerful!"
+ },
+ "champion": {
+  "ai": "elite",
+  "badge": null,
+  "cls": "Champion",
+  "gym": "indigo",
+  "intro": "I am the CHAMPION! Let us battle!",
+  "lose": "No!",
+  "name": "CHAMPION",
+  "party": [
+   {
+    "level": 61,
+    "moves": [
+     "Earthquake",
+     "Fissure"
+    ],
+    "species": 112
+   },
+   {
+    "level": 59,
+    "moves": [
+     "Psychic",
+     "Recover"
+    ],
+    "species": 65
+   },
+   {
+    "level": 61,
+    "moves": [
+     "Hydro Pump",
+     "Blizzard"
+    ],
+    "species": 9
+   },
+   {
+    "level": 61,
+    "moves": [
+     "Fire Blast",
+     "Slash"
+    ],
+    "species": 6
+   },
+   {
+    "level": 63,
+    "moves": [
+     "Solar Beam",
+     "Leech Seed"
+    ],
+    "species": 3
+   },
+   {
+    "level": 65,
+    "moves": [
+     "Quick Attack",
+     "Hyper Beam"
+    ],
+    "species": 18
+   }
+  ],
+  "prize": 10000,
+  "sprite": "rival",
+  "win": "You are the new champion!"
+ },
+ "rocket_grunt": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Team Rocket",
+  "gym": null,
+  "intro": "TEAM ROCKET will never be defeated!",
+  "lose": "No!",
+  "name": "ROCKET GRUNT",
+  "party": [
+   {
+    "level": 20,
+    "moves": [
+     "Tackle",
+     "Bite"
+    ],
+    "species": 41
+   },
+   {
+    "level": 22,
+    "moves": [
+     "Bite",
+     "Poison Sting"
+    ],
+    "species": 32
+   }
+  ],
+  "prize": 660,
+  "sprite": "rocket_grunt",
+  "win": "You got lucky!"
  }
 }

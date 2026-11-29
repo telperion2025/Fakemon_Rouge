@@ -10,7 +10,7 @@ the tick/map/position of each frame).
 
 ```bash
 python3 main.py          # windowed, 160x144 Game Boy screen scaled x4
-python3 -m pytest tests/ -q   # headless verification (60 tests)
+python3 -m pytest tests/ -q   # headless verification (63 tests)
 ```
 
 | Action | Keys |

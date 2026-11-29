@@ -65,7 +65,7 @@ class BagScene(Scene):
         item = self.game.data.item(iid)
         from ui.dialogue import DialogueScene
         from ui.party import PartyScene
-        if item.get('heal_hp') or item.get('cure') or item.get('revive') or item.get('stone') or item.get('rare_candy') or item.get('vitamin') or item.get('tm'):
+        if item.get('heal_hp') or item.get('cure') or item.get('revive') or item.get('stone') or item.get('trade') or item.get('rare_candy') or item.get('vitamin') or item.get('tm'):
             def pick(i):
                 mon = st.party[i]
                 if item.get('stone'):
@@ -77,6 +77,20 @@ class BagScene(Scene):
                         old = mon.name
                         mon.evolve(evo)
                         st.pokedex_seen.add(evo)
+                        st.remove_item(iid)
+                        self.game.audio.play_sfx('evo')
+                        self.game.scenes.push(DialogueScene(self.game, ['%s became %s!' % (old, mon.name)]))
+                    else:
+                        self.game.scenes.push(DialogueScene(self.game, ['It won\'t have any effect.']))
+                    return
+                if item.get('trade'):
+                    evo = mon.trade_evolution_target()
+                    if evo:
+                        old = mon.name
+                        mon.evolve(evo)
+                        st.pokedex_seen.add(evo)
+                        st.remove_item(iid)
+                        self.game.audio.play_sfx('evo')
                         self.game.scenes.push(DialogueScene(self.game, ['%s became %s!' % (old, mon.name)]))
                     else:
                         self.game.scenes.push(DialogueScene(self.game, ['It won\'t have any effect.']))
@@ -145,6 +159,21 @@ class BagScene(Scene):
             st.remove_item(iid)
             self.game.scenes.push(DialogueScene(self.game, ['Repel active for %d steps!' % item['repel']]))
             return
+        if item.get('exp_all'):
+            st.options['exp_all'] = not st.options.get('exp_all', False)
+            state = 'ON' if st.options['exp_all'] else 'OFF'
+            self.game.scenes.push(DialogueScene(self.game, ['EXP All %s!' % state]))
+            return
+        if item.get('held'):
+            def pick(i):
+                mon = st.party[i]
+                mon.held_item = iid
+                st.remove_item(iid)
+                self.game.scenes.push(DialogueScene(self.game, ['%s is now holding %s!' % (mon.name, item['name'])]))
+                return
+            from ui.party import PartyScene
+            self.game.scenes.push(PartyScene(self.game, on_pick=pick))
+            return
         if item.get('escape_rope'):
             mc = st.last_center
             from overworld.scene import OverworldScene
@@ -152,6 +181,24 @@ class BagScene(Scene):
             if isinstance(ow, OverworldScene):
                 st.remove_item(iid)
                 ow.warp_to(mc[0], mc[1], mc[2], 'S')
+            return
+        if iid == 'hm02':
+            if 'thunder' in st.badges and any('Fly' in [mv['name'] for mv in mon.moves] for mon in st.party):
+                from overworld.scene import OverworldScene
+                ow = self.game.scenes.top()
+                if isinstance(ow, OverworldScene):
+                    mc = st.last_center
+                    ow.warp_to(mc[0], mc[1], mc[2], 'S')
+                    self.game.scenes.push(DialogueScene(self.game, ['Flew to %s!' % mc[0].replace('_',' ').upper()]))
+                return
+            self.game.scenes.push(DialogueScene(self.game, ['Can\'t fly here.']))
+            return
+        if iid == 'hm05':
+            if any('Flash' in [mv['name'] for mv in mon.moves] for mon in st.party):
+                st.flags['flash'] = True
+                self.game.scenes.push(DialogueScene(self.game, ['The area was lit up!']))
+                return
+            self.game.scenes.push(DialogueScene(self.game, ['Can\'t use here.']))
             return
         self.game.scenes.push(DialogueScene(self.game, [item.get('desc', '...')]))
 

@@ -9,21 +9,29 @@ class PCScene(Scene):
         self.on_done = on_done
         self.box = 0
         self.mode = 'menu'   # menu | box | party
+        self.release = False
+        self.move_mode = False
+        self.move_src_box = None
+        self.move_src_idx = None
         self.idx = 0
 
     def handle_input(self, inp):
         st = self.game.state
         if self.mode == 'menu':
-            opts = ['WITHDRAW FAKEMON', 'DEPOSIT FAKEMON', 'SEE BOX', 'LOGOFF']
+            opts = ['WITHDRAW FAKEMON', 'DEPOSIT FAKEMON', 'SEE BOX', 'RELEASE FAKEMON', 'LOGOFF']
             if inp.was_pressed('up') or inp.was_pressed('down'):
-                self.idx = (self.idx + (1 if inp.was_pressed('down') else -1)) % 4
+                self.idx = (self.idx + (1 if inp.was_pressed('down') else -1)) % 5
                 self.game.audio.play_sfx('cursor')
             if inp.was_pressed('a'):
+                self.release = False
                 if self.idx == 0 and any(st.pc):
                     self.mode = 'box'
                 elif self.idx == 1 and st.party:
                     self.mode = 'party'
                 elif self.idx == 2:
+                    self.mode = 'box'
+                elif self.idx == 3 and any(st.pc):
+                    self.release = True
                     self.mode = 'box'
                 else:
                     self._close()
@@ -45,7 +53,9 @@ class PCScene(Scene):
                 i = self.idx
                 if self.mode == 'box':
                     mon = src.pop(i)
-                    if st.add_mon(mon) == 'party':
+                    if getattr(self, 'release', False):
+                        self.game.scenes.push(DialogueScene(self.game, ['%s was released!' % mon.name]))
+                    elif st.add_mon(mon) == 'party':
                         self.game.scenes.push(DialogueScene(self.game, ['%s was transferred!' % mon.name]))
                     else:
                         src.insert(i, mon)
@@ -61,7 +71,40 @@ class PCScene(Scene):
                     else:
                         self.game.scenes.push(DialogueScene(self.game, ['Box is full!']))
                     self.idx = min(self.idx, max(0, len(st.party) - 1))
-            if inp.was_pressed('b'):
+            if inp.was_pressed('select') and self.mode == 'box' and n:
+                self.move_mode = True
+                self.move_src_box = self.box
+                self.move_src_idx = self.idx
+                self.game.audio.play_sfx('select')
+            if self.move_mode:
+                if inp.was_pressed('left'):
+                    self.box = (self.box - 1) % 12
+                    self.game.audio.play_sfx('cursor')
+                if inp.was_pressed('right'):
+                    self.box = (self.box + 1) % 12
+                    self.game.audio.play_sfx('cursor')
+                if inp.was_pressed('a'):
+                    src_box = self.move_src_box
+                    src_idx = self.move_src_idx
+                    if src_box is not None and 0 <= src_idx < len(st.pc[src_box]):
+                        if self.box != src_box and len(st.pc[self.box]) < 20:
+                            mon = st.pc[src_box].pop(src_idx)
+                            st.pc[self.box].append(mon)
+                            self.game.scenes.push(DialogueScene(self.game, ['%s moved to BOX %d!' % (mon.name, self.box + 1)]))
+                        elif self.box == src_box:
+                            self.game.scenes.push(DialogueScene(self.game, ['Same box.']))
+                        else:
+                            self.game.scenes.push(DialogueScene(self.game, ['Destination box is full!']))
+                    self.move_mode = False
+                    self.move_src_box = None
+                    self.move_src_idx = None
+                    self.idx = 0
+                if inp.was_pressed('b'):
+                    self.move_mode = False
+                    self.move_src_box = None
+                    self.move_src_idx = None
+                    self.game.audio.play_sfx('select')
+            if inp.was_pressed('b') and not self.move_mode:
                 self.mode = 'menu'
 
     def _close(self):
@@ -75,7 +118,7 @@ class PCScene(Scene):
         ren.clear(0)
         if self.mode == 'menu':
             ren.draw_text(8, 8, 'FAKEMON STORAGE', 3)
-            for i, o in enumerate(['WITHDRAW FAKEMON', 'DEPOSIT FAKEMON', 'SEE BOX', 'LOGOFF']):
+            for i, o in enumerate(['WITHDRAW FAKEMON', 'DEPOSIT FAKEMON', 'SEE BOX', 'RELEASE FAKEMON', 'LOGOFF']):
                 y = 44 + i * 14
                 if i == self.idx:
                     ren.draw_text(16, y, '▶', 3)
@@ -88,4 +131,4 @@ class PCScene(Scene):
             if i == self.idx:
                 ren.draw_text(4, y, '▶', 3)
             ren.draw_text(12, y, '%s Lv%d %d/%d' % (m.name.upper()[:9], m.level, m.hp, m.max_hp()), 3)
-        ren.draw_text(8, 136, 'L/R: BOX  A: MOVE  B: BACK', 2)
+        ren.draw_text(8, 136, 'SELECT: MOVE MON  L/R: BOX  A: OK  B: BACK', 2)

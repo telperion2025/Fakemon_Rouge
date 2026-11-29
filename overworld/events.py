@@ -100,6 +100,10 @@ class ScriptRunner:
             elif name == 'pc':
                 self._block_pc()
                 return
+            elif name == 'credits':
+                from ui.credits import CreditsScene
+                self.game.scenes.push(CreditsScene(self.game))
+                return
             elif name == 'choice_starter':
                 self._choice_starter(op[1])
                 return

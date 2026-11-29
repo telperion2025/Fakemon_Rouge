@@ -470,7 +470,8 @@
   "price": 0,
   "sell": 10,
   "desc": "Shares EXP with the party.",
-  "exp_all": true
+  "exp_all": true,
+  "usable_field": true
  },
  "bicycle": {
   "name": "Bicycle",
@@ -1220,6 +1221,24 @@
   "tm": "HM05",
   "move": "Flash",
   "hm": true,
+  "usable_field": true
+ },
+ "link_cable": {
+  "name": "Link Cable",
+  "pocket": "key",
+  "price": 0,
+  "sell": 0,
+  "desc": "Evolves certain Fakemon via trade.",
+  "trade": true,
+  "usable_field": true
+ },
+ "exp_share": {
+  "name": "Exp. Share",
+  "pocket": "items",
+  "price": 0,
+  "sell": 10,
+  "desc": "Shares EXP with holder.",
+  "held": true,
   "usable_field": true
  }
 }

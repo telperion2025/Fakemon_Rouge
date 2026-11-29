@@ -1,0 +1,128 @@
+{
+ "id": "safari_zone",
+ "name": "SAFARI ZONE",
+ "tileset": "overworld",
+ "width": 14,
+ "height": 12,
+ "legend": {
+  ".": "grass",
+  "p": "path",
+  "t": "tree",
+  "w": "water1",
+  "G": "tallgrass",
+  "g": "grass2",
+  "f": "flowers",
+  "n": "sign",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "X": "fence"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttttt",
+   "t.G..G..G..G.t",
+   "tG..G..G..G..t",
+   "t..G..G..G..Gt",
+   "t.G..G..G..G.t",
+   "tG..G..G..G..t",
+   "t..G..G..G..Gt",
+   "t.G..G..G..G.t",
+   "tG..G..G..G..t",
+   "t..G..G..G..Gt",
+   "t.G..G..G..G.t",
+   "tttttttttttttt"
+  ],
+  "objects": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ],
+  "overlay": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ]
+ },
+ "warps": [],
+ "npcs": [],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {
+  "grass": {
+   "rate": 20,
+   "slots": [
+    {
+     "species": 30,
+     "level": 22,
+     "weight": 20
+    },
+    {
+     "species": 33,
+     "level": 22,
+     "weight": 20
+    },
+    {
+     "species": 29,
+     "level": 23,
+     "weight": 10
+    },
+    {
+     "species": 32,
+     "level": 23,
+     "weight": 10
+    },
+    {
+     "species": 48,
+     "level": 22,
+     "weight": 10
+    },
+    {
+     "species": 113,
+     "level": 23,
+     "weight": 5
+    },
+    {
+     "species": 128,
+     "level": 25,
+     "weight": 5
+    },
+    {
+     "species": 123,
+     "level": 25,
+     "weight": 5
+    },
+    {
+     "species": 115,
+     "level": 25,
+     "weight": 3
+    },
+    {
+     "species": 127,
+     "level": 25,
+     "weight": 12
+    }
+   ]
+  }
+ }
+}

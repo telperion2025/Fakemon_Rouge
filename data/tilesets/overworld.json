@@ -69,7 +69,8 @@
    "ledge": "S"
   },
   "tree": {
-   "solid": true
+   "solid": true,
+   "cuttable": true
   },
   "forest": {
    "solid": true,
@@ -77,7 +78,8 @@
   },
   "stump": {},
   "boulder": {
-   "solid": true
+   "solid": true,
+   "pushable": true
   },
   "rock_wall": {
    "solid": true

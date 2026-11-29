@@ -196,3 +196,219 @@ def cross(g, a_map, edge, b_map):
                     found = True
                     break
     assert found, ('connection crossing failed', a_map, edge, b_map)
+
+
+def test_misty_badge(game):
+    g = game
+    g.state.name = 'TESTER'
+    # give a strong water/grass mon? use starter overleveled
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(3, 50))   # Venusaur-ish? dex 3 is Venusaur
+    set_level(g.state.party[0], 50)
+    g.state.add_item('poke_ball', 1)
+    g.start_overworld('cerulean_gym', 6, 8, 'S')
+    walk(g, 'up', 7)            # -> (6,1)
+    press(g, UP)
+    press(g, A)
+    assert drive(g), 'misty sequence completed'
+    assert 'cascade' in g.state.badges, g.state.badges
+    assert g.state.flags.get('misty_defeated')
+    assert g.state.has_item('tm11')
+
+
+def test_surge_badge(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(25, 50))  # Pikachu (evolved to Raichu? keep Pikachu)
+    set_level(g.state.party[0], 50)
+    g.start_overworld('vermilion_gym', 4, 7, 'S')
+    walk(g, 'up', 6)
+    press(g, UP)
+    press(g, A)
+    assert drive(g), 'surge sequence completed'
+    assert 'thunder' in g.state.badges, g.state.badges
+    assert g.state.flags.get('surge_defeated')
+    assert g.state.has_item('tm24')
+
+
+def test_erika_badge(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(3, 50))  # Venusaur
+    set_level(g.state.party[0], 50)
+    g.start_overworld('celadon_gym', 4, 7, 'S')
+    walk(g, 'up', 6)
+    press(g, UP)
+    press(g, A)
+    assert drive(g), 'erika sequence completed'
+    assert 'rainbow' in g.state.badges, g.state.badges
+    assert g.state.flags.get('erika_defeated')
+    assert g.state.has_item('tm21')
+
+
+def test_koga_badge(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(6, 60))  # Charizard
+    set_level(g.state.party[0], 60)
+    g.start_overworld('fuchsia_gym', 4, 7, 'S')
+    walk(g, 'up', 6)
+    press(g, UP)
+    press(g, A)
+    assert drive(g), 'koga sequence completed'
+    assert 'soul' in g.state.badges, g.state.badges
+    assert g.state.flags.get('koga_defeated')
+
+def test_sabrina_badge(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(65, 60))  # Alakazam? dex 65 Alakazam
+    set_level(g.state.party[0], 60)
+    g.start_overworld('saffron_gym', 4, 7, 'S')
+    walk(g, 'up', 6)
+    press(g, UP)
+    press(g, A)
+    assert drive(g), 'sabrina sequence completed'
+    assert 'marsh' in g.state.badges, g.state.badges
+    assert g.state.flags.get('sabrina_defeated')
+
+
+def test_blaine_badge(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(9, 80))  # Blastoise
+    set_level(g.state.party[0], 80)
+    # reliable STAB move for the scripted run
+    m = g.state.party[0]
+    md = m.data.move('Surf')
+    m.moves = [{'name': 'Surf', 'pp': md['pp'], 'max_pp': md['pp']}]
+    g.start_overworld('cinnabar_gym', 4, 7, 'S')
+    walk(g, 'up', 6)
+    press(g, UP)
+    press(g, A)
+    assert drive(g), 'blaine sequence completed'
+    assert 'volcano' in g.state.badges, g.state.badges
+    assert g.state.flags.get('blaine_defeated')
+
+def test_giovanni_badge(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(112, 60))  # Rhydon
+    set_level(g.state.party[0], 60)
+    g.start_overworld('viridian_gym', 4, 7, 'S')
+    walk(g, 'up', 6)
+    press(g, UP)
+    press(g, A)
+    assert drive(g), 'giovanni sequence completed'
+    assert 'earth' in g.state.badges, g.state.badges
+    assert g.state.flags.get('giovanni_defeated')
+
+
+def test_lance_battle(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(6, 80))
+    set_level(g.state.party[0], 80)
+    m = g.state.party[0]
+    md = m.data.move('Surf')
+    m.moves = [{'name': 'Surf', 'pp': md['pp'], 'max_pp': md['pp']}]
+    g.start_overworld = g.start_overworld
+    from engine.scene import SceneManager
+    g.scenes.reset  # noop
+    g.start_battle(trainer_id='lance', on_end=lambda w: None)
+    # drive
+    from battle.engine import BattleScene
+    n=0
+    while isinstance(g.scenes.top(), BattleScene) and n<20000:
+        bs=g.scenes.top()
+        if bs.phase=='menu':
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='fight':
+            bs.move_idx=0
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='msg':
+            from conftest import press, A
+            press(g,A)
+        else:
+            g.tick()
+        n+=1
+    assert not isinstance(g.scenes.top(), BattleScene)
+
+
+def test_champion_battle(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(6, 90))
+    set_level(g.state.party[0], 90)
+    m = g.state.party[0]
+    md = m.data.move('Surf')
+    m.moves = [{'name': 'Surf', 'pp': md['pp'], 'max_pp': md['pp']}]
+    g.start_battle(trainer_id='champion', on_end=lambda w: None)
+    from battle.engine import BattleScene
+    n=0
+    while isinstance(g.scenes.top(), BattleScene) and n<50000:
+        bs=g.scenes.top()
+        if bs.phase=='menu':
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='fight':
+            bs.move_idx=0
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='msg':
+            from conftest import press, A
+            press(g,A)
+        else:
+            g.tick()
+        n+=1
+    assert not isinstance(g.scenes.top(), BattleScene)
+
+
+def test_rocket_grunt_battle(game):
+    g = game
+    g.state.name = 'TESTER'
+    from battle.pokemon import Pokemon
+    g.state.party = []
+    g.state.party.append(Pokemon(6, 50))
+    set_level(g.state.party[0], 50)
+    m = g.state.party[0]
+    md = m.data.move('Surf')
+    m.moves = [{'name': 'Surf', 'pp': md['pp'], 'max_pp': md['pp']}]
+    g.start_battle(trainer_id='rocket_j', on_end=lambda w: None)
+    from battle.engine import BattleScene
+    n=0
+    while isinstance(g.scenes.top(), BattleScene) and n<20000:
+        bs=g.scenes.top()
+        if bs.phase=='menu':
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='fight':
+            bs.move_idx=0
+            from conftest import press, A
+            press(g,A)
+        elif bs.phase=='msg':
+            from conftest import press, A
+            press(g,A)
+        else:
+            g.tick()
+        n+=1
+    assert not isinstance(g.scenes.top(), BattleScene)

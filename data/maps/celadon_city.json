@@ -1,0 +1,75 @@
+{
+ "id": "celadon_city",
+ "name": "CELADON CITY",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 10,
+ "legend": {
+  ".": "grass",
+  "p": "path",
+  "t": "tree",
+  "w": "water1",
+  "d": "town:door",
+  "H": "town:house_wall",
+  "R": "town:roof",
+  "W": "town:wall",
+  "M": "town:mart_sign",
+  "C": "town:center_sign",
+  "Y": "town:gym_sign",
+  "n": "sign"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttt",
+   "t..........t",
+   "t..........t",
+   "t....pp....t",
+   "t....pp....t",
+   "t....pp....t",
+   "t....pp....t",
+   "t..........t",
+   "t..........t",
+   "tttttttttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [
+  {
+   "x": 5,
+   "y": 4,
+   "to": "celadon_gym",
+   "x2": 4,
+   "y2": 8,
+   "dir": "S"
+  }
+ ],
+ "npcs": [],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}

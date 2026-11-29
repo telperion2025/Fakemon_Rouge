@@ -1,0 +1,116 @@
+{
+ "id": "rock_tunnel",
+ "name": "ROCK TUNNEL",
+ "tileset": "cave",
+ "width": 12,
+ "height": 10,
+ "legend": {
+  ".": "cave:floor",
+  "w": "cave:water",
+  "r": "cave:wall",
+  "b": "cave:rubble",
+  "l": "cave:ledge",
+  "f": "cave:floor"
+ },
+ "layers": {
+  "ground": [
+   "rrrrrrrrrrrr",
+   "r..........r",
+   "r..........r",
+   "r..........r",
+   "r..........r",
+   "r..........r",
+   "r..........r",
+   "r..........r",
+   "r..........r",
+   "rrrrrrrrrrrr"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [],
+ "npcs": [],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {
+  "cave": {
+   "rate": 20,
+   "slots": [
+    {
+     "species": 66,
+     "level": 15,
+     "weight": 20
+    },
+    {
+     "species": 74,
+     "level": 15,
+     "weight": 20
+    },
+    {
+     "species": 41,
+     "level": 14,
+     "weight": 15
+    },
+    {
+     "species": 66,
+     "level": 16,
+     "weight": 10
+    },
+    {
+     "species": 74,
+     "level": 16,
+     "weight": 10
+    },
+    {
+     "species": 41,
+     "level": 15,
+     "weight": 10
+    },
+    {
+     "species": 95,
+     "level": 16,
+     "weight": 5
+    },
+    {
+     "species": 66,
+     "level": 17,
+     "weight": 5
+    },
+    {
+     "species": 74,
+     "level": 17,
+     "weight": 3
+    },
+    {
+     "species": 41,
+     "level": 16,
+     "weight": 2
+    }
+   ]
+  }
+ }
+}

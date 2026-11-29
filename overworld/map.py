@@ -83,6 +83,19 @@ class GameMap:
                 merged.update(self.tileset(t[0]).props.get(t[1], {}))
         return merged
 
+    def set_tile(self, layer, x, y, tile_name):
+        if not (0 <= x < self.w and 0 <= y < self.h):
+            return False
+        if layer not in self.layers:
+            return False
+        ts_name = self.tileset_name
+        cur = self.layers[layer][y][x]
+        if cur is not None:
+            ts_name = cur[0]
+        self.layers[layer][y][x] = (ts_name, tile_name)
+        self._surface = None
+        return True
+
     def solid(self, x, y):
         p = self.props_at(x, y)
         return bool(p.get('solid'))

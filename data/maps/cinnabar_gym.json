@@ -1,0 +1,109 @@
+{
+ "id": "cinnabar_gym",
+ "name": "CINNABAR GYM",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  "W": "interior:wall",
+  "m": "interior:door_mat",
+  "K": "interior:counter",
+  "c": "interior:carpet",
+  "T": "interior:table",
+  "L": "interior:plant"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "WWWWmmWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "cinnabar_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "S"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "cinnabar_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "blaine",
+   "sprite": "gym_leader_blaine",
+   "x": 4,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "blaine",
+   "flag": "blaine_done",
+   "script": [
+    [
+     "battle",
+     "blaine",
+     "blaine_defeated"
+    ],
+    [
+     "give_badge",
+     "volcano"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "set_flag",
+     "blaine_defeated"
+    ],
+    [
+     "text",
+     "Defeated!"
+    ]
+   ]
+  }
+ ],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}

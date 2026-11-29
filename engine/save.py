@@ -2,12 +2,46 @@
 os.replace to save.json. Migrations upgrade old schemas."""
 import json, os
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 4
 SAVE_FILE = 'save.json'
 AUTOSAVE_FILE = 'autosave.json'
 
+def _migrate_3_to_4(data):
+    st = data.get('state', {}) or {}
+    st.setdefault('visited_centers', [])
+    st.setdefault('play_time', 0.0)
+    data['state'] = st
+    data['schema'] = 4
+    return data
+
+def _migrate_2_to_3(data):
+    st = data.get('state', {}) or {}
+    st.setdefault('visited_centers', [])
+    opts = st.get('options', {}) or {}
+    opts.setdefault('flash', False)
+    st['options'] = opts
+    data['state'] = st
+    data['schema'] = 3
+    return data
+
+def _migrate_1_to_2(data):
+    st = data.get('state', {}) or {}
+    opts = st.get('options', {}) or {}
+    opts.setdefault('exp_all', False)
+    opts.setdefault('reusable_tm', True)
+    opts.setdefault('nostalgia', False)
+    st['options'] = opts
+    st.setdefault('repel_steps', 0)
+    st.setdefault('rival_starter', None)
+    st.setdefault('last_center', ['pallet_town', 4, 6])
+    data['state'] = st
+    data['schema'] = 2
+    return data
+
 MIGRATIONS = {
-    # 0 -> 1: (none yet; schema born at 1)
+    1: _migrate_1_to_2,
+    2: _migrate_2_to_3,
+    3: _migrate_3_to_4,
 }
 
 def migrate(data):

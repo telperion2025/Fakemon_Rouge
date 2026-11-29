@@ -1,0 +1,109 @@
+{
+ "id": "viridian_gym",
+ "name": "VIRIDIAN GYM",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  "W": "interior:wall",
+  "m": "interior:door_mat",
+  "K": "interior:counter",
+  "c": "interior:carpet",
+  "T": "interior:table",
+  "L": "interior:plant"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "WWWWmmWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "viridian_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "S"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "viridian_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "giovanni",
+   "sprite": "gym_leader_giovanni",
+   "x": 4,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "giovanni",
+   "flag": "giovanni_done",
+   "script": [
+    [
+     "battle",
+     "giovanni",
+     "giovanni_defeated"
+    ],
+    [
+     "give_badge",
+     "earth"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "set_flag",
+     "giovanni_defeated"
+    ],
+    [
+     "text",
+     "Defeated!"
+    ]
+   ]
+  }
+ ],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}

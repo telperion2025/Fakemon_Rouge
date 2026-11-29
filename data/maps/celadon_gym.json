@@ -1,0 +1,114 @@
+{
+ "id": "celadon_gym",
+ "name": "CELADON GYM",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  "W": "interior:wall",
+  "m": "interior:door_mat",
+  "K": "interior:counter",
+  "c": "interior:carpet",
+  "T": "interior:table",
+  "L": "interior:plant"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "WWWWmmWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "celadon_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "S"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "celadon_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "erika",
+   "sprite": "gym_leader_erika",
+   "x": 4,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "erika",
+   "flag": "erika_done",
+   "script": [
+    [
+     "battle",
+     "erika",
+     "erika_defeated"
+    ],
+    [
+     "give_badge",
+     "rainbow"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "give_item",
+     "tm21",
+     1
+    ],
+    [
+     "set_flag",
+     "erika_defeated"
+    ],
+    [
+     "text",
+     "ERIKA: Take TM21 - MEGA DRAIN!"
+    ]
+   ]
+  }
+ ],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}

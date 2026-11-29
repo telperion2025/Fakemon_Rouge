@@ -1,0 +1,128 @@
+{
+ "id": "route6",
+ "name": "ROUTE 6",
+ "tileset": "overworld",
+ "width": 10,
+ "height": 12,
+ "legend": {
+  ".": "grass",
+  "p": "path",
+  "t": "tree",
+  "w": "water1",
+  "G": "tallgrass",
+  "g": "grass2",
+  "f": "flowers",
+  "n": "sign",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "X": "fence"
+ },
+ "layers": {
+  "ground": [
+   "ttpppptttt",
+   "t...pp...t",
+   "t...pp...t",
+   "t...pp...t",
+   "t...pp...t",
+   "t...pp...t",
+   "t...pp...t",
+   "t...pp...t",
+   "t...pp...t",
+   "t...pp...t",
+   "t...pp...t",
+   "ttpppptttt"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [],
+ "npcs": [],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {
+  "grass": {
+   "rate": 20,
+   "slots": [
+    {
+     "species": 16,
+     "level": 12,
+     "weight": 20
+    },
+    {
+     "species": 19,
+     "level": 12,
+     "weight": 20
+    },
+    {
+     "species": 21,
+     "level": 13,
+     "weight": 10
+    },
+    {
+     "species": 43,
+     "level": 13,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 14,
+     "weight": 10
+    },
+    {
+     "species": 19,
+     "level": 14,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 14,
+     "weight": 5
+    },
+    {
+     "species": 43,
+     "level": 14,
+     "weight": 5
+    },
+    {
+     "species": 63,
+     "level": 13,
+     "weight": 5
+    },
+    {
+     "species": 43,
+     "level": 15,
+     "weight": 5
+    }
+   ]
+  }
+ }
+}

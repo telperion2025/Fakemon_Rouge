@@ -1,0 +1,77 @@
+{
+ "id": "cinnabar_city",
+ "name": "CINNABAR CITY",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 10,
+ "legend": {
+  ".": "grass",
+  "p": "path",
+  "t": "tree",
+  "w": "water1",
+  "H": "town:house_wall",
+  "R": "town:roof",
+  "D": "town:roof_ridge",
+  "O": "town:window",
+  "d": "town:door",
+  "M": "town:mart_sign",
+  "C": "town:center_sign",
+  "Y": "town:gym_sign",
+  "n": "sign",
+  "W": "town:wall"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttt",
+   "t..........t",
+   "t..........t",
+   "t..........t",
+   "t....pp....t",
+   "t....pp....t",
+   "t..........t",
+   "t..........t",
+   "t..........t",
+   "tttttttttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [
+  {
+   "x": 5,
+   "y": 4,
+   "to": "cinnabar_gym",
+   "x2": 4,
+   "y2": 8,
+   "dir": "S"
+  }
+ ],
+ "npcs": [],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}

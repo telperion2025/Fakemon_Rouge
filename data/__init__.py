@@ -61,3 +61,8 @@ def get_data():
     if DATA is None:
         DATA = DataStore()
     return DATA
+
+def reset_data():
+    """Drop the cached DataStore (mainly for tests / reload)."""
+    global DATA
+    DATA = None

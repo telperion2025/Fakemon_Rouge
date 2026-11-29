@@ -8,7 +8,7 @@ from engine.scene import Scene
 from engine.renderer import VW, VH
 from engine.spritesheet import battle_sprite, trainer_sprite, load_image
 from engine.text import TextBox, wrap
-from battle.pokemon import Pokemon
+from battle.pokemon import Pokemon, BattleVolatile
 from battle.damage import get_strategy
 from battle.status import StatusLogic
 from battle.capture import CaptureLogic
@@ -39,6 +39,8 @@ class BattleScene(Scene):
         super().__init__(game)
         self.data = game.data
         self.nostalgia = game.nostalgia
+        Pokemon._nostalgia = self.nostalgia
+        Pokemon._badges = set(game.state.badges)
         self.chart = self.data.typechart['gen1' if self.nostalgia else 'modern']
         self.strategy = get_strategy(self.nostalgia)
         self.status_logic = StatusLogic(self.nostalgia)
@@ -50,6 +52,11 @@ class BattleScene(Scene):
         self.tick = 0
         self.anim = 0
         self.shake = 0
+        self.flash_ticks = 0
+        self.flash_side = None   # 'player' or 'enemy'
+        self.faint_ticks = 0
+        self.faint_side = None
+        self.ball_ticks = 0
         # sides
         self.player_side = BattleSide(list(game.state.party), is_player=True)
         if wild is not None:
@@ -85,6 +92,9 @@ class BattleScene(Scene):
         self._shake_target = None
         self.forced_switch = False
         self._end_pending = False
+        self._pending_evo = None
+        self._awaiting_evo = False
+        self._finish_after_evo = False
         self.phase = 'msg'
         self.cur_text = None
         self._enqueue([self.intro_text, 'exclaim' if self.is_trainer else None])
@@ -113,6 +123,22 @@ class BattleScene(Scene):
         if self.over and self.phase != 'msg':
             return
         if self.phase == 'msg':
+            if self._awaiting_evo and self._pending_evo is not None:
+                if inp.was_pressed('a') or inp.was_pressed('b'):
+                    mon, target, old_name = self._pending_evo
+                    self._pending_evo = None
+                    self._awaiting_evo = False
+                    if inp.was_pressed('b'):
+                        self._enqueue(['%s stopped evolving.' % old_name, 'bump'])
+                    else:
+                        mon.evolve(target)
+                        self.game.state.pokedex_seen.add(mon.dex)
+                        self._enqueue(['%s became %s!' % (old_name, mon.name), 'evo'])
+                    if self._finish_after_evo:
+                        self._finish_after_evo = False
+                        self._finish(won=True)
+                    self._next_msg()
+                return
             if inp.was_pressed('a') or inp.was_pressed('b'):
                 if self.cur_text and not self.cur_text.done:
                     self.cur_text.skip()
@@ -240,6 +266,21 @@ class BattleScene(Scene):
             self.actions['player'] = ('item', item_id)
             self._enemy_action()
             return
+        if item.get('stone'):
+            target = self.player_side.current.item_evolution_target(item_id)
+            if target is not None:
+                mon = self.player_side.current
+                old_name = mon.name
+                mon.evolve(target)
+                st.remove_item(item_id)
+                self.game.state.pokedex_seen.add(mon.dex)
+                self._enqueue(['%s evolved into %s!' % (old_name, mon.name), 'evo'])
+                self.actions['player'] = ('item', item_id)
+                self._enemy_action()
+                return
+            self._enqueue(['It won\'t have any effect.', 'bump'])
+            self.phase = 'msg'
+            return
         if item.get('flee'):
             st.remove_item(item_id)
             self._enqueue(['Got away safely!', None])
@@ -343,6 +384,7 @@ class BattleScene(Scene):
         else:
             self._enqueue(['Come back, %s!' % old.name, None])
         self.status_logic.on_switch_out(old)
+        old.volatile = BattleVolatile()
         side.active = idx
         new = side.current
         side.participants.add(idx)
@@ -357,6 +399,7 @@ class BattleScene(Scene):
         target = self.enemy_side.current
         item = self.data.item(item_id)
         self._enqueue(['%s threw a %s!' % (self.game.state.name, item['name'].upper()), 'throw'])
+        self.ball_ticks = 16
         caught, wobbles, msg = self.capture_logic.attempt(target, item_id, self.rng)
         for _ in range(wobbles):
             self.game.audio.play_sfx('wobble')
@@ -387,33 +430,42 @@ class BattleScene(Scene):
         side.participants.add(side.active)
         self._enqueue(['%s used %s!' % (me.name, mv_slot['name'].upper()), None])
         # semi-invulnerable target
-        if getattr(foe_mon, '_semi', False) and mv.get('effect', {}).get('two_turn') is None and mv['name'] not in ('Swift',):
+        if foe_mon.volatile.semi and mv.get('effect', {}).get('two_turn') is None and mv['name'] not in ('Swift',):
             self._enqueue(['But it missed!', 'bump'])
             return
         # accuracy (1/256 bug fixed in modern mode, doc A.2/6.1)
         acc = mv['accuracy']
-        if mv.get('never_miss') or getattr(me, '_lock', False):
+        # accuracy/evasion stage modifiers (doc 6.1)
+        def _acc_mult(stage):
+            if stage >= 0:
+                return (3 + stage) / 3.0
+            return 3.0 / (3 - stage)
+        me_acc = me.volatile.stages.get('acc', 0)
+        foe_eva = foe_mon.volatile.stages.get('eva', 0)
+        acc_mod = _acc_mult(me_acc) / _acc_mult(foe_eva)
+        if mv.get('never_miss') or me.volatile.lock:
             hit = True
         else:
             if self.nostalgia:
-                hit = self.rng.randrange(256) < min(255, acc * 255 // 100)
+                adj = min(255, int(acc * acc_mod * 255 // 100))
+                hit = self.rng.randrange(256) < adj
             else:
-                hit = self.rng.random() * 100 < acc
+                hit = self.rng.random() * 100 < (acc * acc_mod)
         if not hit:
             self._enqueue(['But it missed!', 'bump'])
             return
         eff = mv.get('effect', {})
         # two-turn moves
-        if getattr(me, '_charging', None) == mv_slot['name'] and mv.get('power', 0) > 0:
-            me._charging = None
-            me._semi = False
+        if me.volatile.charging == mv_slot['name'] and mv.get('power', 0) > 0:
+            me.volatile.charging = None
+            me.volatile.semi = False
         elif eff.get('two_turn') == 'semi':
-            me._semi = True
-            me._charging = mv_slot['name']
+            me.volatile.semi = True
+            me.volatile.charging = mv_slot['name']
             self._enqueue(['%s flew up high!' % me.name if mv_slot['name'] == 'Fly' else '%s is glowing!' % me.name, None])
             return
         elif eff.get('two_turn') == 'charge':
-            me._charging = mv_slot['name']
+            me.volatile.charging = mv_slot['name']
             self._enqueue(['%s is charging power!' % me.name, None])
             return
         # status moves
@@ -439,6 +491,8 @@ class BattleScene(Scene):
             dmg = foe_mon.hp - 1
         foe_mon.take_damage(dmg)
         self.shake = 8
+        self.flash_ticks = 6
+        self.flash_side = 'enemy' if side is self.player_side else 'player'
         self._shake_target = 'enemy' if side is self.player_side else 'player'
         self.game.audio.play_sfx('hit' if eff_mult < 2 else 'superhit')
         if crit:
@@ -468,6 +522,8 @@ class BattleScene(Scene):
         dmg = max(1, dmg)
         foe_mon.take_damage(dmg)
         self.shake = 8
+        self.flash_ticks = 6
+        self.flash_side = 'enemy' if side is self.player_side else 'player'
         self._shake_target = 'enemy' if side is self.player_side else 'player'
         self.game.audio.play_sfx('hit' if eff_mult < 2 else 'superhit')
         if crit:
@@ -478,6 +534,8 @@ class BattleScene(Scene):
             self._enqueue(['It\'s not very effective...', None])
         r = max(1, int(dmg * (0.5 if self.nostalgia else mv['effect'].get('recoil', 0.25))))
         me.take_damage(r)
+        self.flash_ticks = 4
+        self.flash_side = 'player' if side is self.player_side else 'enemy'
         self._enqueue(['%s is hurt by recoil!' % me.name, None])
         if foe_mon.fainted:
             self._enqueue(['%s fainted!' % foe_mon.name, 'faint'])
@@ -506,16 +564,14 @@ class BattleScene(Scene):
                     for k, v in changes.items():
                         self._apply_stat_stage(target, k, v, side if who == 'self' else foe)
         if eff.get('confuse') and self.rng.random() < (eff['confuse'] if isinstance(eff['confuse'], float) else 1.0):
-            if not getattr(foe_mon, '_confused', False):
-                foe_mon._confused = True
+            if not foe_mon.volatile.confused:
+                foe_mon.volatile.confused = True
                 self._enqueue(['%s became confused!' % foe_mon.name, None])
         if eff.get('flinch') and self.rng.random() < eff['flinch']:
-            foe_mon._flinch = True
+            foe_mon.volatile.flinch = True
 
     def _apply_stat_stage(self, mon, key, delta, side):
-        stages = getattr(mon, '_stages', None)
-        if stages is None:
-            stages = mon._stages = {k: 0 for k in ('atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva')}
+        stages = mon.volatile.stages
         stages[key] = max(-6, min(6, stages[key] + delta))
 
     def _try_status(self, mon, status, mv):
@@ -556,10 +612,10 @@ class BattleScene(Scene):
                         foe_mon.toxic_counter = 0
                     self._enqueue(['%s fell asleep!' % foe_mon.name if st == 'SLP' else '%s was %s!' % (foe_mon.name, st), None])
         elif eff.get('seed'):
-            foe_mon._seeded = True
+            foe_mon.volatile.seeded = True
             self._enqueue(['%s was seeded!' % foe_mon.name, None])
         elif eff.get('screen'):
-            setattr(me, '_screen', eff['screen'])
+            me.volatile.screen = eff['screen']
             self._enqueue(['%s\'s %s rose!' % (me.name, eff['screen']), None])
         elif name in ('Teleport',):
             if side.is_player and not self.is_trainer:
@@ -583,6 +639,8 @@ class BattleScene(Scene):
         self._do_switch(self.player_side, idx)
 
     def _handle_faint(self, side):
+        self.faint_ticks = 18
+        self.faint_side = 'enemy' if side is self.enemy_side else 'player'
         if side is self.enemy_side:
             mon = side.current
             if self.is_trainer:
@@ -597,10 +655,31 @@ class BattleScene(Scene):
                 m = self.player_side.mons[i]
                 if not m.fainted:
                     self._award_exp(m, exp)
+            # EXP All: spread a reduced share to non-participants (doc 6.6)
+            if self.game.state.options.get('exp_all'):
+                share = max(1, exp // 2)
+                for i, m in enumerate(self.player_side.mons):
+                    if i in self.player_side.participants:
+                        continue
+                    if m.fainted:
+                        continue
+                    self._award_exp(m, share)
+            # EXP Share held item: holder gets a share even if not a participant
+            share = max(1, exp // 2)
+            for i, m in enumerate(self.player_side.mons):
+                if i in self.player_side.participants:
+                    continue
+                if m.fainted:
+                    continue
+                if getattr(m, 'held_item', None) == 'exp_share':
+                    self._award_exp(m, share)
             if self._alive_mons(self.enemy_side):
                 self._enemy_send_next()
             else:
-                self._finish(won=True)
+                if self._pending_evo is not None:
+                    self._finish_after_evo = True
+                else:
+                    self._finish(won=True)
         else:
             if self._alive_mons(self.player_side):
                 self.forced_switch = True
@@ -632,10 +711,8 @@ class BattleScene(Scene):
                     self._enqueue(['%s forgot %s and learned %s!' % (mon.name, old['name'].upper(), ev[1].upper()), 'levelup'])
             elif ev[0] == 'evo':
                 old_name = mon.name
-                mon.evolve(ev[1])
+                self._pending_evo = (mon, ev[1], old_name)
                 self._enqueue(['What? %s is evolving!' % old_name, 'evo'], )
-                self._enqueue(['%s became %s!' % (old_name, mon.name), 'evo'])
-                self.game.state.pokedex_seen.add(mon.dex)
 
     def _end_turn(self):
         if self.over:
@@ -645,7 +722,7 @@ class BattleScene(Scene):
             if mon.fainted:
                 continue
             # confusion self-hit
-            if getattr(mon, '_confused', False):
+            if mon.volatile.confused:
                 if self.rng.random() < 0.5:
                     dmg = max(1, int(mon.stat('atk') * 0.2))
                     mon.take_damage(dmg)
@@ -657,10 +734,10 @@ class BattleScene(Scene):
                         if self.over:
                             return
             # flinch
-            if getattr(mon, '_flinch', False):
-                mon._flinch = False
+            if mon.volatile.flinch:
+                mon.volatile.flinch = False
             # leech seed
-            if getattr(mon, '_seeded', False):
+            if mon.volatile.seeded:
                 d = max(1, mon.max_hp() // 16)
                 mon.take_damage(d)
                 other = self.enemy_side.current if side is self.player_side else self.player_side.current
@@ -686,6 +763,10 @@ class BattleScene(Scene):
     def _next_msg(self):
         if not self.msg:
             self.cur_text = None
+            if self._pending_evo is not None:
+                self._awaiting_evo = True
+                self.phase = 'msg'
+                return
             if getattr(self, '_end_pending', False):
                 self._end_pending = False
                 cb = self.on_end
@@ -720,6 +801,12 @@ class BattleScene(Scene):
         self.tick += 1
         if self.shake > 0:
             self.shake -= 1
+        if self.flash_ticks > 0:
+            self.flash_ticks -= 1
+        if self.faint_ticks > 0:
+            self.faint_ticks -= 1
+        if self.ball_ticks > 0:
+            self.ball_ticks -= 1
         if self.phase == 'msg':
             if self.cur_text is None:
                 self._next_msg()
@@ -738,11 +825,28 @@ class BattleScene(Scene):
         if self.is_trainer and self.enemy_sprite_name:
             es = trainer_sprite(self.data, self.enemy_sprite_name)
         ex = 96 + (self.shake // 2 if self.shake % 2 else 0) if (self.shake and self._shake_target == 'enemy') else 96
-        ren.blit(es, ex, 24)
+        ey = 24
+        if self.faint_side == 'enemy' and self.faint_ticks > 0:
+            ey = 24 + (18 - self.faint_ticks) * 2
+        # hit flash: blink sprite
+        draw_enemy = not (self.flash_side == 'enemy' and self.flash_ticks > 0 and (self.flash_ticks % 2 == 0))
+        if draw_enemy:
+            ren.blit(es, ex, ey)
+        # ball throw animation
+        if self.ball_ticks > 0:
+            prog = 1.0 - (self.ball_ticks / 16.0)
+            bx = int(24 + (96 - 24) * prog)
+            by = int(72 + (24 - 72) * prog - 12 * (prog * (1 - prog)) * 4)
+            ren.rect(bx, by, 4, 4, 3)
         # player back sprite
         ps = battle_sprite(self.data, pmon.dex, back=True)
         px = 24 - (self.shake // 2 if self.shake % 2 else 0) if (self.shake and self._shake_target == 'player') else 24
-        ren.blit(ps, px, 72)
+        py = 72
+        if self.faint_side == 'player' and self.faint_ticks > 0:
+            py = 72 + (18 - self.faint_ticks) * 2
+        draw_player = not (self.flash_side == 'player' and self.flash_ticks > 0 and (self.flash_ticks % 2 == 0))
+        if draw_player:
+            ren.blit(ps, px, py)
         # enemy HP box
         self._hp_box(ren, 8, 8, emon, enemy=True)
         # player HP box

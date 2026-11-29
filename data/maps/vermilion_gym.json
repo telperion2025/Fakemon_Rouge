@@ -1,0 +1,113 @@
+{
+ "id": "vermilion_gym",
+ "name": "VERMILION GYM",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  "W": "interior:wall",
+  "m": "interior:door_mat",
+  "K": "interior:counter",
+  "d": "interior:door",
+  "X": "interior:table"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "WWWWmmWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "vermilion_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "N"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "vermilion_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "surge",
+   "sprite": "gym_leader_surge",
+   "x": 4,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "surge",
+   "flag": "surge_done",
+   "script": [
+    [
+     "battle",
+     "surge",
+     "surge_defeated"
+    ],
+    [
+     "give_badge",
+     "thunder"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "give_item",
+     "tm24",
+     1
+    ],
+    [
+     "set_flag",
+     "surge_defeated"
+    ],
+    [
+     "text",
+     "LT. SURGE: Take TM24 - THUNDERBOLT!"
+    ]
+   ]
+  }
+ ],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}

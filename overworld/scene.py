@@ -20,6 +20,7 @@ class OverworldScene(Scene):
         self.encounters = EncounterLogic(self.rng)
         self.tick = 0
         self.runner = None
+        self._player_char = None
         self.pending_sight = None   # (npc, timer)
         self.exclaim = None         # (npc, timer)
         self.load_map(game.state.map_id, game.state.x, game.state.y, game.state.direction, autosave=False)
@@ -67,9 +68,26 @@ class OverworldScene(Scene):
             if dy != 1:
                 self.game.audio.play_sfx('bump')
                 return False
-        elif props.get('solid'):
+        elif props.get('solid') and not props.get('pushable'):
             self.game.audio.play_sfx('bump')
             return False
+        # Strength: push a boulder one tile (doc field move)
+        if props.get('pushable'):
+            if not self._can_strength():
+                self.game.audio.play_sfx('bump')
+                return False
+            nx, ny = lx + dx, ly + dy
+            m2 = m
+            if not (0 <= nx < m2.w and 0 <= ny < m2.h):
+                self.game.audio.play_sfx('bump')
+                return False
+            if m2.solid(nx, ny) or m2.props_at(nx, ny).get('pushable'):
+                self.game.audio.play_sfx('bump')
+                return False
+            m2.set_tile('ground', lx, ly, 'grass')
+            m2.set_tile('ground', nx, ny, 'boulder')
+            self.world._composed = None
+            self.game.audio.play_sfx('select')
         # water: needs surf (HM03 + Soul badge per doc C.2)
         if props.get('water'):
             if not (st.has_item('hm03') and 'soul' in st.badges and self._knows_surf()):
@@ -211,6 +229,16 @@ class OverworldScene(Scene):
                 elif npc.dialog:
                     self.run_script([['text', npc.dialog]])
                 return
+        # cuttable tree (HM01 Cut)
+        props_f2 = m.props_at(lx, ly)
+        if props_f2.get('cuttable'):
+            if self._can_cut():
+                m.set_tile('ground', lx, ly, 'stump')
+                self.world._composed = None
+                self.run_script([['text', 'The tree was cut down!']])
+            else:
+                self.run_script([['text', 'This tree can be cut down.']])
+            return
         # visible item ball
         it = m.item_at(lx, ly)
         if it and self._item_available(it):
@@ -229,6 +257,22 @@ class OverworldScene(Scene):
         if m.props_at(lx, ly).get('pc'):
             self.run_script([['pc']])
             return
+
+    def _can_cut(self):
+        st = self.game.state
+        if 'cascade' not in st.badges:
+            return False
+        if not st.has_item('hm01'):
+            return False
+        return any('Cut' in [mv['name'] for mv in mon.moves] for mon in st.party)
+
+    def _can_strength(self):
+        st = self.game.state
+        if 'soul' not in st.badges:
+            return False
+        if not st.has_item('hm04'):
+            return False
+        return any('Strength' in [mv['name'] for mv in mon.moves] for mon in st.party)
 
     def _event_available(self, ev):
         st = self.game.state
@@ -350,7 +394,9 @@ class OverworldScene(Scene):
                 actors.append((npc.y, 1, npc))
         actors.append((self.player.y, 0, self.player))
         actors.sort(key=lambda a: a[0])
-        player_char = OverworldChar(self.game.data, 'player')
+        if self._player_char is None:
+            self._player_char = OverworldChar(self.game.data, 'player')
+        player_char = self._player_char
         for (y, _, obj) in actors:
             if obj is self.player:
                 step = self.player.step if self.player.moving else 0
@@ -364,6 +410,11 @@ class OverworldScene(Scene):
             npc = self.exclaim[0]
             ox, oy = self.world.to_composed(self.world.current, npc.x, npc.y)
             ren.draw_text(ox * TILE + 4, oy * TILE - 10, '!', 3)   # draw_text applies ren.cam
+        # Flash: darken caves unless the player has used Flash (doc field move)
+        if getattr(self.map, 'tileset_name', '') == 'cave' and not self.game.state.flags.get('flash'):
+            dark = pygame.Surface((VW, VH), pygame.SRCALPHA)
+            dark.fill((0, 0, 0, 180))
+            self.game.renderer.buffer.blit(dark, (0, 0))
         # map name toast on entry
         if self.tick < 120:
             ren.rect(24, 8, ren.text_width(self.map.name) + 8, 12, 0)
