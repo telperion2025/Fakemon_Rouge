@@ -76,6 +76,20 @@
    "battle": "youngster_a",
    "flag": "route14_trainer_done",
    "dialog": "I am a YOUNGSTER!"
+  },
+  {
+   "id": "trainer2",
+   "sprite": "youngster",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I am a TRAINER!"
+    ]
+   ]
   }
  ],
  "items": [],
