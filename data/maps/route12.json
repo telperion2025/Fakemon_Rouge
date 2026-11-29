@@ -70,7 +70,20 @@
   ]
  },
  "warps": [],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "fisher_a",
+   "sprite": "fisher",
+   "x": 6,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "fisher_a",
+   "flag": "fisher_a_done",
+   "dialog": "I am fishing!"
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],
