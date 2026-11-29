@@ -173,6 +173,18 @@
    "battle": "route3_lass",
    "flag": "r3c_done",
    "dialog": "route3_lass"
+  },
+  {
+   "id": "lass_a",
+   "sprite": "lass",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "lass_a",
+   "flag": "lass_a_done",
+   "dialog": "I am a LASS!"
   }
  ],
  "events": [

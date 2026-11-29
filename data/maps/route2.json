@@ -213,5 +213,19 @@
     ]
    ]
   }
+ ],
+ "npcs": [
+  {
+   "id": "bugcatcher_a",
+   "sprite": "bug_catcher",
+   "x": 5,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "bugcatcher_a",
+   "flag": "bugcatcher_a_done",
+   "dialog": "I catch bugs!"
+  }
  ]
 }
