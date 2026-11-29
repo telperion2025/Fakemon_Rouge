@@ -26,7 +26,7 @@ class OverworldScene(Scene):
         self.load_map(game.state.map_id, game.state.x, game.state.y, game.state.direction, autosave=False)
 
     # ---- map handling ----
-    def load_map(self, map_id, x, y, direction='S', autosave=True):
+    def load_map(self, map_id: str, x: int, y: int, direction: str = 'S', autosave: bool = True) -> None:
         st = self.game.state
         self.world.set_current(map_id)
         st.map_id = map_id
@@ -44,12 +44,12 @@ class OverworldScene(Scene):
             from engine import save as save_mod
             save_mod.save_game(save_mod.AUTOSAVE_FILE, st.serialize())
 
-    def warp_to(self, map_id, x, y, direction='S'):
+    def warp_to(self, map_id: str, x: int, y: int, direction: str = 'S') -> None:
         self.game.audio.play_sfx('door')
         self.load_map(map_id, x, y, direction)
 
     # ---- movement ----
-    def try_step(self, dx, dy):
+    def try_step(self, dx: int, dy: int) -> bool:
         st = self.game.state
         p = self.player
         cx, cy = p.cx + dx, p.cy + dy
@@ -125,7 +125,7 @@ class OverworldScene(Scene):
                     return True
         return False
 
-    def on_arrive(self):
+    def on_arrive(self) -> None:
         st = self.game.state
         p = self.player
         mid, lx, ly = self.world.to_local(p.cx, p.cy)
@@ -196,7 +196,7 @@ class OverworldScene(Scene):
         self.encounters.after_battle()
 
     # ---- interaction ----
-    def interact(self):
+    def interact(self) -> None:
         st = self.game.state
         if self.runner and self.runner.waiting:
             return
@@ -306,7 +306,7 @@ class OverworldScene(Scene):
         self.runner = ScriptRunner(self.game, self, script, on_done=on_done)
         self.runner.start()
 
-    def whiteout(self):
+    def whiteout(self) -> None:
         st = self.game.state
         st.heal_party()
         st.money = max(0, st.money // 2)
@@ -315,7 +315,7 @@ class OverworldScene(Scene):
         self.run_script([['text', '... ... ...'], ['text', '%s blacked out!' % st.name]])
 
     # ---- update/render ----
-    def update(self, dt):
+    def update(self, dt) -> None:
         self.tick += 1
         st = self.game.state
         for npc in self.npcs.values():
@@ -345,7 +345,7 @@ class OverworldScene(Scene):
         if comp['h'] * TILE < VH:
             self.cam_y = (comp['h'] * TILE - VH) // 2
 
-    def handle_input(self, inp):
+    def handle_input(self, inp) -> None:
         if inp.was_pressed('start') and not (self.runner and not self.runner.done):
             from ui.startmenu import StartMenuScene
             self.game.scenes.push(StartMenuScene(self.game))
@@ -353,7 +353,7 @@ class OverworldScene(Scene):
         if not (self.runner and not self.runner.done):
             self.player.update(inp, self.world, self)
 
-    def render(self, ren):
+    def render(self, ren) -> None:
         comp = self.world.composed()
         ren.cam_x, ren.cam_y = self.cam_x, self.cam_y   # renderer blit/text use ren.cam
         ren.blit(comp['surface'], 0, 0)
@@ -380,7 +380,7 @@ class OverworldScene(Scene):
         ball = None
         try:
             ball = m.tileset('overworld').surface('pokeball')
-        except Exception:
+        except (KeyError, AttributeError, pygame.error):
             ball = None
         for it in m.items:
             if self._item_available(it):

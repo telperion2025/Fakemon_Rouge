@@ -66,3 +66,8 @@ def reset_data():
     """Drop the cached DataStore (mainly for tests / reload)."""
     global DATA
     DATA = None
+
+def set_data(store):
+    """Inject a DataStore (mainly for tests / DI)."""
+    global DATA
+    DATA = store

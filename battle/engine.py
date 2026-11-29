@@ -119,7 +119,7 @@ class BattleScene(Scene):
         return [i for i, m in enumerate(side.mons) if not m.fainted]
 
     # ---- input ----
-    def handle_input(self, inp):
+    def handle_input(self, inp) -> None:
         if self.over and self.phase != 'msg':
             return
         if self.phase == 'msg':
@@ -613,11 +613,12 @@ class BattleScene(Scene):
                 me.sleep_turns = 2
                 self._enqueue(['%s slept and became healthy!' % me.name, None])
         elif eff.get('stat'):
+            target = me
             for who, changes in eff['stat'].items():
                 target = me if who == 'self' else foe_mon
                 for k, v in changes.items():
                     self._apply_stat_stage(target, k, v, side if who == 'self' else foe)
-            self._enqueue(['%s\'s %s rose!' % (target_name(eff, me, foe_mon), 'stat'), None])
+            self._enqueue(['%s\'s %s rose!' % (target.name, 'stat'), None])
         elif eff.get('status_direct'):
             for st in eff['status_direct']:
                 if self.status_logic.can_receive(foe_mon, st, mv['type']):
@@ -827,7 +828,7 @@ class BattleScene(Scene):
         self.phase = 'msg'
         self._end_pending = True
 
-    def update(self, dt):
+    def update(self, dt) -> None:
         self.tick += 1
         if self.shake > 0:
             self.shake -= 1
@@ -844,7 +845,7 @@ class BattleScene(Scene):
                 self.cur_text.update()
 
     # ---- render ----
-    def render(self, ren):
+    def render(self, ren) -> None:
         ren.clear(0)
         pmon = self.player_side.current
         emon = self.enemy_side.current
@@ -960,10 +961,5 @@ class BattleScene(Scene):
             sub = str(sub)
             ren.draw_text(VW - 12 - ren.text_width(sub), y, sub, 3)
 
-    def exit(self):
+    def exit(self) -> None:
         pass
-
-def target_name(eff, me, foe):
-    for who in eff.get('stat', {}):
-        return me.name if who == 'self' else foe.name
-    return me.name

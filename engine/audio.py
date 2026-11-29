@@ -14,6 +14,7 @@ class Audio:
         self.music = {}
         self.music_channel = None
         self.sfx_channels = []
+        self._current = None
         if not enabled:
             return
         try:
@@ -31,7 +32,7 @@ class Audio:
             for f in os.listdir(MUSIC_DIR):
                 if f.endswith('.wav'):
                     self.music[f[:-4]] = pygame.mixer.Sound(os.path.join(MUSIC_DIR, f))
-        except Exception as e:
+        except (pygame.error, OSError, FileNotFoundError) as e:
             print('audio disabled:', e)
             self.enabled = False
 
@@ -52,8 +53,6 @@ class Audio:
         s = self.music[name]
         s.set_volume(volume)
         self.music_channel.play(s, loops=loops)
-
-    _current = None
 
     def stop_music(self):
         if self.enabled and self.music_channel:
