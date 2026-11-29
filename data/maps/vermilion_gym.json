@@ -67,6 +67,18 @@
  ],
  "npcs": [
   {
+   "id": "jr_a",
+   "sprite": "youngster",
+   "x": 2,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "jr_trainer_a",
+   "flag": "jr_a_done",
+   "dialog": "jr_trainer_a"
+  },
+  {
    "id": "surge",
    "sprite": "gym_leader_surge",
    "x": 4,
