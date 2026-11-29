@@ -85,7 +85,7 @@
    "y": 5,
    "dir": "E",
    "type": "sight",
-   "sight": 3,
+   "sight": 1,
    "battle": "jr_trainer_a",
    "flag": "jr_a_done",
    "dialog": "jr_trainer_a"
