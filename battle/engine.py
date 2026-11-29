@@ -228,6 +228,11 @@ class BattleScene(Scene):
                     self._enqueue(['%s has no energy left!' % self.player_side.mons[idx].name, 'bump'])
                     self.phase = 'msg'
                     return
+                cur = self.player_side.current
+                if cur.volatile.bound or cur.volatile.trapped:
+                    self._enqueue(['Can\'t escape!', 'bump'])
+                    self.phase = 'msg'
+                    return
                 self.game.audio.play_sfx('select')
                 self.actions['player'] = ('switch', idx)
                 self._enemy_action()
@@ -507,6 +512,17 @@ class BattleScene(Scene):
                 self._enqueue(['%s thawed out!' % foe_mon.name, None])
         # secondary effects
         self._apply_effects(side, foe, me, foe_mon, mv, eff, dmg)
+        # partial trap (Bind/Wrap/Clamp): lock target in for N turns
+        if eff.get('bind') and dmg > 0 and not foe_mon.fainted:
+            lo, hi = eff['bind']
+            turns = self.rng.randint(lo, hi)
+            foe_mon.volatile.bound = turns
+            foe_mon.volatile.bound_by = me
+            self._enqueue(['%s was trapped!' % foe_mon.name, None])
+        # Mean Look / Spider Web: prevent switching
+        if eff.get('trap') and not foe_mon.fainted:
+            foe_mon.volatile.trapped = True
+            self._enqueue(['%s can no longer escape!' % foe_mon.name, None])
         if foe_mon.fainted:
             self._enqueue(['%s fainted!' % foe_mon.name, 'faint'])
             self._handle_faint(foe)
@@ -748,6 +764,20 @@ class BattleScene(Scene):
                     self._handle_faint(side)
                     if self.over:
                         return
+            # bound / partial trap damage
+            if getattr(mon, 'volatile', None) and mon.volatile.bound:
+                mon.volatile.bound -= 1
+                d = max(1, mon.max_hp() // 16)
+                mon.take_damage(d)
+                self._enqueue(['%s is hurt by the bind!' % mon.name, 'hit'])
+                if mon.fainted:
+                    self._enqueue(['%s fainted!' % mon.name, 'faint'])
+                    self._handle_faint(side)
+                    if self.over:
+                        return
+                if mon.volatile.bound <= 0:
+                    mon.volatile.bound = 0
+                    mon.volatile['bound_by'] = None
             # end-of-turn status
             d, _ = self.status_logic.end_of_turn(mon, self.rng)
             if d:

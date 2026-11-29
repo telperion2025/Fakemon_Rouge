@@ -31,6 +31,9 @@ class BattleVolatile:
     confused: bool = False
     seeded: bool = False
     flinch: bool = False
+    bound: int = 0
+    bound_by: object = None
+    trapped: bool = False
     semi: bool = False
     charging: object = None
     lock: bool = False
