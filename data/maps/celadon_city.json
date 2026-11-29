@@ -90,7 +90,33 @@
    "dir": "S"
   }
  ],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 3,
+   "y": 5,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "CELADON CITY - The City of Rainbow Dreams!"
+    ]
+   ]
+  },
+  {
+   "id": "rocket",
+   "sprite": "rocker",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "battle": "rocket_grunt",
+   "flag": "celadon_rocket_done",
+   "dialog": "Stop!"
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],

@@ -90,7 +90,36 @@
    "dir": "S"
   }
  ],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 3,
+   "y": 5,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "VERMILION CITY - The Port of Exquisite Sunsets!"
+    ]
+   ]
+  },
+  {
+   "id": "fisher",
+   "sprite": "fisher",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I am fishing!"
+    ]
+   ]
+  }
+ ],
  "items": [],
  "hidden": [],
  "events": [],
