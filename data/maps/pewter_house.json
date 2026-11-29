@@ -2,93 +2,84 @@
  "id": "pewter_house",
  "name": "PEWTER HOUSE",
  "tileset": "interior",
- "width": 10,
- "height": 9,
+ "width": 6,
+ "height": 6,
  "legend": {
   ".": "interior:wood_floor",
-  ",": "interior:tile_floor",
-  "c": "interior:carpet",
-  "m": "interior:door_mat",
   "W": "interior:wall",
-  "B": "interior:bookshelf",
-  "T": "interior:table",
-  "P": "interior:pc",
-  "V": "interior:tv",
-  "E": "interior:bed",
-  "L": "interior:plant",
+  "m": "interior:door_mat",
   "K": "interior:counter",
   "S": "interior:mart_shelf",
-  "U": "interior:stairs"
+  "P": "interior:pc",
+  "N": "interior:plant",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "E": "interior:bed",
+  "V": "interior:tv"
  },
  "layers": {
   "ground": [
-   "WWWWWWWWWW",
-   "WEEE...V.W",
-   "WEEEKKKK.W",
-   "W........W",
-   "W.TTTTTT.W",
-   "W.TTTTTT.W",
-   "W........W",
-   "W........W",
-   "WWWWmmWWWW"
+   "WWWWWW",
+   "W....W",
+   "W....W",
+   "W....W",
+   "W....W",
+   "WWmmWW"
   ],
   "objects": [
-   "..........",
-   "..........",
-   "..........",
-   "..........",
-   "..........",
-   "..........",
-   "..........",
-   "..........",
-   ".........."
+   "......",
+   "..B...",
+   "......",
+   "......",
+   "......",
+   "......"
   ],
   "overlay": [
-   "..........",
-   "..........",
-   "..........",
-   "..........",
-   "..........",
-   "..........",
-   "..........",
-   "..........",
-   ".........."
+   "......",
+   "......",
+   "......",
+   "......",
+   "......",
+   "......"
   ]
  },
  "warps": [
   {
-   "x": 4,
-   "y": 8,
+   "x": 2,
+   "y": 5,
    "to": "pewter_city",
-   "x2": 5,
-   "y2": 17,
+   "x2": 4,
+   "y2": 6,
    "dir": "N"
   },
   {
-   "x": 5,
-   "y": 8,
+   "x": 3,
+   "y": 5,
    "to": "pewter_city",
-   "x2": 5,
-   "y2": 17,
+   "x2": 4,
+   "y2": 6,
    "dir": "N"
   }
  ],
  "npcs": [
   {
-   "id": "nerd",
-   "sprite": "psychic",
-   "x": 6,
-   "y": 3,
-   "dir": "W",
+   "id": "mom",
+   "sprite": "mother",
+   "x": 2,
+   "y": 2,
+   "dir": "S",
    "type": "static",
    "script": [
     [
      "text",
-     "NERD: My FAKEMON evolved when I traded it! ...Oh wait, that needs a link cable."
+     "Welcome to PEWTER CITY!"
     ]
    ]
   }
  ],
+ "items": [],
+ "hidden": [],
  "events": [],
+ "scripts": {},
  "encounters": {}
 }
