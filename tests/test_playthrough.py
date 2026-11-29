@@ -630,3 +630,13 @@ def test_champion_trainer_exists(game):
     assert t['name'] == 'CHAMPION'
     assert len(t['party']) == 6
     assert 'champion_room' in [f.replace('.json','') for f in __import__('os').listdir('/Users/andrewchristison/Fakemon_Rouge/data/maps')]
+
+
+def test_credits_render(game):
+    g = game
+    g.state.name = 'TESTER'
+    from ui.credits import CreditsScene
+    g.scenes.push(CreditsScene(g))
+    for _ in range(5):
+        g.tick()
+    assert isinstance(g.scenes.top(), CreditsScene)
