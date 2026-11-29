@@ -1,0 +1,187 @@
+{
+ "id": "route11",
+ "name": "ROUTE 11",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 12,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttt",
+   "t....f.....t",
+   "t.G.....G..t",
+   "t....G.....t",
+   "t.G...G...Gt",
+   "t........G.t",
+   "t..G....f..t",
+   "tG.....G..Gt",
+   "t...G.....nt",
+   "pppppppppppp",
+   "pppppppppppp",
+   "tttttttttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [],
+ "npcs": [
+  {
+   "id": "r11a",
+   "sprite": "youngster",
+   "x": 3,
+   "y": 4,
+   "dir": "S",
+   "type": "sight",
+   "sight": 3,
+   "battle": "route11_youngster_a",
+   "flag": "r11a_done",
+   "dialog": "route11_youngster_a"
+  },
+  {
+   "id": "r11b",
+   "sprite": "youngster",
+   "x": 8,
+   "y": 7,
+   "dir": "N",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route11_youngster_b",
+   "flag": "r11b_done",
+   "dialog": "route11_youngster_b"
+  },
+  {
+   "id": "hiker",
+   "sprite": "hiker",
+   "x": 6,
+   "y": 2,
+   "dir": "S",
+   "type": "wander"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 23,
+     "level": 14,
+     "weight": 20
+    },
+    {
+     "species": 27,
+     "level": 14,
+     "weight": 20
+    },
+    {
+     "species": 16,
+     "level": 15,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 15,
+     "weight": 10
+    },
+    {
+     "species": 23,
+     "level": 16,
+     "weight": 10
+    },
+    {
+     "species": 27,
+     "level": 16,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 17,
+     "weight": 5
+    },
+    {
+     "species": 16,
+     "level": 17,
+     "weight": 5
+    },
+    {
+     "species": 19,
+     "level": 15,
+     "weight": 5
+    },
+    {
+     "species": 52,
+     "level": 15,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 2,
+   "y": 2,
+   "item": "ether",
+   "count": 1,
+   "flag": "r11_h_ether"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign",
+   "x": 10,
+   "y": 8,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 12 - LAVENDER TOWN beyond (east, someday)"
+    ]
+   ]
+  }
+ ]
+}

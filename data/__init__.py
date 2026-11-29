@@ -18,6 +18,7 @@ class DataStore:
         self.items = json.load(open(os.path.join(root, 'items.json')))
         self.badges = json.load(open(os.path.join(root, 'badges.json')))
         self.trainers = json.load(open(os.path.join(root, 'trainers.json')))
+        self.walkthrough = json.load(open(os.path.join(root, 'walkthrough.json')))
         self.text = json.load(open(os.path.join(root, 'text', 'en.json')))
         self.tilesets = {}
         tdir = os.path.join(root, 'tilesets')

@@ -44,11 +44,13 @@ CLI flags: `--scale N`, `--fullscreen`, `--headless`, `--seed N` (deterministic 
 python3 -m pytest tests/ -q
 ```
 
-32 tests: damage/capture/EXP/status math (both modern and Gen-1 "Nostalgia" rules),
+61 tests: damage/capture/EXP/status math (both modern and Gen-1 "Nostalgia" rules),
 event/save round-trips, data cross-validation (151 species / 235 moves / maps /
-trainers), and a scripted headless playthrough: new game → starter → rival →
-Route 1 wild battle + catch → all map-connection crossings → mart errand →
-Parcel delivery → Pewter Gym → Boulder Badge.
+trainers / walkthrough.json), and a scripted headless playthrough: new game →
+starter → rival → Route 1 wild battle + catch → all map-connection crossings →
+mart errand → Parcel delivery → Pewter Gym → Boulder Badge → Cerulean Gym →
+Cascade Badge → Route 5 → Underground Path → Route 6 → Vermilion City (+mart,
+S.S. Anne → HM01) → Vermilion Gym → Thunder Badge → Route 11.
 
 ## Architecture
 
@@ -58,7 +60,8 @@ engine/            fixed 60 Hz loop, input, 160x144 renderer (scaled x2/3/4),
                    scene stack, audio (music + SFX channels), versioned atomic
                    JSON saves, text box, pixel font
 data/              ALL content as JSON: pokedex, moves, typechart (modern + gen1),
-                   items, badges, trainers, maps (30), map_connections, text
+                   items, badges, trainers, maps (41), map_connections,
+                   walkthrough.json (area order + implemented/planned status), text
 overworld/         tile maps + seamless edge connections, NPCs (static/wander/
                    sightline trainers), player movement, wild encounters
                    (rate/256, 10 weighted slots, 3-step grace), event script
@@ -89,16 +92,20 @@ tests/             pytest suite incl. scripted playthrough
 - §9 art/audio → `tools/` generators → `assets/` (procedural, original)
 - §10 testing → `tests/`
 - Appendix A Gen-1 mechanics → `battle/` strategies; Appendix B walkthrough
-  content → trainers/maps/scripts; Appendix F databases → `data/`
+  content → `data/walkthrough.json` (area order/status) + trainers/maps/scripts;
+  Appendix F databases → `data/`
 - Appendix G bugs → fixed-by-design decisions (EXP underflow, 1/256 miss,
   Focus Energy, partial-trap, etc.), noted in code docstrings
 
 ## Playable slice
 
 Pallet Town → Route 1 → Viridian City (+mart errand) → Pewter City → Pewter Gym
-(Brock, Boulder Badge) → Route 3 → Mt. Moon → Route 4 → Cerulean City (+gym),
-with seamless map-edge connections. The remaining Kanto maps are data-only
-extensions of the same JSON schema — the engine already supports them.
+(Brock, Boulder Badge) → Route 3 → Mt. Moon → Route 4 → Cerulean City (+gym,
+Misty, Cascade Badge) → Route 24 → Route 5 → Underground Path → Route 6 →
+Vermilion City (+mart, center, fan club, S.S. Anne → HM01 Cut) → Vermilion Gym
+(Lt. Surge, Thunder Badge) → Route 11, with seamless map-edge connections.
+The remaining Kanto areas are planned stubs in `data/walkthrough.json` — the
+engine already supports them via the same JSON schema.
 
 Regenerate assets/data after changing generators:
 
@@ -106,5 +113,5 @@ Regenerate assets/data after changing generators:
 python3 tools/gen_tiles.py . && python3 tools/gen_chars.py . && \
 python3 tools/gen_trainers.py . && python3 tools/gen_pokemon_2.py . && \
 python3 tools/validate_and_sheets.py . && python3 tools/gen_audio.py && \
-python3 tools/maps_a.py && python3 tools/maps_b.py
+python3 tools/maps_a.py && python3 tools/maps_b.py && python3 tools/maps_c.py
 ```

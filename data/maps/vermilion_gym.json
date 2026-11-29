@@ -1,0 +1,151 @@
+{
+ "id": "vermilion_gym",
+ "name": "VERMILION GYM",
+ "tileset": "interior",
+ "width": 14,
+ "height": 10,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWWWWWW",
+   "W,,,,,,,,,,,,W",
+   "WBB,,,cc,,,BBW",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "WWWWWWccWWWWWW"
+  ],
+  "objects": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ],
+  "overlay": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ]
+ },
+ "warps": [
+  {
+   "x": 6,
+   "y": 9,
+   "to": "vermilion_city",
+   "x2": 11,
+   "y2": 8,
+   "dir": "N"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "to": "vermilion_city",
+   "x2": 12,
+   "y2": 8,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "vgym",
+   "sprite": "youngster",
+   "x": 2,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "vermilion_gym_trainer",
+   "flag": "vgym_done",
+   "dialog": "vermilion_gym_trainer"
+  },
+  {
+   "id": "surge",
+   "sprite": "gym_leader_surge",
+   "x": 6,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "surge",
+   "flag": "surge_done",
+   "script": [
+    [
+     "text",
+     "LT. SURGE: Welcome to VERMILION GYM! Want the THUNDER BADGE? Too bad!"
+    ],
+    [
+     "battle",
+     "surge",
+     "surge_defeated"
+    ],
+    [
+     "give_badge",
+     "thunder"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "give_item",
+     "tm24",
+     1
+    ],
+    [
+     "set_flag",
+     "surge_defeated"
+    ],
+    [
+     "text",
+     "LT. SURGE: You earned the THUNDER BADGE! Take TM24 - THUNDERBOLT!"
+    ]
+   ]
+  },
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 11,
+   "y": 8,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "GYM GUIDE: ELECTRIC beats WATER and FLYING! GROUND moves have no effect!"
+    ]
+   ]
+  }
+ ],
+ "items": [],
+ "events": []
+}

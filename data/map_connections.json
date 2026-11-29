@@ -47,5 +47,26 @@
   "b": "cerulean_city",
   "edge_b": "N",
   "offset": 6
+ },
+ {
+  "a": "route5",
+  "edge_a": "N",
+  "b": "cerulean_city",
+  "edge_b": "S",
+  "offset": 6
+ },
+ {
+  "a": "route6",
+  "edge_a": "S",
+  "b": "vermilion_city",
+  "edge_b": "N",
+  "offset": 6
+ },
+ {
+  "a": "vermilion_city",
+  "edge_a": "E",
+  "b": "route11",
+  "edge_b": "W",
+  "offset": 0
  }
 ]

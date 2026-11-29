@@ -167,6 +167,92 @@ def test_full_playthrough(game):
     assert 'boulder' in g.state.badges, g.state.badges
     assert g.state.flags.get('brock_defeated')
     assert g.state.has_item('tm34')
+
+    # Cerulean Gym: Misty -> Cascade Badge + TM11
+    g.start_overworld('cerulean_gym', 6, 8, 'S')
+    walk(g, 'up', 6)             # -> (6,2)
+    press(g, UP)                 # face misty at (6,1)
+    press(g, A)
+    assert drive(g), 'misty sequence completed'
+    assert 'cascade' in g.state.badges, g.state.badges
+    assert g.state.flags.get('misty_defeated')
+    assert g.state.has_item('tm11')
+    walk(g, 'down', 7)           # exit warp (6,9) -> cerulean_city (11,8)
+    assert g.state.map_id == 'cerulean_city', g.state.map_id
+
+    # cross the south seam into Route 5 (connection cerulean.S <-> route5.N)
+    walk(g, 'down', 11)          # (11,8) -> (11,19)
+    walk(g, 'down', 1)           # across the seam
+    assert g.state.map_id == 'route5', g.state.map_id
+    assert (g.state.x, g.state.y) == (5, 0), (g.state.x, g.state.y)
+
+    # Route 5: trigger the sightline lass, then enter the Underground Path house
+    walk(g, 'down', 5)           # (5,0) -> (5,5)
+    walk(g, 'right', 3)          # -> (8,5), inside her sight cone
+    for _ in range(60):          # exclaim timer (40 ticks) -> battle starts
+        g.tick()
+    assert isinstance(g.scenes.top(), BattleScene), 'route5 sight battle triggered'
+    drive(g)
+    assert g.state.flags.get('r5a_done'), 'route5 lass beaten'
+    walk(g, 'left', 3)           # back to the path (5,5)
+    walk(g, 'down', 13)          # -> (5,18)
+    walk(g, 'right', 4)          # -> (9,18), in front of the entrance house
+    walk(g, 'up', 1)             # door (9,17) -> underground_path (2,3)
+    assert g.state.map_id == 'underground_path', g.state.map_id
+
+    # warp round-trip: underground_path west end -> route5 house door and back
+    walk(g, 'left', 1)           # (1,3) -> warp to route5 (9,18)
+    assert g.state.map_id == 'route5' and (g.state.x, g.state.y) == (9, 18), \
+        (g.state.map_id, g.state.x, g.state.y)
+    walk(g, 'up', 1)             # onto the door again -> underground_path (2,3)
+    assert g.state.map_id == 'underground_path'
+    walk(g, 'right', 12)         # (2,3) -> (14,3) east hole -> route6 (6,6)
+    assert g.state.map_id == 'route6', g.state.map_id
+    assert (g.state.x, g.state.y) == (6, 6), (g.state.x, g.state.y)
+
+    # Route 6 south seam into Vermilion City (route6.S <-> vermilion_city.N)
+    walk(g, 'down', 13)          # (6,6) -> (6,19)
+    walk(g, 'down', 1)           # across the seam
+    assert g.state.map_id == 'vermilion_city', g.state.map_id
+    assert (g.state.x, g.state.y) == (12, 0), (g.state.x, g.state.y)
+
+    # Vermilion mart works
+    g.start_overworld('vermilion_mart', 4, 7, 'S')
+    walk(g, 'up', 4)
+    press(g, UP)
+    press(g, A)
+    assert drive(g), 'vermilion mart sequence completed'
+
+    # S.S. Anne: board at the pier, get HM01 (Cut) from the captain
+    g.start_overworld('vermilion_city', 22, 5, 'N')
+    walk(g, 'up', 1)             # pier (22,4) -> ss_anne (6,8)
+    assert g.state.map_id == 'ss_anne', g.state.map_id
+    walk(g, 'up', 6)             # (6,8) -> (6,2)
+    press(g, UP)                 # face the captain at (6,1)
+    press(g, A)
+    assert drive(g), 'captain sequence completed'
+    assert g.state.has_item('hm01') and g.state.flags.get('got_cut')
+    walk(g, 'down', 7)           # gangway (6,9) -> vermilion_city (22,5)
+    assert g.state.map_id == 'vermilion_city', g.state.map_id
+
+    # Vermilion Gym: Lt. Surge -> Thunder Badge + TM24
+    set_level(g.state.party[0], 45)
+    g.start_overworld('vermilion_city', 11, 8, 'S')
+    walk(g, 'up', 1)             # gym door (11,7) -> vermilion_gym (6,8)
+    assert g.state.map_id == 'vermilion_gym', g.state.map_id
+    walk(g, 'up', 6)             # -> (6,2)
+    press(g, UP)                 # face surge at (6,1)
+    press(g, A)
+    assert drive(g), 'surge sequence completed'
+    assert 'thunder' in g.state.badges, g.state.badges
+    assert g.state.flags.get('surge_defeated')
+    assert g.state.has_item('tm24')
+
+    # Vermilion east seam into Route 11 (vermilion_city.E <-> route11.W)
+    g.start_overworld('vermilion_city', 23, 9, 'E')
+    walk(g, 'right', 1)
+    assert g.state.map_id == 'route11', g.state.map_id
+
     print('PLAYTHROUGH OK: starter=%s badges=%s caught=%d flags=%d' % (
         g.state.party[0].name, g.state.badges, len(g.state.pokedex_caught), len(g.state.flags)))
 

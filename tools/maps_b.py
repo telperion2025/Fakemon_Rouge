@@ -226,6 +226,7 @@ def build():
     border(g, 't')
     g.vline(0, 9, 10, 'p')    # west -> Route 4
     g.hline(11, 12, 0, 'p')   # north -> Route 24
+    g.hline(11, 12, 19, 'p')  # south -> Route 5
     g.vline(11, 0, 19, 'p'); g.vline(12, 0, 19, 'p')
     g.hline(3, 20, 8, 'p'); g.hline(3, 20, 16, 'p')
     # pond
@@ -264,6 +265,7 @@ def build():
             {'id': 'sign_city', 'x': 10, 'y': 10, 'trigger': 'interact', 'script': [['text', 'CERULEAN CITY - A Mysterious, Floral Aqua Charm!']]} ,
             {'id': 'sign_north', 'x': 13, 'y': 17, 'trigger': 'interact', 'script': [['text', 'ROUTE 24 - CERULEAN CAPE beyond (north)']]} ,
             {'id': 'sign_pond', 'x': 22, 'y': 12, 'trigger': 'interact', 'script': [['text', 'CERULEAN POND - A quiet place. You need SURF to cross!']]} ,
+            {'id': 'sign_south', 'x': 13, 'y': 18, 'trigger': 'interact', 'script': [['text', 'ROUTE 5 south - via the UNDERGROUND PATH to VERMILION CITY!']]} ,
         ]))
 
     simple_interior('cerulean_center', 'FAKEMON CENTER', 'cerulean_city', 5, 9, [
@@ -338,6 +340,9 @@ def build():
         {'a': 'route3', 'edge_a': 'W', 'b': 'pewter_city', 'edge_b': 'E', 'offset': 5},
         {'a': 'route4', 'edge_a': 'E', 'b': 'cerulean_city', 'edge_b': 'W', 'offset': 1},
         {'a': 'route24', 'edge_a': 'S', 'b': 'cerulean_city', 'edge_b': 'N', 'offset': 6},
+        {'a': 'route5', 'edge_a': 'N', 'b': 'cerulean_city', 'edge_b': 'S', 'offset': 6},
+        {'a': 'route6', 'edge_a': 'S', 'b': 'vermilion_city', 'edge_b': 'N', 'offset': 6},
+        {'a': 'vermilion_city', 'edge_a': 'E', 'b': 'route11', 'edge_b': 'W', 'offset': 0},
     ])
 
 if __name__ == '__main__':

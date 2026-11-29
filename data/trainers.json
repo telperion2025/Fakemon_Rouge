@@ -462,5 +462,286 @@
   "intro": "You're going to CERULEAN? Me too!",
   "win": "I'll get stronger!",
   "lose": "Wow! So strong!"
+ },
+ "route5_lass": {
+  "name": "LASS",
+  "cls": "Lass",
+  "sprite": "lass",
+  "ai": "basic",
+  "prize": 480,
+  "party": [
+   {
+    "species": 43,
+    "level": 15,
+    "moves": [
+     "Absorb",
+     "Poison Sting"
+    ]
+   },
+   {
+    "species": 16,
+    "level": 15,
+    "moves": [
+     "Gust",
+     "Sand-Attack"
+    ]
+   },
+   {
+    "species": 52,
+    "level": 16,
+    "moves": [
+     "Scratch",
+     "Bite"
+    ]
+   }
+  ],
+  "intro": "The UNDERGROUND PATH leads to VERMILION CITY!",
+  "win": "I'll train more!",
+  "lose": "You're strong!"
+ },
+ "route6_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 480,
+  "party": [
+   {
+    "species": 16,
+    "level": 15,
+    "moves": [
+     "Gust",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 19,
+    "level": 15,
+    "moves": [
+     "Tackle",
+     "Tail Whip"
+    ]
+   },
+   {
+    "species": 54,
+    "level": 16,
+    "moves": [
+     "Scratch",
+     "Water Gun"
+    ]
+   }
+  ],
+  "intro": "My team is charged up!",
+  "win": "Shocking loss...",
+  "lose": "Watt a win!"
+ },
+ "route6_lass": {
+  "name": "LASS",
+  "cls": "Lass",
+  "sprite": "lass",
+  "ai": "basic",
+  "prize": 480,
+  "party": [
+   {
+    "species": 52,
+    "level": 16,
+    "moves": [
+     "Scratch",
+     "Bite"
+    ]
+   },
+   {
+    "species": 56,
+    "level": 16,
+    "moves": [
+     "Scratch",
+     "Leer"
+    ]
+   }
+  ],
+  "intro": "VERMILION is just south!",
+  "win": "I'll get stronger!",
+  "lose": "Too strong!"
+ },
+ "vermilion_gym_trainer": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 630,
+  "party": [
+   {
+    "species": 81,
+    "level": 21,
+    "moves": [
+     "Thunder Shock",
+     "Screech"
+    ]
+   },
+   {
+    "species": 100,
+    "level": 21,
+    "moves": [
+     "Quick Attack",
+     "Thunder Wave"
+    ]
+   }
+  ],
+  "intro": "The TRASH CANS hide the way!",
+  "win": "Zapped...",
+  "lose": "You win!"
+ },
+ "surge": {
+  "name": "LT. SURGE",
+  "cls": "Gym Leader",
+  "sprite": "gym_surge",
+  "ai": "elite",
+  "prize": 2574,
+  "gym": "vermilion",
+  "badge": "thunder",
+  "party": [
+   {
+    "species": 25,
+    "level": 18,
+    "moves": [
+     "Thunder Shock",
+     "Growl",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 100,
+    "level": 21,
+    "moves": [
+     "Thunder Wave",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 82,
+    "level": 24,
+    "moves": [
+     "Thunderbolt",
+     "Supersonic",
+     "Screech"
+    ]
+   }
+  ],
+  "intro": "I'm LT. SURGE of VERMILION GYM! Electric types never lose!",
+  "win": "You're one shocking trainer!",
+  "lose": "You earned the THUNDER BADGE!"
+ },
+ "ss_anne_sailor": {
+  "name": "SAILOR",
+  "cls": "Sailor",
+  "sprite": "fisher",
+  "ai": "basic",
+  "prize": 630,
+  "party": [
+   {
+    "species": 90,
+    "level": 21,
+    "moves": [
+     "Tackle",
+     "Withdraw"
+    ]
+   },
+   {
+    "species": 72,
+    "level": 21,
+    "moves": [
+     "Supersonic",
+     "Water Gun"
+    ]
+   }
+  ],
+  "intro": "Nothing beats a battle at sea!",
+  "win": "Sunk!",
+  "lose": "You're a landlubber... no, a winner!"
+ },
+ "ss_anne_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 570,
+  "party": [
+   {
+    "species": 16,
+    "level": 19,
+    "moves": [
+     "Gust",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 20,
+    "level": 21,
+    "moves": [
+     "Tackle",
+     "Quick Attack",
+     "Hyper Fang"
+    ]
+   }
+  ],
+  "intro": "I snuck aboard for a battle!",
+  "win": "Blasted!",
+  "lose": "Nice boarding!"
+ },
+ "route11_youngster_a": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 480,
+  "party": [
+   {
+    "species": 23,
+    "level": 16,
+    "moves": [
+     "Wrap",
+     "Poison Sting"
+    ]
+   },
+   {
+    "species": 27,
+    "level": 16,
+    "moves": [
+     "Scratch",
+     "Sand-Attack"
+    ]
+   }
+  ],
+  "intro": "ROUTE 11 is my turf!",
+  "win": "Taken down!",
+  "lose": "You win!"
+ },
+ "route11_youngster_b": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 480,
+  "party": [
+   {
+    "species": 21,
+    "level": 16,
+    "moves": [
+     "Peck",
+     "Sand-Attack"
+    ]
+   },
+   {
+    "species": 16,
+    "level": 16,
+    "moves": [
+     "Gust",
+     "Quick Attack"
+    ]
+   }
+  ],
+  "intro": "Catching SPEAROW here is easy!",
+  "win": "Fallen!",
+  "lose": "Too strong!"
  }
 }
