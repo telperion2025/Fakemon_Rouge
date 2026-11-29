@@ -1,0 +1,151 @@
+{
+ "id": "underground_path",
+ "name": "UNDERGROUND PATH",
+ "tileset": "cave",
+ "width": 16,
+ "height": 8,
+ "legend": {
+  ".": "cave:floor",
+  "#": "cave:wall",
+  "o": "cave:rubble",
+  "~": "cave:water1",
+  "l": "cave:ledge_face",
+  "k": "overworld:pokeball",
+  "n": "overworld:sign",
+  "c": "overworld:cave_hole"
+ },
+ "layers": {
+  "ground": [
+   "################",
+   "#..o....n...o..#",
+   "#............o.#",
+   "c..............c",
+   "c..............c",
+   "#..............#",
+   "#.o...o...o....#",
+   "################"
+  ],
+  "objects": [
+   "................",
+   "................",
+   "................",
+   "................",
+   ".......k........",
+   "................",
+   "................",
+   "................"
+  ],
+  "overlay": [
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................",
+   "................"
+  ]
+ },
+ "warps": [
+  {
+   "x": 1,
+   "y": 3,
+   "to": "route5",
+   "x2": 9,
+   "y2": 18,
+   "dir": "S"
+  },
+  {
+   "x": 1,
+   "y": 4,
+   "to": "route5",
+   "x2": 9,
+   "y2": 18,
+   "dir": "S"
+  },
+  {
+   "x": 14,
+   "y": 3,
+   "to": "route6",
+   "x2": 6,
+   "y2": 6,
+   "dir": "N"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "to": "route6",
+   "x2": 6,
+   "y2": 6,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "girl",
+   "sprite": "girl_twin",
+   "x": 5,
+   "y": 2,
+   "dir": "S",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "It's dark in here! But I know the way to VERMILION!"
+    ]
+   ]
+  },
+  {
+   "id": "gentleman",
+   "sprite": "gentleman",
+   "x": 10,
+   "y": 5,
+   "dir": "N",
+   "type": "look",
+   "script": [
+    [
+     "text",
+     "The UNDERGROUND PATH connects ROUTE 5 and ROUTE 6!"
+    ]
+   ]
+  }
+ ],
+ "encounters": {
+  "cave": {
+   "rate": 0,
+   "slots": []
+  }
+ },
+ "items": [
+  {
+   "x": 7,
+   "y": 4,
+   "item": "ether",
+   "count": 1,
+   "flag": "ug_ether"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 12,
+   "y": 2,
+   "item": "full_restore",
+   "count": 1,
+   "flag": "ug_fullrestore"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign",
+   "x": 8,
+   "y": 1,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "UNDERGROUND PATH - ROUTE 5 west, ROUTE 6 east"
+    ]
+   ]
+  }
+ ]
+}

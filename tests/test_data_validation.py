@@ -143,3 +143,53 @@ def test_obtainability_audit_slice():
     for d in obtainable:
         sp = dex[str(d)]
         assert sp['base'] and sp['types'] and sp['learnset']
+
+def test_walkthrough_data():
+    """data/walkthrough.json encodes the walkthrough (GameFAQs 64175 order) in data
+    form: references must exist, implemented areas must be a prefix of the list and
+    reachable from player_house, and their badges must follow badges_order."""
+    w = load('walkthrough.json')
+    mdir = os.path.join(DATA, 'maps')
+    maps = {}
+    for f in os.listdir(mdir):
+        m = json.load(open(os.path.join(mdir, f)))
+        maps[m['id']] = m
+    trainers = load('trainers.json')
+    items = load('items.json')
+    badges = load('badges.json')
+    assert w['badges_order'] == [b['id'] for b in badges]
+    areas = w['areas']
+    ids = [a['id'] for a in areas]
+    assert len(ids) == len(set(ids)), 'duplicate walkthrough area ids'
+    statuses = [a['status'] for a in areas]
+    assert set(statuses) <= {'implemented', 'planned'}
+    n_impl = statuses.count('implemented')
+    assert statuses == ['implemented'] * n_impl + ['planned'] * (len(statuses) - n_impl), \
+        'implemented areas must be a prefix of the walkthrough order'
+    # reachability from player_house over warps + connections
+    conns = load('map_connections.json')
+    seen = {'player_house'}
+    stack = ['player_house']
+    while stack:
+        mid = stack.pop()
+        for wp in maps[mid].get('warps', []):
+            if wp['to'] in maps and wp['to'] not in seen:
+                seen.add(wp['to']); stack.append(wp['to'])
+        for c in conns:
+            for a, b in ((c['a'], c['b']), (c['b'], c['a'])):
+                if a == mid and b in maps and b not in seen:
+                    seen.add(b); stack.append(b)
+    got_badges = []
+    for a in areas:
+        for key, valid in (('maps', maps), ('trainers', trainers), ('items', items)):
+            for ref in a.get(key, []):
+                assert ref in valid, (a['id'], key, ref)
+        if a.get('badge'):
+            assert a['badge'] in {b['id'] for b in badges}, (a['id'], a['badge'])
+        if a['status'] == 'implemented':
+            for mid in a['maps']:
+                assert mid in seen, ('unreachable implemented map', a['id'], mid)
+            if a.get('badge'):
+                got_badges.append(a['badge'])
+    assert got_badges == w['badges_order'][:len(got_badges)], \
+        'implemented badges must follow the canonical badge order'

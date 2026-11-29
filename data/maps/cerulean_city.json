@@ -249,6 +249,18 @@
      "CERULEAN POND - A quiet place. You need SURF to cross!"
     ]
    ]
+  },
+  {
+   "id": "sign_south",
+   "x": 13,
+   "y": 18,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 5 south - via the UNDERGROUND PATH to VERMILION CITY!"
+    ]
+   ]
   }
  ]
 }

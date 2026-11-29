@@ -1,0 +1,229 @@
+{
+ "id": "route5",
+ "name": "ROUTE 5",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball",
+  "W": "town:wall",
+  "H": "town:house_wall",
+  "R": "town:roof",
+  "D": "town:roof_ridge",
+  "O": "town:window",
+  "d": "town:door",
+  "M": "town:mart_sign",
+  "C": "town:center_sign",
+  "Y": "town:gym_sign"
+ },
+ "layers": {
+  "ground": [
+   "tttttppttttt",
+   "t....pp.n..t",
+   "tG..fpp.G..t",
+   "t..G.pp...Gt",
+   "t....pp....t",
+   "t....ppf...t",
+   "t.G..pp....t",
+   "t....pp..G.t",
+   "t....pp....t",
+   "tG...pp...Gt",
+   "t....pp....t",
+   "t....pp..f.t",
+   "t..G.pp....t",
+   "t.f..ppDDDDD",
+   "t....ppRRRRR",
+   "tG...ppRRRRR",
+   "t....ppHHOHH",
+   "t.G..ppHHdHH",
+   "pppnpppppppp",
+   "tttttttttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [
+  {
+   "x": 9,
+   "y": 17,
+   "to": "underground_path",
+   "x2": 2,
+   "y2": 3,
+   "dir": "W"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "r5a",
+   "sprite": "lass",
+   "x": 8,
+   "y": 4,
+   "dir": "S",
+   "type": "sight",
+   "sight": 3,
+   "battle": "route5_lass",
+   "flag": "r5a_done",
+   "dialog": "route5_lass"
+  },
+  {
+   "id": "hiker",
+   "sprite": "hiker",
+   "x": 2,
+   "y": 10,
+   "dir": "E",
+   "type": "wander"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 16,
+     "level": 13,
+     "weight": 20
+    },
+    {
+     "species": 43,
+     "level": 13,
+     "weight": 20
+    },
+    {
+     "species": 69,
+     "level": 13,
+     "weight": 10
+    },
+    {
+     "species": 52,
+     "level": 14,
+     "weight": 10
+    },
+    {
+     "species": 56,
+     "level": 14,
+     "weight": 10
+    },
+    {
+     "species": 63,
+     "level": 14,
+     "weight": 5
+    },
+    {
+     "species": 16,
+     "level": 15,
+     "weight": 5
+    },
+    {
+     "species": 17,
+     "level": 16,
+     "weight": 5
+    },
+    {
+     "species": 43,
+     "level": 16,
+     "weight": 5
+    },
+    {
+     "species": 52,
+     "level": 15,
+     "weight": 10
+    }
+   ]
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 1,
+   "y": 17,
+   "item": "ether",
+   "count": 1,
+   "flag": "r5_h_ether"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_route",
+   "x": 8,
+   "y": 1,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 5 - CERULEAN CITY north"
+    ]
+   ]
+  },
+  {
+   "id": "sign_ug",
+   "x": 3,
+   "y": 18,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "UNDERGROUND PATH entrance - through to ROUTE 6 and VERMILION CITY!"
+    ]
+   ]
+  }
+ ]
+}

@@ -10,7 +10,7 @@ the tick/map/position of each frame).
 
 ```bash
 python3 main.py          # windowed, 160x144 Game Boy screen scaled x4
-python3 -m pytest tests/ -q   # headless verification (60 tests)
+python3 -m pytest tests/ -q   # headless verification (61 tests)
 ```
 
 | Action | Keys |
@@ -92,13 +92,36 @@ python3 -m pytest tests/ -q   # headless verification (60 tests)
       then BROCK → **BOULDER BADGE** + TM34
 - [ ] Badge count shows in START → (name) stats
 
-## 8. Route 3 → Mt. Moon → Route 4 → Cerulean City — Cascade Badge — [ ] — Auto: connection crossings in `test_full_playthrough`
+## 8. Route 3 → Mt. Moon → Route 4 → Cerulean City — Cascade Badge — [ ] — Auto: `test_full_playthrough` — Frames: f0144–f0178
 
 - [ ] Route 3, Mt. Moon (cave tiles, item balls, trainers), Route 4
 - [ ] Cerulean City: mart (bigger stock), center, bike-shop NPC dialogue
 - [ ] Cerulean Gym: trainer + MISTY → **CASCADE BADGE** + TM11
+- [ ] South exit from Cerulean crosses seamlessly into ROUTE 5 (no black bars)
 
-## 9. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
+## 9. Route 5 → Underground Path → Route 6 → Vermilion City — [ ] — Auto: `test_full_playthrough` — Frames: f0179–f0337
+
+- [ ] Route 5: tall grass battles, sightline LASS battle, entrance house at the south end
+- [ ] Underground Path: cave tiles, both ends warp back out (Route 5 west / Route 6 east),
+      ether ball, hidden item, two NPCs
+- [ ] Route 6: trainers, south seam crosses seamlessly into VERMILION CITY
+- [ ] Vermilion City: mart (bigger stock incl. Repels), center, fan club, houses,
+      harbor + pier, signs; hidden item near the edge
+
+## 10. S.S. Anne — HM01 Cut — [ ] — Auto: `test_full_playthrough` — Frames: f0338–f0364
+
+- [ ] Board the S.S. ANNE from the pier (top-right of Vermilion); gangway warps back
+- [ ] Battle the SAILOR / YOUNGSTER on deck (sightline "!")
+- [ ] Talk to the CAPTAIN in his cabin → **HM01 (CUT)**; PP Up ball on deck
+
+## 11. Vermilion Gym — Thunder Badge — Route 11 — [ ] — Auto: `test_full_playthrough` — Frames: f0365–f0412
+
+- [ ] Vermilion Gym: youngster trainer (sightline), then **LT. SURGE** →
+      **THUNDER BADGE** + TM24 (Thunderbolt)
+- [ ] East seam from Vermilion crosses seamlessly into ROUTE 11 (trainers, grass,
+      sign pointing on toward Route 12 / Lavender)
+
+## 12. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
 
 - [ ] Every menu: text stays inside the 160×144 screen (regression-tested)
 - [ ] B always closes a menu; D-pad auto-repeats, A/B/START fire once per tap
@@ -113,8 +136,9 @@ python3 -m pytest tests/ -q   # headless verification (60 tests)
 
 | Milestone | Test | Status |
 |-----------|------|--------|
-| Full scripted run house→Boulder Badge | `tests/test_playthrough.py::test_full_playthrough` | passing (60/60 suite) |
-| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 133 frames + log |
+| Full scripted run house→Thunder Badge | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
+| Walkthrough encoded as data | `tests/test_data_validation.py::test_walkthrough_data` (`data/walkthrough.json`) | passing |
+| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 412 frames + log |
 | Text always on screen | `test_review_fixes.py::test_no_text_outside_buffer` | passing |
 | No blank map cells / item balls on ground | `test_review_fixes.py::test_no_blank_map_cells` | passing |
 | Whiteout respawn at home/last center | `test_review_fixes.py::test_whiteout_respawn_at_home`, `test_heal_records_last_center` | passing |
@@ -128,7 +152,8 @@ python3 tools/capture_walkthrough.py docs/screenshots/walkthrough 10
 
 ## Known limits of this slice (see README "Playable slice")
 
-- Playable content ends at Cerulean (2 badges: Boulder, Cascade); maps beyond
-  are data-only extensions of the same schema
+- Playable content ends at Vermilion City / Route 11 (3 badges: Boulder,
+  Cascade, Thunder); the remaining Kanto areas are planned stubs in
+  `data/walkthrough.json` — same JSON schema, engine already supports them
 - No EXP-All, no trades, HM field use limited to Surf gating (water),
   no battle animations beyond the HP-bar flash, map-name toast is fixed 2 s
