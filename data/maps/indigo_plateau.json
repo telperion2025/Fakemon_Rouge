@@ -5,30 +5,23 @@
  "width": 12,
  "height": 10,
  "legend": {
-  ".": "grass",
-  "p": "path",
   "t": "tree",
-  "w": "water1",
-  "H": "town:house_wall",
+  "p": "path",
   "R": "town:roof",
-  "D": "town:roof_ridge",
+  "H": "town:house_wall",
   "O": "town:window",
   "d": "town:door",
-  "M": "town:mart_sign",
-  "C": "town:center_sign",
-  "Y": "town:gym_sign",
-  "n": "sign",
-  "W": "town:wall"
+  ".": "grass"
  },
  "layers": {
   "ground": [
    "tttttttttttt",
    "t..........t",
-   "t..........t",
-   "t..........t",
-   "t....pp....t",
-   "t....pp....t",
-   "t..........t",
+   "t..RRRR....t",
+   "t..RRRR....t",
+   "t..HHOH....t",
+   "t..HHdHpp..t",
+   "t......pp..t",
    "t..........t",
    "t..........t",
    "tttttttttttt"
@@ -61,7 +54,7 @@
  "warps": [
   {
    "x": 5,
-   "y": 4,
+   "y": 5,
    "to": "lorelei_room",
    "x2": 4,
    "y2": 8,
