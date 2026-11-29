@@ -145,6 +145,13 @@ class OverworldScene(Scene):
         # repel
         if st.repel_steps > 0:
             st.repel_steps -= 1
+        # safari zone step counter
+        if st.safari_steps > 0:
+            st.safari_steps -= 1
+            if st.safari_steps <= 0:
+                # time's up: warp to entrance
+                self.run_script([['text', 'Time is up!'], ['warp', 'safari_zone', 6, 6, 'S']])
+                return
         # warp tiles (doors/stairs/holes)
         m = self.world.get_map(self.world.current)
         wp = m.warp_at(p.x, p.y)

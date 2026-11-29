@@ -64,6 +64,22 @@
    "x2": 4,
    "y2": 8,
    "dir": "S"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "to": "vermilion_mart",
+   "x2": 2,
+   "y2": 5,
+   "dir": "N"
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "to": "vermilion_center",
+   "x2": 3,
+   "y2": 5,
+   "dir": "N"
   }
  ],
  "npcs": [],
