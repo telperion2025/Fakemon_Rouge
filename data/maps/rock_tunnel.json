@@ -86,6 +86,20 @@
      "I love caves!"
     ]
    ]
+  },
+  {
+   "id": "trainer2",
+   "sprite": "hiker",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I love caves!"
+    ]
+   ]
   }
  ],
  "items": [],
