@@ -1,0 +1,91 @@
+{
+ "id": "cinnabar_mart",
+ "name": "CINNABAR MART",
+ "tileset": "interior",
+ "width": 6,
+ "height": 6,
+ "legend": {
+  ".": "interior:wood_floor",
+  "W": "interior:wall",
+  "m": "interior:door_mat",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "P": "interior:pc",
+  "N": "interior:plant"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWW",
+   "W....W",
+   "W....W",
+   "W....W",
+   "W....W",
+   "WWmmWW"
+  ],
+  "objects": [
+   "......",
+   "..SS..",
+   "..SS..",
+   "..KK..",
+   "......",
+   "......"
+  ],
+  "overlay": [
+   "......",
+   "......",
+   "......",
+   "......",
+   "......",
+   "......"
+  ]
+ },
+ "warps": [
+  {
+   "x": 2,
+   "y": 5,
+   "to": "cinnabar_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "N"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "to": "cinnabar_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "clerk",
+   "sprite": "mart_clerk",
+   "x": 2,
+   "y": 3,
+   "dir": "S",
+   "type": "static",
+   "script": [
+    [
+     "mart",
+     [
+      "potion",
+      "super_potion",
+      "hyper_potion",
+      "antidote",
+      "full_heal",
+      "escape_rope",
+      "poke_ball",
+      "great_ball",
+      "ultra_ball"
+     ]
+    ]
+   ]
+  }
+ ],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}

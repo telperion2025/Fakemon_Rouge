@@ -1,0 +1,84 @@
+{
+ "id": "cinnabar_center",
+ "name": "CINNABAR CENTER",
+ "tileset": "interior",
+ "width": 8,
+ "height": 6,
+ "legend": {
+  ".": "interior:wood_floor",
+  "W": "interior:wall",
+  "m": "interior:door_mat",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "P": "interior:pc",
+  "N": "interior:plant"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWW",
+   "W......W",
+   "W......W",
+   "W......W",
+   "W......W",
+   "WWmmWWWW"
+  ],
+  "objects": [
+   "........",
+   "..K.....",
+   "........",
+   "........",
+   "........",
+   "........"
+  ],
+  "overlay": [
+   "........",
+   "........",
+   "........",
+   "........",
+   "........",
+   "........"
+  ]
+ },
+ "warps": [
+  {
+   "x": 3,
+   "y": 5,
+   "to": "cinnabar_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "N"
+  },
+  {
+   "x": 4,
+   "y": 5,
+   "to": "cinnabar_city",
+   "x2": 5,
+   "y2": 5,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "nurse",
+   "sprite": "nurse",
+   "x": 2,
+   "y": 2,
+   "dir": "S",
+   "type": "static",
+   "script": [
+    [
+     "heal"
+    ],
+    [
+     "text",
+     "Your FAKEMON are healed!"
+    ]
+   ]
+  }
+ ],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}
