@@ -141,6 +141,20 @@
    "battle": "rocket_grunt",
    "flag": "saffron_rocket_done",
    "dialog": "Stop!"
+  },
+  {
+   "id": "citizen",
+   "sprite": "youngster",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "Welcome to the city!"
+    ]
+   ]
   }
  ],
  "items": [],

@@ -203,6 +203,20 @@
      "PEWTER CITY - Between Rock and a Hard Place!"
     ]
    ]
+  },
+  {
+   "id": "citizen",
+   "sprite": "youngster",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "Welcome to the city!"
+    ]
+   ]
   }
  ],
  "encounters": {

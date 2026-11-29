@@ -119,6 +119,20 @@
      "I study fossils!"
     ]
    ]
+  },
+  {
+   "id": "citizen",
+   "sprite": "youngster",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "Welcome to the city!"
+    ]
+   ]
   }
  ],
  "items": [],
