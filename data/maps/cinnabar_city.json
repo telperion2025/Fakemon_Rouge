@@ -81,6 +81,20 @@
      "CINNABAR ISLAND!"
     ]
    ]
+  },
+  {
+   "id": "scientist",
+   "sprite": "psychic",
+   "x": 8,
+   "y": 4,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I study fossils!"
+    ]
+   ]
   }
  ],
  "items": [],
