@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 autosave.json
 save.json
+*.tmp
+.DS_Store

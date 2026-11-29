@@ -44,7 +44,7 @@ CLI flags: `--scale N`, `--fullscreen`, `--headless`, `--seed N` (deterministic 
 python3 -m pytest tests/ -q
 ```
 
-63 tests: damage/capture/EXP/status math (both modern and Gen-1 "Nostalgia" rules),
+72 tests: damage/capture/EXP/status math (both modern and Gen-1 "Nostalgia" rules),
 event/save round-trips, data cross-validation (151 species / 235 moves / maps /
 trainers), and a scripted headless playthrough: new game → starter → rival →
 Route 1 wild battle + catch → all map-connection crossings → mart errand →
