@@ -75,6 +75,20 @@
    "battle": "bugcatcher_a",
    "flag": "bugcatcher_a2_done",
    "dialog": "I catch bugs!"
+  },
+  {
+   "id": "trainer2",
+   "sprite": "youngster",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I am a TRAINER!"
+    ]
+   ]
   }
  ],
  "items": [],
