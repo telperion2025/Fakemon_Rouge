@@ -142,6 +142,20 @@
      "I am a SCIENTIST!"
     ]
    ]
+  },
+  {
+   "id": "citizen",
+   "sprite": "psychic",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "SILPH CO.!"
+    ]
+   ]
   }
  ],
  "items": [],
