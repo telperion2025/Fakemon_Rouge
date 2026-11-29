@@ -128,6 +128,20 @@
    "battle": "scientist_a",
    "flag": "scientist_a_done",
    "dialog": "I am a SCIENTIST!"
+  },
+  {
+   "id": "scientist2",
+   "sprite": "psychic",
+   "x": 8,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "I am a SCIENTIST!"
+    ]
+   ]
   }
  ],
  "items": [],
