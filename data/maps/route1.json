@@ -158,7 +158,20 @@
    "flag": "route1_potion"
   }
  ],
- "npcs": [],
+ "npcs": [
+  {
+   "id": "youngster_a",
+   "sprite": "youngster",
+   "x": 5,
+   "y": 8,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "youngster_a",
+   "flag": "youngster_a_done",
+   "dialog": "I am a YOUNGSTER!"
+  }
+ ],
  "events": [
   {
    "id": "sign",
