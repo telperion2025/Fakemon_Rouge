@@ -45,6 +45,16 @@ def drive(g, max_ticks=30000):
                            key=lambda i: g.data.move(mon.moves[i]['name'])['power'] if mon.moves[i]['pp'] > 0 else -1)
                 top.move_idx = best
                 press(g, A)
+            elif top.phase == 'pokemon':
+                # switch to the first alive, non-active mon
+                mons = top.player_side.mons
+                target = next((i for i, m in enumerate(mons) if not m.fainted and i != top.player_side.active), None)
+                if target is None:
+                    press(g, B)
+                else:
+                    while top.party_idx != target:
+                        press(g, DOWN)
+                    press(g, A)
             elif top.phase == 'msg':
                 press(g, A)
             else:
@@ -187,6 +197,7 @@ def test_full_playthrough(game):
     assert (g.state.x, g.state.y) == (5, 0), (g.state.x, g.state.y)
 
     # Route 5: trigger the sightline lass, then enter the Underground Path house
+    g.state.heal_party()        # deterministic win vs the route-5 trainer
     walk(g, 'down', 5)           # (5,0) -> (5,5)
     walk(g, 'right', 3)          # -> (8,5), inside her sight cone
     for _ in range(60):          # exclaim timer (40 ticks) -> battle starts
