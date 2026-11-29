@@ -1411,5 +1411,95 @@
   "prize": 1260,
   "sprite": "rocker",
   "win": "You are strong!"
+ },
+ "lass_a": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Lass",
+  "gym": null,
+  "intro": "I am a LASS!",
+  "lose": "You are strong!",
+  "name": "LASS",
+  "party": [
+   {
+    "level": 20,
+    "moves": [
+     "Water Gun",
+     "Tackle"
+    ],
+    "species": 60
+   },
+   {
+    "level": 22,
+    "moves": [
+     "Water Gun",
+     "Horn Attack"
+    ],
+    "species": 129
+   }
+  ],
+  "prize": 660,
+  "sprite": "lass",
+  "win": "You are strong!"
+ },
+ "youngster_a": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Youngster",
+  "gym": null,
+  "intro": "I am a YOUNGSTER!",
+  "lose": "You beat me!",
+  "name": "YOUNGSTER",
+  "party": [
+   {
+    "level": 15,
+    "moves": [
+     "Tackle",
+     "Leer"
+    ],
+    "species": 19
+   },
+   {
+    "level": 17,
+    "moves": [
+     "Tackle",
+     "Bite"
+    ],
+    "species": 21
+   }
+  ],
+  "prize": 510,
+  "sprite": "youngster",
+  "win": "You are strong!"
+ },
+ "bugcatcher_a": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Bug Catcher",
+  "gym": null,
+  "intro": "I catch bugs!",
+  "lose": "You beat me!",
+  "name": "BUG CATCHER",
+  "party": [
+   {
+    "level": 12,
+    "moves": [
+     "Tackle",
+     "String Shot"
+    ],
+    "species": 10
+   },
+   {
+    "level": 14,
+    "moves": [
+     "Tackle",
+     "Poison Sting"
+    ],
+    "species": 13
+   }
+  ],
+  "prize": 420,
+  "sprite": "bug_catcher",
+  "win": "You are strong!"
  }
 }
