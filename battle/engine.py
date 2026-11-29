@@ -501,6 +501,8 @@ class BattleScene(Scene):
         self._shake_target = 'enemy' if side is self.player_side else 'player'
         self.game.audio.play_sfx('hit' if eff_mult < 2 else 'superhit')
         if crit:
+            self.shake = 12
+            self._shake_target = 'enemy' if side is self.player_side else 'player'
             self._enqueue(['A critical hit!', None])
         if eff_mult >= 2:
             self._enqueue(['It\'s super effective!', None])
@@ -543,6 +545,8 @@ class BattleScene(Scene):
         self._shake_target = 'enemy' if side is self.player_side else 'player'
         self.game.audio.play_sfx('hit' if eff_mult < 2 else 'superhit')
         if crit:
+            self.shake = 12
+            self._shake_target = 'enemy' if side is self.player_side else 'player'
             self._enqueue(['A critical hit!', None])
         if eff_mult >= 2:
             self._enqueue(['It\'s super effective!', None])
