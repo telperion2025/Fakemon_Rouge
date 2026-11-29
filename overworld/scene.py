@@ -30,6 +30,10 @@ class OverworldScene(Scene):
         st = self.game.state
         self.world.set_current(map_id)
         st.map_id = map_id
+        if map_id == 'safari_zone' and not st.safari_mode:
+            st.safari_mode = True
+            st.safari_steps = 500
+            st.safari_balls = 30
         st.x, st.y, st.direction = x, y, direction
         cx, cy = self.world.to_composed(map_id, x, y)
         self.player = Player(cx, cy, direction)

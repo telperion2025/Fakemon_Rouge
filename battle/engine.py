@@ -410,6 +410,8 @@ class BattleScene(Scene):
         caught, wobbles, msg = self.capture_logic.attempt(target, item_id, self.rng)
         for _ in range(wobbles):
             self.game.audio.play_sfx('wobble')
+        if self.game.state.safari_mode:
+            self.game.state.safari_balls = max(0, self.game.state.safari_balls - 1)
         if caught:
             st = self.game.state
             st.pokedex_caught.add(target.dex)

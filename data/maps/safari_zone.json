@@ -98,7 +98,24 @@
  ],
  "items": [],
  "hidden": [],
- "events": [],
+ "events": [
+  {
+   "id": "safari_entrance",
+   "x": 6,
+   "y": 6,
+   "trigger": "step",
+   "script": [
+    [
+     "text",
+     "Welcome to the SAFARI ZONE! (500 steps, 30 balls)"
+    ],
+    [
+     "set_flag",
+     "safari_mode_active"
+    ]
+   ]
+  }
+ ],
  "scripts": {},
  "encounters": {
   "grass": {
