@@ -1,0 +1,92 @@
+{
+ "id": "saffron_mart",
+ "name": "SAFFRON MART",
+ "tileset": "interior",
+ "width": 6,
+ "height": 6,
+ "legend": {
+  ".": "interior:wood_floor",
+  "W": "interior:wall",
+  "m": "interior:door_mat",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWW",
+   "W....W",
+   "W....W",
+   "W....W",
+   "W....W",
+   "WWmmWW"
+  ],
+  "objects": [
+   "......",
+   "..SS..",
+   "..SS..",
+   "..KK..",
+   "......",
+   "......"
+  ],
+  "overlay": [
+   "......",
+   "......",
+   "......",
+   "......",
+   "......",
+   "......"
+  ]
+ },
+ "warps": [
+  {
+   "x": 2,
+   "y": 5,
+   "to": "saffron_city",
+   "x2": 7,
+   "y2": 5,
+   "dir": "S"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "to": "saffron_city",
+   "x2": 7,
+   "y2": 5,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "clerk",
+   "sprite": "mart_clerk",
+   "x": 2,
+   "y": 3,
+   "dir": "S",
+   "type": "static",
+   "script": [
+    [
+     "mart",
+     [
+      "potion",
+      "super_potion",
+      "hyper_potion",
+      "antidote",
+      "paralyze_heal",
+      "awakening",
+      "burn_heal",
+      "ice_heal",
+      "escape_rope",
+      "poke_ball",
+      "great_ball",
+      "ultra_ball"
+     ]
+    ]
+   ]
+  }
+ ],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}
