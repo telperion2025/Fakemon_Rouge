@@ -1,0 +1,121 @@
+{
+ "id": "bruno_room",
+ "name": "BRUNO ROOM",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  "W": "interior:wall",
+  "m": "interior:door_mat",
+  "K": "interior:counter",
+  "c": "interior:carpet",
+  "T": "interior:table",
+  "L": "interior:plant"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "W........W",
+   "WWWWmmWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "lorelei_room",
+   "x2": 5,
+   "y2": 5,
+   "dir": "S"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "lorelei_room",
+   "x2": 5,
+   "y2": 5,
+   "dir": "S"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "to": "agatha_room",
+   "x2": 4,
+   "y2": 8,
+   "dir": "S"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "agatha_room",
+   "x2": 5,
+   "y2": 8,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "bruno",
+   "sprite": "elite_bruno",
+   "x": 4,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "bruno",
+   "flag": "bruno_done",
+   "script": [
+    [
+     "battle",
+     "bruno",
+     "bruno_defeated"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "set_flag",
+     "bruno_defeated"
+    ],
+    [
+     "text",
+     "Defeated!"
+    ]
+   ]
+  }
+ ],
+ "items": [],
+ "hidden": [],
+ "events": [],
+ "scripts": {},
+ "encounters": {}
+}
