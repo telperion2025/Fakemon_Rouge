@@ -157,5 +157,6 @@
    "cond_flag": "brock_defeated"
   }
  ],
- "events": []
+ "events": [],
+ "encounters": {}
 }

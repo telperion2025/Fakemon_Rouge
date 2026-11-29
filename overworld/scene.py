@@ -402,6 +402,9 @@ class OverworldScene(Scene):
                 step = self.player.step if self.player.moving else 0
                 frame = player_char.frame(self.player.dir, step)
                 ren.buffer.blit(frame, (int(self.player.px) - self.cam_x, int(self.player.py) - self.cam_y))
+                # Surf visual: blue tint under player on water tiles
+                if self.map.props_at(self.player.x, self.player.y).get('water'):
+                    ren.rect(int(self.player.px), int(self.player.py) + 12, 16, 4, 1)
             else:
                 ox, oy = self.world.to_composed(self.world.current, obj.x, obj.y)
                 obj.render(ren, ox * 16 - self.cam_x, oy * 16 - self.cam_y, self.tick)

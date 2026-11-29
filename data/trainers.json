@@ -1035,5 +1035,111 @@
   "prize": 660,
   "sprite": "rocket_grunt",
   "win": "You got lucky!"
+ },
+ "rocket_grunt_2": {
+  "ai": "basic",
+  "badge": null,
+  "cls": "Team Rocket",
+  "gym": null,
+  "intro": "Stop right there!",
+  "lose": "No!",
+  "name": "ROCKET GRUNT",
+  "party": [
+   {
+    "level": 25,
+    "moves": [
+     "Bite",
+     "Poison Sting"
+    ],
+    "species": 41
+   },
+   {
+    "level": 25,
+    "moves": [
+     "Bite",
+     "Leer"
+    ],
+    "species": 32
+   }
+  ],
+  "prize": 750,
+  "sprite": "rocker",
+  "win": "You got lucky!"
+ },
+ "rocket_admin": {
+  "ai": "elite",
+  "badge": null,
+  "cls": "Team Rocket",
+  "gym": null,
+  "intro": "I am a TEAM ROCKET ADMIN!",
+  "lose": "Impossible!",
+  "name": "ROCKET ADMIN",
+  "party": [
+   {
+    "level": 35,
+    "moves": [
+     "Sludge",
+     "Bite"
+    ],
+    "species": 109
+   },
+   {
+    "level": 36,
+    "moves": [
+     "Sludge",
+     "Toxic"
+    ],
+    "species": 89
+   }
+  ],
+  "prize": 1080,
+  "sprite": "rocker",
+  "win": "You are strong!"
+ },
+ "giovanni_silph": {
+  "ai": "elite",
+  "badge": null,
+  "cls": "Boss",
+  "gym": null,
+  "intro": "So! You have come to stop me!",
+  "lose": "You are strong!",
+  "name": "GIOVANNI",
+  "party": [
+   {
+    "level": 37,
+    "moves": [
+     "Earthquake",
+     "Rock Slide"
+    ],
+    "species": 111
+   },
+   {
+    "level": 35,
+    "moves": [
+     "Earthquake",
+     "Poison Sting"
+    ],
+    "species": 51
+   },
+   {
+    "level": 37,
+    "moves": [
+     "Body Slam",
+     "Earthquake"
+    ],
+    "species": 34
+   },
+   {
+    "level": 41,
+    "moves": [
+     "Thunderbolt",
+     "Ice Beam"
+    ],
+    "species": 112
+   }
+  ],
+  "prize": 4100,
+  "sprite": "gym_giovanni",
+  "win": "You have defeated TEAM ROCKET!"
  }
 }

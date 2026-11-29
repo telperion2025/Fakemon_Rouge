@@ -142,5 +142,6 @@
    "cond_flag": "misty_defeated"
   }
  ],
- "events": []
+ "events": [],
+ "encounters": {}
 }

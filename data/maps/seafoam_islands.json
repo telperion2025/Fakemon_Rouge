@@ -56,5 +56,61 @@
  "hidden": [],
  "events": [],
  "scripts": {},
- "encounters": {}
+ "encounters": {
+  "cave": {
+   "rate": 20,
+   "slots": [
+    {
+     "species": 41,
+     "level": 28,
+     "weight": 20
+    },
+    {
+     "species": 42,
+     "level": 30,
+     "weight": 15
+    },
+    {
+     "species": 86,
+     "level": 27,
+     "weight": 15
+    },
+    {
+     "species": 87,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 72,
+     "level": 28,
+     "weight": 10
+    },
+    {
+     "species": 73,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 41,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 42,
+     "level": 32,
+     "weight": 5
+    },
+    {
+     "species": 86,
+     "level": 29,
+     "weight": 5
+    },
+    {
+     "species": 87,
+     "level": 32,
+     "weight": 10
+    }
+   ]
+  }
+ }
 }
