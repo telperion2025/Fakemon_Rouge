@@ -225,6 +225,7 @@ def build():
     g = G(24, 20)
     border(g, 't')
     g.vline(0, 9, 10, 'p')    # west -> Route 4
+    g.vline(23, 9, 10, 'p')   # east -> Route 9
     g.hline(11, 12, 0, 'p')   # north -> Route 24
     g.hline(11, 12, 19, 'p')  # south -> Route 5
     g.vline(11, 0, 19, 'p'); g.vline(12, 0, 19, 'p')
@@ -239,7 +240,7 @@ def build():
     g.set(10, 6, 'O'); g.set(13, 6, 'O'); g.rect(9, 7, 6, 1, 'H'); g.set(11, 7, 'd'); g.set(12, 7, 'd')
     g.set(9, 2, 'Y')
     house(g, 3, 12); house(g, 16, 12)
-    g.set(10, 10, 'n'); g.set(13, 17, 'n'); g.set(22, 12, 'n')
+    g.set(10, 10, 'n'); g.set(13, 17, 'n'); g.set(22, 12, 'n'); g.set(22, 9, 'n')
     write(M('cerulean_city', 'CERULEAN CITY', 'overworld', legend(OW, TOWN),
         g.rows(),
         warps=[
@@ -254,7 +255,7 @@ def build():
             {'id': 'rival_wait', 'sprite': 'rival', 'x': 11, 'y': 2, 'dir': 'S', 'type': 'static', 'cond_flag': 'rival3_gone',
              'script': [['text', 'RIVAL: Not so fast, {player}!']]} ,
             {'id': 'officer', 'sprite': 'officer', 'x': 14, 'y': 13, 'dir': 'W', 'type': 'look',
-             'script': [['text', 'The POWER PLANT is east, past ROUTE 9... someday!']]} ,
+             'script': [['text', 'The POWER PLANT is east, past ROUTE 9 and ROCK TUNNEL!']]} ,
             {'id': 'lass', 'sprite': 'lass', 'x': 7, 'y': 12, 'dir': 'E', 'type': 'wander'},
         ],
         encounters={'grass': {'rate': 0, 'slots': []}},
@@ -266,6 +267,7 @@ def build():
             {'id': 'sign_north', 'x': 13, 'y': 17, 'trigger': 'interact', 'script': [['text', 'ROUTE 24 - CERULEAN CAPE beyond (north)']]} ,
             {'id': 'sign_pond', 'x': 22, 'y': 12, 'trigger': 'interact', 'script': [['text', 'CERULEAN POND - A quiet place. You need SURF to cross!']]} ,
             {'id': 'sign_south', 'x': 13, 'y': 18, 'trigger': 'interact', 'script': [['text', 'ROUTE 5 south - via the UNDERGROUND PATH to VERMILION CITY!']]} ,
+            {'id': 'sign_east', 'x': 22, 'y': 9, 'trigger': 'interact', 'script': [['text', 'ROUTE 9 east - through ROCK TUNNEL to ROUTE 10 and LAVENDER TOWN!']]} ,
         ]))
 
     simple_interior('cerulean_center', 'FAKEMON CENTER', 'cerulean_city', 5, 9, [
@@ -345,6 +347,8 @@ def build():
         {'a': 'vermilion_city', 'edge_a': 'E', 'b': 'route11', 'edge_b': 'W', 'offset': 0},
         {'a': 'route11', 'edge_a': 'E', 'b': 'route12', 'edge_b': 'W', 'offset': 0},
         {'a': 'route12', 'edge_a': 'S', 'b': 'lavender_town', 'edge_b': 'N', 'offset': 6},
+        {'a': 'route10', 'edge_a': 'N', 'b': 'lavender_town', 'edge_b': 'S', 'offset': 6},
+        {'a': 'route9', 'edge_a': 'W', 'b': 'cerulean_city', 'edge_b': 'E', 'offset': 5},
     ])
 
 if __name__ == '__main__':

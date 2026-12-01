@@ -60,7 +60,7 @@ engine/            fixed 60 Hz loop, input, 160x144 renderer (scaled x2/3/4),
                    scene stack, audio (music + SFX channels), versioned atomic
                    JSON saves, text box, pixel font
 data/              ALL content as JSON: pokedex, moves, typechart (modern + gen1),
-                   items, badges, trainers, maps (48), map_connections,
+                   items, badges, trainers, maps (51), map_connections,
                    walkthrough.json (area order + implemented/planned status), text
 overworld/         tile maps + seamless edge connections, NPCs (static/wander/
                    sightline trainers), player movement, wild encounters
@@ -104,7 +104,8 @@ Pallet Town → Route 1 → Viridian City (+mart errand) → Pewter City → Pew
 Misty, Cascade Badge) → Route 24 → Route 5 → Underground Path → Route 6 →
 Vermilion City (+mart, center, fan club, S.S. Anne → HM01 Cut) → Vermilion Gym
 (Lt. Surge, Thunder Badge) → Route 11 → Route 12 → Lavender Town → Pokémon
-Tower (rival battle at the top), with seamless map-edge connections.
+Tower (rival battle at the top) → Route 10 → Rock Tunnel → Route 9 → back to
+Cerulean City, with seamless map-edge connections.
 The remaining Kanto areas are planned stubs in `data/walkthrough.json` — the
 engine already supports them via the same JSON schema.
 
@@ -115,5 +116,5 @@ python3 tools/gen_tiles.py . && python3 tools/gen_chars.py . && \
 python3 tools/gen_trainers.py . && python3 tools/gen_pokemon_2.py . && \
 python3 tools/validate_and_sheets.py . && python3 tools/gen_audio.py && \
 python3 tools/maps_a.py && python3 tools/maps_b.py && python3 tools/maps_c.py && \
-python3 tools/maps_d.py
+python3 tools/maps_d.py && python3 tools/maps_e.py
 ```

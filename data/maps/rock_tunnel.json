@@ -1,0 +1,248 @@
+{
+ "id": "rock_tunnel",
+ "name": "ROCK TUNNEL",
+ "tileset": "cave",
+ "width": 20,
+ "height": 12,
+ "legend": {
+  ".": "cave:floor",
+  "#": "cave:wall",
+  "o": "cave:rubble",
+  "~": "cave:water1",
+  "l": "cave:ledge_face",
+  "k": "overworld:pokeball",
+  "n": "overworld:sign",
+  "c": "overworld:cave_hole"
+ },
+ "layers": {
+  "ground": [
+   "####################",
+   "#.........n........#",
+   "#.o............o...#",
+   "#......o...o.......#",
+   "#............o.....#",
+   "c..................c",
+   "c..................c",
+   "#..................#",
+   "#................o.#",
+   "#....o.........o...#",
+   "#..o.....o.........#",
+   "####################"
+  ],
+  "objects": [
+   "....................",
+   "....................",
+   "........k...........",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   ".............k......",
+   "....................",
+   "...................."
+  ],
+  "overlay": [
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "...................."
+  ]
+ },
+ "warps": [
+  {
+   "x": 1,
+   "y": 5,
+   "to": "route10",
+   "x2": 5,
+   "y2": 16,
+   "dir": "S"
+  },
+  {
+   "x": 1,
+   "y": 6,
+   "to": "route10",
+   "x2": 6,
+   "y2": 16,
+   "dir": "S"
+  },
+  {
+   "x": 18,
+   "y": 5,
+   "to": "route9",
+   "x2": 17,
+   "y2": 4,
+   "dir": "E"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "to": "route9",
+   "x2": 17,
+   "y2": 5,
+   "dir": "E"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "rta",
+   "sprite": "hiker",
+   "x": 8,
+   "y": 3,
+   "dir": "S",
+   "type": "sight",
+   "sight": 2,
+   "battle": "rt_hiker_a",
+   "flag": "rta_done",
+   "dialog": "rt_hiker_a"
+  },
+  {
+   "id": "rtb",
+   "sprite": "lass",
+   "x": 12,
+   "y": 9,
+   "dir": "N",
+   "type": "sight",
+   "sight": 2,
+   "battle": "rt_lass",
+   "flag": "rtb_done",
+   "dialog": "rt_lass"
+  },
+  {
+   "id": "rtc",
+   "sprite": "hiker",
+   "x": 4,
+   "y": 4,
+   "dir": "E",
+   "type": "sight",
+   "sight": 1,
+   "battle": "rt_hiker_b",
+   "flag": "rtc_done",
+   "dialog": "rt_hiker_b"
+  },
+  {
+   "id": "rtd",
+   "sprite": "youngster",
+   "x": 16,
+   "y": 2,
+   "dir": "W",
+   "type": "sight",
+   "sight": 2,
+   "battle": "rt_youngster",
+   "flag": "rtd_done",
+   "dialog": "rt_youngster"
+  }
+ ],
+ "encounters": {
+  "cave": {
+   "rate": 30,
+   "slots": [
+    {
+     "species": 74,
+     "level": 28,
+     "weight": 20
+    },
+    {
+     "species": 41,
+     "level": 28,
+     "weight": 20
+    },
+    {
+     "species": 66,
+     "level": 29,
+     "weight": 10
+    },
+    {
+     "species": 74,
+     "level": 29,
+     "weight": 10
+    },
+    {
+     "species": 41,
+     "level": 29,
+     "weight": 10
+    },
+    {
+     "species": 95,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 66,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 74,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 41,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 66,
+     "level": 31,
+     "weight": 10
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "x": 8,
+   "y": 2,
+   "item": "full_restore",
+   "count": 1,
+   "flag": "rt_fullrestore"
+  },
+  {
+   "x": 13,
+   "y": 9,
+   "item": "great_ball",
+   "count": 1,
+   "flag": "rt_greatball"
+  }
+ ],
+ "hidden": [
+  {
+   "x": 16,
+   "y": 10,
+   "item": "ether",
+   "count": 1,
+   "flag": "rt_h_ether"
+  },
+  {
+   "x": 2,
+   "y": 10,
+   "item": "super_potion",
+   "count": 1,
+   "flag": "rt_h_superpotion"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign",
+   "x": 10,
+   "y": 1,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROCK TUNNEL - ROUTE 10 west, ROUTE 9 east"
+    ]
+   ]
+  }
+ ]
+}

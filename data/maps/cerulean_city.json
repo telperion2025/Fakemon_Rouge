@@ -44,8 +44,8 @@
    "t..RRRRR.HOHHOH.RRRRR..t",
    "t..HHOHH.HHddHH.HHOHH..t",
    "t..HHdHHppppppppHHdHH..t",
-   "p..........pp..........t",
-   "p.........npp..........t",
+   "p..........pp.........np",
+   "p.........npp..........p",
    "t..........pp.wwwww....t",
    "t.fDDDDD...pp.wwDDDDD.nt",
    "t..RRRRR...pp.wwRRRRR..t",
@@ -177,7 +177,7 @@
    "script": [
     [
      "text",
-     "The POWER PLANT is east, past ROUTE 9... someday!"
+     "The POWER PLANT is east, past ROUTE 9 and ROCK TUNNEL!"
     ]
    ]
   },
@@ -259,6 +259,18 @@
     [
      "text",
      "ROUTE 5 south - via the UNDERGROUND PATH to VERMILION CITY!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_east",
+   "x": 22,
+   "y": 9,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 9 east - through ROCK TUNNEL to ROUTE 10 and LAVENDER TOWN!"
     ]
    ]
   }

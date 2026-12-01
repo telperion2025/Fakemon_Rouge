@@ -1,0 +1,193 @@
+{
+ "id": "route9",
+ "name": "ROUTE 9",
+ "tileset": "overworld",
+ "width": 20,
+ "height": 10,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttttttttttt",
+   "t.G......G.......G.t",
+   "t....GG...f..G..n.Gt",
+   "t..................t",
+   "pppppppppppppppppppc",
+   "pppppppppppppppppppc",
+   "t.n................t",
+   "t..G.......G......Gt",
+   "tG..f..G....G..Gf..t",
+   "tttttttttttttttttttt"
+  ],
+  "objects": [
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "...................."
+  ],
+  "overlay": [
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "....................",
+   "...................."
+  ]
+ },
+ "warps": [
+  {
+   "x": 18,
+   "y": 4,
+   "to": "rock_tunnel",
+   "x2": 17,
+   "y2": 5,
+   "dir": "E"
+  },
+  {
+   "x": 18,
+   "y": 5,
+   "to": "rock_tunnel",
+   "x2": 17,
+   "y2": 6,
+   "dir": "E"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "r9a",
+   "sprite": "bug_catcher",
+   "x": 8,
+   "y": 7,
+   "dir": "N",
+   "type": "sight",
+   "sight": 3,
+   "battle": "route9_bugcatcher",
+   "flag": "r9a_done",
+   "dialog": "route9_bugcatcher"
+  },
+  {
+   "id": "r9b",
+   "sprite": "youngster",
+   "x": 14,
+   "y": 8,
+   "dir": "N",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route9_youngster",
+   "flag": "r9b_done",
+   "dialog": "route9_youngster"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 16,
+     "level": 29,
+     "weight": 20
+    },
+    {
+     "species": 56,
+     "level": 29,
+     "weight": 20
+    },
+    {
+     "species": 23,
+     "level": 29,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 29,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 56,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 23,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 21,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 16,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 56,
+     "level": 31,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [],
+ "events": [
+  {
+   "id": "sign_west",
+   "x": 2,
+   "y": 6,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 9 - CERULEAN CITY west"
+    ]
+   ]
+  },
+  {
+   "id": "sign_east",
+   "x": 16,
+   "y": 2,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROCK TUNNEL east - dark inside! ROUTE 10 beyond!"
+    ]
+   ]
+  }
+ ]
+}

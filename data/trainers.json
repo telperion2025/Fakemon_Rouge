@@ -928,5 +928,238 @@
   "intro": "RIVAL: {player}! I trained hard! Let's see how strong you are now!",
   "win": "RIVAL: Argh! Not again!",
   "lose": "RIVAL: Yeah! I'm still the best!"
+ },
+ "route10_hiker": {
+  "name": "HIKER",
+  "cls": "Hiker",
+  "sprite": "hiker",
+  "ai": "basic",
+  "prize": 900,
+  "party": [
+   {
+    "species": 74,
+    "level": 30,
+    "moves": [
+     "Tackle",
+     "Rock Throw",
+     "Harden"
+    ]
+   },
+   {
+    "species": 95,
+    "level": 32,
+    "moves": [
+     "Tackle",
+     "Rock Throw",
+     "Screech",
+     "Bide"
+    ]
+   }
+  ],
+  "intro": "This tunnel is DARK! Bring a light! ...and a battle!",
+  "win": "Hmph! Beaten!",
+  "lose": "Ha! Take that!"
+ },
+ "route10_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 870,
+  "party": [
+   {
+    "species": 81,
+    "level": 29,
+    "moves": [
+     "Thunder Shock",
+     "Screech"
+    ]
+   },
+   {
+    "species": 100,
+    "level": 30,
+    "moves": [
+     "Thunder Wave",
+     "Quick Attack"
+    ]
+   }
+  ],
+  "intro": "My electric FAKEMON light up the dark!",
+  "win": "Blackout...",
+  "lose": "Watt a win!"
+ },
+ "route9_bugcatcher": {
+  "name": "BUG CATCHER",
+  "cls": "Bug Catcher",
+  "sprite": "bug_catcher",
+  "ai": "basic",
+  "prize": 870,
+  "party": [
+   {
+    "species": 13,
+    "level": 29,
+    "moves": [
+     "Poison Sting",
+     "String Shot"
+    ]
+   },
+   {
+    "species": 14,
+    "level": 29,
+    "moves": [
+     "Harden"
+    ]
+   },
+   {
+    "species": 10,
+    "level": 29,
+    "moves": [
+     "Tackle",
+     "String Shot"
+    ]
+   }
+  ],
+  "intro": "ROUTE 9 bugs are the toughest!",
+  "win": "My bugs crawled away...",
+  "lose": "Take that!"
+ },
+ "route9_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 900,
+  "party": [
+   {
+    "species": 56,
+    "level": 30,
+    "moves": [
+     "Scratch",
+     "Leer",
+     "Fury Attack"
+    ]
+   },
+   {
+    "species": 16,
+    "level": 30,
+    "moves": [
+     "Gust",
+     "Sand-Attack",
+     "Quick Attack"
+    ]
+   }
+  ],
+  "intro": "I ran all the way from CERULEAN!",
+  "win": "Out of breath...",
+  "lose": "Haha! Too slow!"
+ },
+ "rt_hiker_a": {
+  "name": "HIKER",
+  "cls": "Hiker",
+  "sprite": "hiker",
+  "ai": "basic",
+  "prize": 870,
+  "party": [
+   {
+    "species": 74,
+    "level": 29,
+    "moves": [
+     "Tackle",
+     "Rock Throw"
+    ]
+   },
+   {
+    "species": 66,
+    "level": 29,
+    "moves": [
+     "Tackle",
+     "Defense Curl",
+     "Rock Throw"
+    ]
+   }
+  ],
+  "intro": "Rocks make the best friends!",
+  "win": "...my rocks crumbled.",
+  "lose": "Rock solid!"
+ },
+ "rt_hiker_b": {
+  "name": "HIKER",
+  "cls": "Hiker",
+  "sprite": "hiker",
+  "ai": "basic",
+  "prize": 930,
+  "party": [
+   {
+    "species": 95,
+    "level": 31,
+    "moves": [
+     "Tackle",
+     "Screech",
+     "Bide",
+     "Rock Slide"
+    ]
+   }
+  ],
+  "intro": "ONIX! Crush them!",
+  "win": "The tunnel wins...",
+  "lose": "ONIX is unstoppable!"
+ },
+ "rt_lass": {
+  "name": "LASS",
+  "cls": "Lass",
+  "sprite": "lass",
+  "ai": "basic",
+  "prize": 900,
+  "party": [
+   {
+    "species": 41,
+    "level": 30,
+    "moves": [
+     "Supersonic",
+     "Leech Life",
+     "Wrap"
+    ]
+   },
+   {
+    "species": 100,
+    "level": 30,
+    "moves": [
+     "Thunder Wave",
+     "Quick Attack"
+    ]
+   }
+  ],
+  "intro": "ZUBAT love the dark in here!",
+  "win": "Sucked dry...",
+  "lose": "You're batty!"
+ },
+ "rt_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 900,
+  "party": [
+   {
+    "species": 81,
+    "level": 29,
+    "moves": [
+     "Thunder Shock",
+     "Screech"
+    ]
+   },
+   {
+    "species": 25,
+    "level": 30,
+    "moves": [
+     "Thunder Shock",
+     "Quick Attack",
+     "Thunder Wave"
+    ]
+   }
+  ],
+  "intro": "PIKACHU lit my way through!",
+  "win": "Shocking loss!",
+  "lose": "Zap! You win!"
  }
 }

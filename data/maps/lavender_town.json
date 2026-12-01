@@ -53,7 +53,7 @@
    "t..HHOHH...pp...HHOHH..t",
    "t..HHdHHppppppppHHdHH..t",
    "t..........ppn.........t",
-   "t.f.....f..pp..f......ft",
+   "t.f.....f..pp.nf......ft",
    "tttttttttttppttttttttttt"
   ],
   "objects": [
@@ -239,6 +239,18 @@
     [
      "text",
      "POKEMON TOWER (north) - A memorial to fallen FAKEMON. Do not disturb the spirits!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_south",
+   "x": 14,
+   "y": 18,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 10 south - through ROCK TUNNEL to ROUTE 9 and CERULEAN CITY!"
     ]
    ]
   }

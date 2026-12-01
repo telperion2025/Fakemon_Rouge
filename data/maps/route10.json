@@ -1,0 +1,240 @@
+{
+ "id": "route10",
+ "name": "ROUTE 10",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttppttttt",
+   "t.n..pp....t",
+   "tG..fpp.G..t",
+   "t..G.pp....t",
+   "t....pp...Gt",
+   "t....ppf...t",
+   "t.G..pp....t",
+   "t....pp..G.t",
+   "t....pp....t",
+   "tG...pp...Gt",
+   "t....pp....t",
+   "t....pp..f.t",
+   "t..G.pp....t",
+   "t.f..pp....t",
+   "t....pp.G..t",
+   "tG...pp....t",
+   "t....pp....t",
+   "t....pp...Gt",
+   "t.G..ccn...t",
+   "tttttttttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [
+  {
+   "x": 5,
+   "y": 17,
+   "to": "rock_tunnel",
+   "x2": 2,
+   "y2": 5,
+   "dir": "W"
+  },
+  {
+   "x": 6,
+   "y": 17,
+   "to": "rock_tunnel",
+   "x2": 3,
+   "y2": 5,
+   "dir": "W"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "r10a",
+   "sprite": "hiker",
+   "x": 2,
+   "y": 8,
+   "dir": "E",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route10_hiker",
+   "flag": "r10a_done",
+   "dialog": "route10_hiker"
+  },
+  {
+   "id": "r10b",
+   "sprite": "youngster",
+   "x": 9,
+   "y": 12,
+   "dir": "W",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route10_youngster",
+   "flag": "r10b_done",
+   "dialog": "route10_youngster"
+  },
+  {
+   "id": "lass",
+   "sprite": "lass",
+   "x": 8,
+   "y": 3,
+   "dir": "N",
+   "type": "wander"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 100,
+     "level": 29,
+     "weight": 20
+    },
+    {
+     "species": 81,
+     "level": 29,
+     "weight": 20
+    },
+    {
+     "species": 25,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 29,
+     "weight": 10
+    },
+    {
+     "species": 100,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 81,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 25,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 16,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 100,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 81,
+     "level": 31,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 10,
+   "y": 18,
+   "item": "great_ball",
+   "count": 1,
+   "flag": "r10_h_greatball"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_north",
+   "x": 2,
+   "y": 1,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 10 - LAVENDER TOWN north"
+    ]
+   ]
+  },
+  {
+   "id": "sign_cave",
+   "x": 7,
+   "y": 18,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROCK TUNNEL south - it is dark inside! FLASH lights the way!"
+    ]
+   ]
+  }
+ ]
+}
