@@ -743,5 +743,190 @@
   "intro": "Catching SPEAROW here is easy!",
   "win": "Fallen!",
   "lose": "Too strong!"
+ },
+ "route12_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 840,
+  "party": [
+   {
+    "species": 16,
+    "level": 28,
+    "moves": [
+     "Gust",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 48,
+    "level": 28,
+    "moves": [
+     "Supersonic",
+     "Leech Life"
+    ]
+   },
+   {
+    "species": 43,
+    "level": 29,
+    "moves": [
+     "Absorb",
+     "Poison Sting"
+    ]
+   }
+  ],
+  "intro": "LAVENDER TOWN is just south!",
+  "win": "Beaten!",
+  "lose": "You win!"
+ },
+ "route12_fisher": {
+  "name": "FISHER",
+  "cls": "Fisherman",
+  "sprite": "fisher",
+  "ai": "basic",
+  "prize": 900,
+  "party": [
+   {
+    "species": 72,
+    "level": 30,
+    "moves": [
+     "Supersonic",
+     "Water Gun"
+    ]
+   },
+   {
+    "species": 90,
+    "level": 30,
+    "moves": [
+     "Tackle",
+     "Withdraw"
+    ]
+   }
+  ],
+  "intro": "I fish in the sea south of LAVENDER! ...not really. Battle!",
+  "win": "Hauled in!",
+  "lose": "You're the catch!"
+ },
+ "tower_channeler_a": {
+  "name": "CHANNELER",
+  "cls": "Channeler",
+  "sprite": "psychic",
+  "ai": "basic",
+  "prize": 660,
+  "party": [
+   {
+    "species": 92,
+    "level": 22,
+    "moves": [
+     "Lick",
+     "Hypnosis",
+     "Confuse Ray"
+    ]
+   }
+  ],
+  "intro": "...eee...eee...",
+  "win": "The spirits thank you...",
+  "lose": "...boo...!"
+ },
+ "tower_channeler_b": {
+  "name": "CHANNELER",
+  "cls": "Channeler",
+  "sprite": "psychic",
+  "ai": "basic",
+  "prize": 690,
+  "party": [
+   {
+    "species": 92,
+    "level": 23,
+    "moves": [
+     "Lick",
+     "Hypnosis"
+    ]
+   },
+   {
+    "species": 93,
+    "level": 24,
+    "moves": [
+     "Lick",
+     "Confuse Ray",
+     "Night Shade"
+    ]
+   }
+  ],
+  "intro": "I see... the other side...",
+  "win": "Released from the tower...",
+  "lose": "Taken by the tower..."
+ },
+ "tower_channeler_c": {
+  "name": "CHANNELER",
+  "cls": "Channeler",
+  "sprite": "psychic",
+  "ai": "basic",
+  "prize": 750,
+  "party": [
+   {
+    "species": 93,
+    "level": 25,
+    "moves": [
+     "Hypnosis",
+     "Dream Eater",
+     "Night Shade"
+    ]
+   }
+  ],
+  "intro": "Rest here, child...",
+  "win": "The spirits are calm.",
+  "lose": "The spirits are angry!"
+ },
+ "rival4": {
+  "name": "RIVAL",
+  "cls": "Rival",
+  "sprite": "rival",
+  "ai": "elite",
+  "prize": 1680,
+  "party": [
+   {
+    "species": 17,
+    "level": 25,
+    "moves": [
+     "Gust",
+     "Sand-Attack",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 20,
+    "level": 24,
+    "moves": [
+     "Tackle",
+     "Tail Whip",
+     "Quick Attack",
+     "Hyper Fang"
+    ]
+   },
+   {
+    "species": 63,
+    "level": 26,
+    "moves": [
+     "Teleport",
+     "Confusion",
+     "Disable"
+    ]
+   },
+   {
+    "species": 5,
+    "level": 28,
+    "moves": [
+     "Scratch",
+     "Growl",
+     "Ember",
+     "Leer"
+    ]
+   }
+  ],
+  "intro": "RIVAL: {player}! I trained hard! Let's see how strong you are now!",
+  "win": "RIVAL: Argh! Not again!",
+  "lose": "RIVAL: Yeah! I'm still the best!"
  }
 }

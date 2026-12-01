@@ -209,12 +209,12 @@ class World:
         return self.maps[map_id]
 
     def set_current(self, map_id):
-        self.current = map_id
-        # keep the composed frame (and its coordinate system) when moving into
-        # an already-stitched neighbour; only re-anchor when warping somewhere new
-        c = self._composed
-        if c is None or map_id not in c['origin']:
+        # re-anchor the composed frame on every map change (warp or seam): the
+        # old frame only stitches depth-1 neighbours of the previous anchor, so
+        # keeping it would leave the NEXT seam (e.g. route11 -> route12) unstitched
+        if self.current is not None and map_id != self.current:
             self._composed = None
+        self.current = map_id
 
     def connections_for(self, map_id):
         out = []

@@ -264,6 +264,35 @@ def test_full_playthrough(game):
     walk(g, 'right', 1)
     assert g.state.map_id == 'route11', g.state.map_id
 
+    # Route 11 east seam into Route 12, then south into Lavender Town
+    walk(g, 'right', 11)         # (0,9) -> (11,9)
+    walk(g, 'right', 1)          # across the seam
+    assert g.state.map_id == 'route12', g.state.map_id
+    assert (g.state.x, g.state.y) == (0, 9), (g.state.x, g.state.y)
+    walk(g, 'right', 5)          # -> (5,9)
+    walk(g, 'down', 10)          # -> (5,19)
+    walk(g, 'down', 1)           # south seam into lavender_town
+    assert g.state.map_id == 'lavender_town', g.state.map_id
+    assert (g.state.x, g.state.y) == (11, 0), (g.state.x, g.state.y)
+
+    # Pokemon Tower: enter from Lavender, beat RIVAL at the top
+    set_level(g.state.party[0], 50)
+    g.state.heal_party()
+    walk(g, 'down', 2)           # (11,0) -> (11,2) (tower roof blocks the direct line)
+    walk(g, 'left', 3)           # -> (8,2)
+    walk(g, 'down', 7)           # -> (8,9) (west of the tower)
+    walk(g, 'right', 3)          # -> (11,9)
+    walk(g, 'up', 2)             # -> tower door (11,7) -> pokemon_tower (4,16)
+    assert g.state.map_id == 'pokemon_tower', g.state.map_id
+    assert (g.state.x, g.state.y) == (4, 16), (g.state.x, g.state.y)
+    walk(g, 'up', 14)            # -> (4,2)
+    press(g, UP)                 # face rival4 at (4,1)
+    press(g, A)
+    assert drive(g), 'rival4 sequence completed'
+    assert g.state.flags.get('rival4_done'), 'rival4 beaten at the tower top'
+    walk(g, 'down', 15)          # (4,2) -> exit warp (4,17) -> lavender_town (11,8)
+    assert g.state.map_id == 'lavender_town', g.state.map_id
+
     print('PLAYTHROUGH OK: starter=%s badges=%s caught=%d flags=%d' % (
         g.state.party[0].name, g.state.badges, len(g.state.pokedex_caught), len(g.state.flags)))
 

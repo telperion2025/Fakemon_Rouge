@@ -1,0 +1,203 @@
+{
+ "id": "pokemon_tower",
+ "name": "POKEMON TOWER",
+ "tileset": "interior",
+ "width": 10,
+ "height": 18,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs",
+  "k": "overworld:pokeball"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "W,,,,,,,,W",
+   "W,,,,,,,,W",
+   "W,,,,,,,,W",
+   "W,B,,,,B,W",
+   "W,,,,,,,,W",
+   "W,,,,,,,,W",
+   "W,,,,,,,,W",
+   "W,,,,,,,,W",
+   "W,B,,,,B,W",
+   "W,,,,,,,,W",
+   "W,,,,,,,,W",
+   "W,,,,,,,,W",
+   "W,B,,,,B,W",
+   "W,,,,,,,,W",
+   "W,,,,,,,,W",
+   "W,,,,,,,,W",
+   "WWWWmmWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "........k.",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".k........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 17,
+   "to": "lavender_town",
+   "x2": 11,
+   "y2": 8,
+   "dir": "N"
+  },
+  {
+   "x": 5,
+   "y": 17,
+   "to": "lavender_town",
+   "x2": 12,
+   "y2": 8,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "tca",
+   "sprite": "psychic",
+   "x": 2,
+   "y": 6,
+   "dir": "E",
+   "type": "sight",
+   "sight": 1,
+   "battle": "tower_channeler_a",
+   "flag": "tca_done",
+   "dialog": "tower_channeler_a"
+  },
+  {
+   "id": "tcb",
+   "sprite": "psychic",
+   "x": 7,
+   "y": 10,
+   "dir": "W",
+   "type": "sight",
+   "sight": 1,
+   "battle": "tower_channeler_b",
+   "flag": "tcb_done",
+   "dialog": "tower_channeler_b"
+  },
+  {
+   "id": "tcc",
+   "sprite": "psychic",
+   "x": 2,
+   "y": 15,
+   "dir": "E",
+   "type": "sight",
+   "sight": 1,
+   "battle": "tower_channeler_c",
+   "flag": "tcc_done",
+   "dialog": "tower_channeler_c"
+  },
+  {
+   "id": "rival4",
+   "sprite": "rival",
+   "x": 4,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "rival4",
+   "flag": "rival4_done",
+   "script": [
+    [
+     "text",
+     "RIVAL: {player}! You made it to the top! Too bad - I win this one!"
+    ],
+    [
+     "battle",
+     "rival4",
+     "rival4_done"
+    ],
+    [
+     "text",
+     "RIVAL: Hmph! The TOWER is next. See you at the top someday!"
+    ]
+   ]
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 0,
+   "slots": []
+  }
+ },
+ "items": [
+  {
+   "x": 8,
+   "y": 2,
+   "item": "elixer",
+   "count": 1,
+   "flag": "tower_elixer"
+  },
+  {
+   "x": 1,
+   "y": 8,
+   "item": "rare_candy",
+   "count": 1,
+   "flag": "tower_candy"
+  }
+ ],
+ "events": [
+  {
+   "id": "marowak",
+   "x": 5,
+   "y": 1,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "The spirit of a mother MAROWAK stirs... It cannot be calmed without the SILPH SCOPE!"
+    ]
+   ]
+  }
+ ]
+}

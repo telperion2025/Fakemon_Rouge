@@ -1,0 +1,246 @@
+{
+ "id": "lavender_town",
+ "name": "LAVENDER TOWN",
+ "tileset": "overworld",
+ "width": 24,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball",
+  "W": "town:wall",
+  "H": "town:house_wall",
+  "R": "town:roof",
+  "D": "town:roof_ridge",
+  "O": "town:window",
+  "d": "town:door",
+  "M": "town:mart_sign",
+  "C": "town:center_sign",
+  "Y": "town:gym_sign"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttppttttttttttt",
+   "t..........pp..........t",
+   "tf...f.....pp.....f....t",
+   "t........DDDDDD.......ft",
+   "t..DDMDD.RRRRRR.DDCDD..t",
+   "t..RRRRR.RRRRRR.RRRRR..t",
+   "t..RRRRR.HOHHOH.RRRRR..t",
+   "t..HHOHH.HHddHH.HHOHH..t",
+   "t..HHdHHppppppppHHdHH..t",
+   "t..........pp..........t",
+   "t.........npp.n........t",
+   "t..........pp..........t",
+   "t.fDDDDD...pp...DDDDD..t",
+   "t..RRRRR...pp...RRRRRf.t",
+   "t..RRRRR...pp...RRRRR..t",
+   "t..HHOHH...pp...HHOHH..t",
+   "t..HHdHHppppppppHHdHH..t",
+   "t..........ppn.........t",
+   "t.f.....f..pp..f......ft",
+   "tttttttttttppttttttttttt"
+  ],
+  "objects": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ],
+  "overlay": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ]
+ },
+ "warps": [
+  {
+   "x": 5,
+   "y": 8,
+   "to": "lavender_mart",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "to": "lavender_center",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "to": "pokemon_tower",
+   "x2": 4,
+   "y2": 16,
+   "dir": "S"
+  },
+  {
+   "x": 12,
+   "y": 7,
+   "to": "pokemon_tower",
+   "x2": 5,
+   "y2": 16,
+   "dir": "S"
+  },
+  {
+   "x": 5,
+   "y": 16,
+   "to": "lavender_house",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 18,
+   "y": 16,
+   "to": "lavender_house2",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "oldman",
+   "sprite": "fisher",
+   "x": 7,
+   "y": 12,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "OLD MAN: The POKEMON TOWER is north. Restless spirits... bring a SILPH SCOPE someday!"
+    ]
+   ]
+  },
+  {
+   "id": "girl",
+   "sprite": "girl_twin",
+   "x": 15,
+   "y": 10,
+   "dir": "S",
+   "type": "wander"
+  },
+  {
+   "id": "youngster",
+   "sprite": "youngster",
+   "x": 20,
+   "y": 18,
+   "dir": "W",
+   "type": "look",
+   "script": [
+    [
+     "text",
+     "LAVENDER is quiet... too quiet!"
+    ]
+   ]
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 0,
+   "slots": []
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 22,
+   "y": 18,
+   "item": "hyper_potion",
+   "count": 1,
+   "flag": "lav_h_hyperpotion"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_city",
+   "x": 10,
+   "y": 10,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "LAVENDER TOWN - A Noble Town Mourning the Departed!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_north",
+   "x": 13,
+   "y": 17,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 12 north"
+    ]
+   ]
+  },
+  {
+   "id": "sign_tower",
+   "x": 14,
+   "y": 10,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "POKEMON TOWER (north) - A memorial to fallen FAKEMON. Do not disturb the spirits!"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "id": "lavender_mart",
+ "name": "FAKEMON MART",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "WS......SW",
+   "W.KKKKKK.W",
+   "W........W",
+   "WS......SW",
+   "W........W",
+   "W........W",
+   "W........W",
+   "WWWWmmWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "lavender_town",
+   "x2": 18,
+   "y2": 9,
+   "dir": "N"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "lavender_town",
+   "x2": 18,
+   "y2": 9,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "clerk",
+   "sprite": "mart_clerk",
+   "x": 4,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "{mart:greeting}"
+    ],
+    [
+     "mart",
+     [
+      "potion",
+      "super_potion",
+      "poke_ball",
+      "great_ball",
+      "antidote",
+      "parlyz_heal",
+      "burn_heal",
+      "awakening",
+      "escape_rope",
+      "repel",
+      "super_repel"
+     ]
+    ]
+   ]
+  }
+ ],
+ "events": []
+}

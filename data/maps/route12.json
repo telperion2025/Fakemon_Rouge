@@ -1,0 +1,223 @@
+{
+ "id": "route12",
+ "name": "ROUTE 12",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttppttttt",
+   "t....pp.n..t",
+   "tG..fpp.G..t",
+   "t..G.pp....t",
+   "t....pp..GGt",
+   "t....pp....t",
+   "t.G..pp....t",
+   "t....pp..G.t",
+   "t.n..ppf...t",
+   "pppppppppppp",
+   "pppppppppppp",
+   "tG...pp....t",
+   "t.f..pp...Gt",
+   "t....pp....t",
+   "t..G.pp..f.t",
+   "t....pp....t",
+   "t....pp.G..t",
+   "tG...pp....t",
+   "t.G..pp...Gt",
+   "tttttppttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [],
+ "npcs": [
+  {
+   "id": "r12a",
+   "sprite": "youngster",
+   "x": 9,
+   "y": 5,
+   "dir": "W",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route12_youngster",
+   "flag": "r12a_done",
+   "dialog": "route12_youngster"
+  },
+  {
+   "id": "r12b",
+   "sprite": "fisher",
+   "x": 2,
+   "y": 15,
+   "dir": "E",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route12_fisher",
+   "flag": "r12b_done",
+   "dialog": "route12_fisher"
+  },
+  {
+   "id": "lass",
+   "sprite": "lass",
+   "x": 7,
+   "y": 12,
+   "dir": "N",
+   "type": "look"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 16,
+     "level": 28,
+     "weight": 20
+    },
+    {
+     "species": 43,
+     "level": 28,
+     "weight": 20
+    },
+    {
+     "species": 48,
+     "level": 28,
+     "weight": 10
+    },
+    {
+     "species": 69,
+     "level": 29,
+     "weight": 10
+    },
+    {
+     "species": 17,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 44,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 70,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 16,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 48,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 43,
+     "level": 30,
+     "weight": 10
+    }
+   ]
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 10,
+   "y": 17,
+   "item": "super_potion",
+   "count": 1,
+   "flag": "r12_h_superpotion"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_west",
+   "x": 2,
+   "y": 8,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 11 west - VERMILION CITY!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_south",
+   "x": 8,
+   "y": 1,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 12 - LAVENDER TOWN south, past the POKEMON TOWER gate!"
+    ]
+   ]
+  }
+ ]
+}

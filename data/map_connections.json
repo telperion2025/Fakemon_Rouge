@@ -68,5 +68,19 @@
   "b": "route11",
   "edge_b": "W",
   "offset": 0
+ },
+ {
+  "a": "route11",
+  "edge_a": "E",
+  "b": "route12",
+  "edge_b": "W",
+  "offset": 0
+ },
+ {
+  "a": "route12",
+  "edge_a": "S",
+  "b": "lavender_town",
+  "edge_b": "N",
+  "offset": 6
  }
 ]
