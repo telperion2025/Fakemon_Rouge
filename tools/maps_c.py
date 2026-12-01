@@ -234,7 +234,7 @@ def build():
             {'species': 19, 'level': 15, 'weight': 5}, {'species': 52, 'level': 15, 'weight': 5}]}},
         items=[],
         hidden=[{'x': 2, 'y': 2, 'item': 'ether', 'count': 1, 'flag': 'r11_h_ether'}],
-        events=[{'id': 'sign', 'x': 10, 'y': 8, 'trigger': 'interact', 'script': [['text', 'ROUTE 12 - LAVENDER TOWN beyond (east, someday)']]} ]))
+        events=[{'id': 'sign', 'x': 10, 'y': 8, 'trigger': 'interact', 'script': [['text', 'ROUTE 12 east - LAVENDER TOWN and the POKEMON TOWER!']]} ]))
 
 if __name__ == '__main__':
     build()

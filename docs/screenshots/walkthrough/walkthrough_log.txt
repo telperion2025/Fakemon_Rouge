@@ -31,383 +31,1069 @@ f0030 tick=300 scene=BattleScene map=oak_lab pos=5,4 phase=msg
 f0031 tick=310 scene=BattleScene map=oak_lab pos=5,4 phase=msg
 f0032 tick=320 scene=BattleScene map=oak_lab pos=5,4 phase=msg
 f0033 tick=330 scene=BattleScene map=oak_lab pos=5,4 phase=msg
-f0034 tick=340 scene=BattleScene map=oak_lab pos=5,4 phase=msg
+f0034 tick=340 scene=BattleScene map=oak_lab pos=5,4 phase=fight
 f0035 tick=350 scene=BattleScene map=oak_lab pos=5,4 phase=msg
 f0036 tick=360 scene=BattleScene map=oak_lab pos=5,4 phase=msg
-f0037 tick=370 scene=BattleScene map=oak_lab pos=5,4 phase=msg
+f0037 tick=370 scene=BattleScene map=oak_lab pos=5,4 phase=menu
 f0038 tick=380 scene=BattleScene map=oak_lab pos=5,4 phase=msg
-f0039 tick=390 scene=OverworldScene map=oak_lab pos=5,4
-f0040 tick=400 scene=OverworldScene map=oak_lab pos=5,4
-f0041 tick=410 scene=OverworldScene map=oak_lab pos=5,5
-f0042 tick=420 scene=OverworldScene map=oak_lab pos=5,5
-f0043 tick=430 scene=OverworldScene map=oak_lab pos=5,6
-f0044 tick=440 scene=OverworldScene map=oak_lab pos=5,6
-f0045 tick=450 scene=OverworldScene map=oak_lab pos=5,7
-f0046 tick=460 scene=OverworldScene map=pallet_town pos=12,6
-f0047 tick=470 scene=OverworldScene map=pallet_town pos=12,6
-f0048 tick=480 scene=OverworldScene map=pallet_town pos=11,6
-f0049 tick=490 scene=OverworldScene map=pallet_town pos=11,6
-f0050 tick=500 scene=OverworldScene map=pallet_town pos=10,6
-f0051 tick=510 scene=OverworldScene map=pallet_town pos=9,6
-f0052 tick=520 scene=OverworldScene map=pallet_town pos=9,6
-f0053 tick=530 scene=OverworldScene map=pallet_town pos=9,5
-f0054 tick=540 scene=OverworldScene map=pallet_town pos=9,5
-f0055 tick=550 scene=OverworldScene map=pallet_town pos=9,4
-f0056 tick=560 scene=OverworldScene map=pallet_town pos=9,4
-f0057 tick=570 scene=OverworldScene map=pallet_town pos=9,3
-f0058 tick=580 scene=OverworldScene map=pallet_town pos=9,2
-f0059 tick=590 scene=OverworldScene map=pallet_town pos=9,2
-f0060 tick=600 scene=OverworldScene map=pallet_town pos=9,1
-f0061 tick=610 scene=OverworldScene map=pallet_town pos=9,1
-f0062 tick=620 scene=OverworldScene map=pallet_town pos=9,0
-f0063 tick=630 scene=OverworldScene map=route1 pos=4,19
-f0064 tick=640 scene=OverworldScene map=route1 pos=4,19
-f0065 tick=650 scene=OverworldScene map=route1 pos=4,18
-f0066 tick=660 scene=OverworldScene map=route1 pos=4,18
-f0067 tick=670 scene=OverworldScene map=route1 pos=4,17
-f0068 tick=680 scene=OverworldScene map=route1 pos=4,17
-f0069 tick=690 scene=OverworldScene map=route1 pos=3,17
-f0070 tick=700 scene=OverworldScene map=route1 pos=2,17
-f0071 tick=710 scene=OverworldScene map=route1 pos=2,17
-f0072 tick=720 scene=OverworldScene map=route1 pos=3,17
-f0073 tick=730 scene=OverworldScene map=route1 pos=3,17
-f0074 tick=740 scene=BattleScene map=route1 pos=2,17 phase=msg
-f0075 tick=750 scene=BattleScene map=route1 pos=2,17 phase=fight
-f0076 tick=760 scene=BattleScene map=route1 pos=2,17 phase=msg
-f0077 tick=770 scene=BattleScene map=route1 pos=2,17 phase=fight
-f0078 tick=780 scene=BattleScene map=route1 pos=2,17 phase=msg
-f0079 tick=790 scene=BattleScene map=route1 pos=2,17 phase=msg
-f0080 tick=800 scene=BattleScene map=route1 pos=2,17 phase=msg
-f0081 tick=810 scene=BattleScene map=route1 pos=2,17 phase=msg
-f0082 tick=820 scene=BattleScene map=route1 pos=2,17 phase=menu
+f0039 tick=390 scene=BattleScene map=oak_lab pos=5,4 phase=msg
+f0040 tick=400 scene=BattleScene map=oak_lab pos=5,4 phase=msg
+f0041 tick=410 scene=BattleScene map=oak_lab pos=5,4 phase=msg
+f0042 tick=420 scene=BattleScene map=oak_lab pos=5,4 phase=fight
+f0043 tick=430 scene=BattleScene map=oak_lab pos=5,4 phase=msg
+f0044 tick=440 scene=BattleScene map=oak_lab pos=5,4 phase=msg
+f0045 tick=450 scene=BattleScene map=oak_lab pos=5,4 phase=msg
+f0046 tick=460 scene=BattleScene map=oak_lab pos=5,4 phase=msg
+f0047 tick=470 scene=DialogueScene map=oak_lab pos=5,4
+f0048 tick=480 scene=OverworldScene map=oak_lab pos=5,4
+f0049 tick=490 scene=OverworldScene map=oak_lab pos=5,4
+f0050 tick=500 scene=OverworldScene map=oak_lab pos=5,5
+f0051 tick=510 scene=OverworldScene map=oak_lab pos=5,5
+f0052 tick=520 scene=OverworldScene map=oak_lab pos=5,6
+f0053 tick=530 scene=OverworldScene map=oak_lab pos=5,7
+f0054 tick=540 scene=OverworldScene map=oak_lab pos=5,7
+f0055 tick=550 scene=OverworldScene map=pallet_town pos=12,6
+f0056 tick=560 scene=OverworldScene map=pallet_town pos=12,6
+f0057 tick=570 scene=OverworldScene map=pallet_town pos=11,6
+f0058 tick=580 scene=OverworldScene map=pallet_town pos=11,6
+f0059 tick=590 scene=OverworldScene map=pallet_town pos=10,6
+f0060 tick=600 scene=OverworldScene map=pallet_town pos=9,6
+f0061 tick=610 scene=OverworldScene map=pallet_town pos=9,6
+f0062 tick=620 scene=OverworldScene map=pallet_town pos=9,5
+f0063 tick=630 scene=OverworldScene map=pallet_town pos=9,5
+f0064 tick=640 scene=OverworldScene map=pallet_town pos=9,4
+f0065 tick=650 scene=OverworldScene map=pallet_town pos=9,3
+f0066 tick=660 scene=OverworldScene map=pallet_town pos=9,3
+f0067 tick=670 scene=OverworldScene map=pallet_town pos=9,2
+f0068 tick=680 scene=OverworldScene map=pallet_town pos=9,2
+f0069 tick=690 scene=OverworldScene map=pallet_town pos=9,1
+f0070 tick=700 scene=OverworldScene map=pallet_town pos=9,1
+f0071 tick=710 scene=OverworldScene map=pallet_town pos=9,0
+f0072 tick=720 scene=OverworldScene map=route1 pos=4,19
+f0073 tick=730 scene=OverworldScene map=route1 pos=4,19
+f0074 tick=740 scene=OverworldScene map=route1 pos=4,18
+f0075 tick=750 scene=OverworldScene map=route1 pos=4,18
+f0076 tick=760 scene=OverworldScene map=route1 pos=4,17
+f0077 tick=770 scene=OverworldScene map=route1 pos=4,17
+f0078 tick=780 scene=OverworldScene map=route1 pos=3,17
+f0079 tick=790 scene=OverworldScene map=route1 pos=2,17
+f0080 tick=800 scene=OverworldScene map=route1 pos=2,17
+f0081 tick=810 scene=OverworldScene map=route1 pos=3,17
+f0082 tick=820 scene=OverworldScene map=route1 pos=3,17
 f0083 tick=830 scene=BattleScene map=route1 pos=2,17 phase=msg
-f0084 tick=840 scene=BattleScene map=route1 pos=2,17 phase=menu
+f0084 tick=840 scene=BattleScene map=route1 pos=2,17 phase=msg
 f0085 tick=850 scene=BattleScene map=route1 pos=2,17 phase=msg
-f0086 tick=860 scene=BattleScene map=route1 pos=2,17 phase=msg
-f0087 tick=870 scene=OverworldScene map=route1 pos=4,19
-f0088 tick=880 scene=OverworldScene map=pallet_town pos=9,0
-f0089 tick=890 scene=OverworldScene map=route1 pos=4,0
-f0090 tick=900 scene=OverworldScene map=route2 pos=5,23
-f0091 tick=910 scene=OverworldScene map=route2 pos=5,23
-f0092 tick=920 scene=OverworldScene map=route2 pos=5,0
-f0093 tick=930 scene=OverworldScene map=route2 pos=5,0
-f0094 tick=940 scene=OverworldScene map=route3 pos=0,4
-f0095 tick=950 scene=OverworldScene map=route3 pos=0,4
-f0096 tick=960 scene=OverworldScene map=route4 pos=11,8
-f0097 tick=970 scene=OverworldScene map=cerulean_city pos=0,9
-f0098 tick=980 scene=OverworldScene map=route24 pos=5,7
-f0099 tick=990 scene=OverworldScene map=route5 pos=5,0
-f0100 tick=1000 scene=OverworldScene map=route5 pos=5,0
-f0101 tick=1010 scene=OverworldScene map=route6 pos=5,19
-f0102 tick=1020 scene=OverworldScene map=route6 pos=5,19
-f0103 tick=1030 scene=OverworldScene map=vermilion_city pos=23,9
-f0104 tick=1040 scene=OverworldScene map=vermilion_city pos=23,9
-f0105 tick=1050 scene=OverworldScene map=viridian_mart pos=4,7
-f0106 tick=1060 scene=OverworldScene map=viridian_mart pos=4,6
-f0107 tick=1070 scene=OverworldScene map=viridian_mart pos=4,6
-f0108 tick=1080 scene=OverworldScene map=viridian_mart pos=4,5
-f0109 tick=1090 scene=OverworldScene map=viridian_mart pos=4,5
-f0110 tick=1100 scene=OverworldScene map=viridian_mart pos=4,4
-f0111 tick=1110 scene=OverworldScene map=viridian_mart pos=4,3
-f0112 tick=1120 scene=DialogueScene map=viridian_mart pos=4,3
-f0113 tick=1130 scene=OverworldScene map=oak_lab pos=5,7
-f0114 tick=1140 scene=OverworldScene map=oak_lab pos=5,7
-f0115 tick=1150 scene=OverworldScene map=oak_lab pos=4,7
-f0116 tick=1160 scene=OverworldScene map=oak_lab pos=4,6
-f0117 tick=1170 scene=OverworldScene map=oak_lab pos=4,6
-f0118 tick=1180 scene=OverworldScene map=oak_lab pos=4,5
-f0119 tick=1190 scene=OverworldScene map=oak_lab pos=4,5
-f0120 tick=1200 scene=OverworldScene map=oak_lab pos=4,4
-f0121 tick=1210 scene=OverworldScene map=oak_lab pos=4,4
-f0122 tick=1220 scene=OverworldScene map=oak_lab pos=4,3
-f0123 tick=1230 scene=OverworldScene map=oak_lab pos=4,2
-f0124 tick=1240 scene=OverworldScene map=oak_lab pos=4,2
-f0125 tick=1250 scene=OverworldScene map=pewter_gym pos=6,8
-f0126 tick=1260 scene=OverworldScene map=pewter_gym pos=6,7
-f0127 tick=1270 scene=OverworldScene map=pewter_gym pos=6,7
-f0128 tick=1280 scene=OverworldScene map=pewter_gym pos=6,6
-f0129 tick=1290 scene=OverworldScene map=pewter_gym pos=6,6
-f0130 tick=1300 scene=OverworldScene map=pewter_gym pos=6,5
-f0131 tick=1310 scene=OverworldScene map=pewter_gym pos=6,4
-f0132 tick=1320 scene=OverworldScene map=pewter_gym pos=6,4
-f0133 tick=1330 scene=OverworldScene map=pewter_gym pos=6,3
-f0134 tick=1340 scene=OverworldScene map=pewter_gym pos=6,3
-f0135 tick=1350 scene=DialogueScene map=pewter_gym pos=6,2
-f0136 tick=1360 scene=BattleScene map=pewter_gym pos=6,2 phase=menu
-f0137 tick=1370 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
-f0138 tick=1380 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
-f0139 tick=1390 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
-f0140 tick=1400 scene=BattleScene map=pewter_gym pos=6,2 phase=menu
-f0141 tick=1410 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
-f0142 tick=1420 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
-f0143 tick=1430 scene=DialogueScene map=pewter_gym pos=6,2
-f0144 tick=1440 scene=OverworldScene map=cerulean_gym pos=6,8
-f0145 tick=1450 scene=OverworldScene map=cerulean_gym pos=6,7
-f0146 tick=1460 scene=OverworldScene map=cerulean_gym pos=6,7
-f0147 tick=1470 scene=OverworldScene map=cerulean_gym pos=6,6
-f0148 tick=1480 scene=OverworldScene map=cerulean_gym pos=6,6
-f0149 tick=1490 scene=OverworldScene map=cerulean_gym pos=6,5
-f0150 tick=1500 scene=OverworldScene map=cerulean_gym pos=6,4
-f0151 tick=1510 scene=OverworldScene map=cerulean_gym pos=6,4
-f0152 tick=1520 scene=OverworldScene map=cerulean_gym pos=6,3
-f0153 tick=1530 scene=OverworldScene map=cerulean_gym pos=6,3
-f0154 tick=1540 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
-f0155 tick=1550 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
-f0156 tick=1560 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
-f0157 tick=1570 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
-f0158 tick=1580 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
-f0159 tick=1590 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
-f0160 tick=1600 scene=BattleScene map=cerulean_gym pos=6,2 phase=fight
-f0161 tick=1610 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
-f0162 tick=1620 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
-f0163 tick=1630 scene=BattleScene map=cerulean_gym pos=6,2 phase=menu
+f0086 tick=860 scene=BattleScene map=route1 pos=2,17 phase=menu
+f0087 tick=870 scene=BattleScene map=route1 pos=2,17 phase=msg
+f0088 tick=880 scene=BattleScene map=route1 pos=2,17 phase=menu
+f0089 tick=890 scene=BattleScene map=route1 pos=2,17 phase=msg
+f0090 tick=900 scene=OverworldScene map=route1 pos=2,17
+f0091 tick=910 scene=BattleScene map=route1 pos=2,17 phase=bag
+f0092 tick=920 scene=BattleScene map=route1 pos=2,17 phase=msg
+f0093 tick=930 scene=OverworldScene map=route1 pos=4,19
+f0094 tick=940 scene=OverworldScene map=route1 pos=4,19
+f0095 tick=950 scene=OverworldScene map=route1 pos=4,0
+f0096 tick=960 scene=OverworldScene map=route1 pos=4,0
+f0097 tick=970 scene=OverworldScene map=route2 pos=5,23
+f0098 tick=980 scene=OverworldScene map=route2 pos=5,23
+f0099 tick=990 scene=OverworldScene map=route2 pos=5,0
+f0100 tick=1000 scene=OverworldScene map=pewter_city pos=11,19
+f0101 tick=1010 scene=OverworldScene map=route3 pos=0,4
+f0102 tick=1020 scene=OverworldScene map=route4 pos=11,8
+f0103 tick=1030 scene=OverworldScene map=route4 pos=11,8
+f0104 tick=1040 scene=OverworldScene map=route24 pos=5,7
+f0105 tick=1050 scene=OverworldScene map=route24 pos=5,7
+f0106 tick=1060 scene=OverworldScene map=route5 pos=5,0
+f0107 tick=1070 scene=OverworldScene map=route5 pos=5,0
+f0108 tick=1080 scene=OverworldScene map=route6 pos=5,19
+f0109 tick=1090 scene=OverworldScene map=vermilion_city pos=11,0
+f0110 tick=1100 scene=OverworldScene map=vermilion_city pos=23,9
+f0111 tick=1110 scene=OverworldScene map=route11 pos=11,9
+f0112 tick=1120 scene=OverworldScene map=route11 pos=11,9
+f0113 tick=1130 scene=OverworldScene map=route12 pos=5,19
+f0114 tick=1140 scene=OverworldScene map=route12 pos=5,19
+f0115 tick=1150 scene=OverworldScene map=viridian_mart pos=4,7
+f0116 tick=1160 scene=OverworldScene map=viridian_mart pos=4,7
+f0117 tick=1170 scene=OverworldScene map=viridian_mart pos=4,6
+f0118 tick=1180 scene=OverworldScene map=viridian_mart pos=4,5
+f0119 tick=1190 scene=OverworldScene map=viridian_mart pos=4,5
+f0120 tick=1200 scene=OverworldScene map=viridian_mart pos=4,4
+f0121 tick=1210 scene=OverworldScene map=viridian_mart pos=4,4
+f0122 tick=1220 scene=DialogueScene map=viridian_mart pos=4,3
+f0123 tick=1230 scene=OverworldScene map=oak_lab pos=5,7
+f0124 tick=1240 scene=OverworldScene map=oak_lab pos=5,7
+f0125 tick=1250 scene=OverworldScene map=oak_lab pos=4,7
+f0126 tick=1260 scene=OverworldScene map=oak_lab pos=4,7
+f0127 tick=1270 scene=OverworldScene map=oak_lab pos=4,6
+f0128 tick=1280 scene=OverworldScene map=oak_lab pos=4,5
+f0129 tick=1290 scene=OverworldScene map=oak_lab pos=4,5
+f0130 tick=1300 scene=OverworldScene map=oak_lab pos=4,4
+f0131 tick=1310 scene=OverworldScene map=oak_lab pos=4,4
+f0132 tick=1320 scene=OverworldScene map=oak_lab pos=4,3
+f0133 tick=1330 scene=OverworldScene map=oak_lab pos=4,2
+f0134 tick=1340 scene=DialogueScene map=oak_lab pos=4,2
+f0135 tick=1350 scene=OverworldScene map=pewter_gym pos=6,8
+f0136 tick=1360 scene=OverworldScene map=pewter_gym pos=6,7
+f0137 tick=1370 scene=OverworldScene map=pewter_gym pos=6,7
+f0138 tick=1380 scene=OverworldScene map=pewter_gym pos=6,6
+f0139 tick=1390 scene=OverworldScene map=pewter_gym pos=6,6
+f0140 tick=1400 scene=OverworldScene map=pewter_gym pos=6,5
+f0141 tick=1410 scene=OverworldScene map=pewter_gym pos=6,5
+f0142 tick=1420 scene=OverworldScene map=pewter_gym pos=6,4
+f0143 tick=1430 scene=OverworldScene map=pewter_gym pos=6,3
+f0144 tick=1440 scene=OverworldScene map=pewter_gym pos=6,3
+f0145 tick=1450 scene=DialogueScene map=pewter_gym pos=6,2
+f0146 tick=1460 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
+f0147 tick=1470 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
+f0148 tick=1480 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
+f0149 tick=1490 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
+f0150 tick=1500 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
+f0151 tick=1510 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
+f0152 tick=1520 scene=BattleScene map=pewter_gym pos=6,2 phase=msg
+f0153 tick=1530 scene=DialogueScene map=pewter_gym pos=6,2
+f0154 tick=1540 scene=OverworldScene map=cerulean_gym pos=6,8
+f0155 tick=1550 scene=OverworldScene map=cerulean_gym pos=6,8
+f0156 tick=1560 scene=OverworldScene map=cerulean_gym pos=6,7
+f0157 tick=1570 scene=OverworldScene map=cerulean_gym pos=6,6
+f0158 tick=1580 scene=OverworldScene map=cerulean_gym pos=6,6
+f0159 tick=1590 scene=OverworldScene map=cerulean_gym pos=6,5
+f0160 tick=1600 scene=OverworldScene map=cerulean_gym pos=6,5
+f0161 tick=1610 scene=OverworldScene map=cerulean_gym pos=6,4
+f0162 tick=1620 scene=OverworldScene map=cerulean_gym pos=6,3
+f0163 tick=1630 scene=OverworldScene map=cerulean_gym pos=6,3
 f0164 tick=1640 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
-f0165 tick=1650 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
+f0165 tick=1650 scene=BattleScene map=cerulean_gym pos=6,2 phase=fight
 f0166 tick=1660 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
-f0167 tick=1670 scene=OverworldScene map=cerulean_gym pos=6,2
-f0168 tick=1680 scene=OverworldScene map=cerulean_gym pos=6,2
-f0169 tick=1690 scene=OverworldScene map=cerulean_gym pos=6,3
-f0170 tick=1700 scene=OverworldScene map=cerulean_gym pos=6,3
-f0171 tick=1710 scene=OverworldScene map=cerulean_gym pos=6,4
-f0172 tick=1720 scene=OverworldScene map=cerulean_gym pos=6,5
-f0173 tick=1730 scene=OverworldScene map=cerulean_gym pos=6,5
-f0174 tick=1740 scene=OverworldScene map=cerulean_gym pos=6,6
-f0175 tick=1750 scene=OverworldScene map=cerulean_gym pos=6,6
-f0176 tick=1760 scene=OverworldScene map=cerulean_gym pos=6,7
-f0177 tick=1770 scene=OverworldScene map=cerulean_gym pos=6,8
-f0178 tick=1780 scene=OverworldScene map=cerulean_gym pos=6,8
-f0179 tick=1790 scene=OverworldScene map=cerulean_city pos=11,8
-f0180 tick=1800 scene=OverworldScene map=cerulean_city pos=11,8
-f0181 tick=1810 scene=OverworldScene map=cerulean_city pos=11,9
-f0182 tick=1820 scene=OverworldScene map=cerulean_city pos=11,9
-f0183 tick=1830 scene=OverworldScene map=cerulean_city pos=11,10
-f0184 tick=1840 scene=OverworldScene map=cerulean_city pos=11,11
-f0185 tick=1850 scene=OverworldScene map=cerulean_city pos=11,11
-f0186 tick=1860 scene=OverworldScene map=cerulean_city pos=11,12
-f0187 tick=1870 scene=OverworldScene map=cerulean_city pos=11,12
-f0188 tick=1880 scene=OverworldScene map=cerulean_city pos=11,13
-f0189 tick=1890 scene=OverworldScene map=cerulean_city pos=11,14
-f0190 tick=1900 scene=OverworldScene map=cerulean_city pos=11,14
-f0191 tick=1910 scene=OverworldScene map=cerulean_city pos=11,15
-f0192 tick=1920 scene=OverworldScene map=cerulean_city pos=11,15
-f0193 tick=1930 scene=OverworldScene map=cerulean_city pos=11,16
-f0194 tick=1940 scene=OverworldScene map=cerulean_city pos=11,17
-f0195 tick=1950 scene=OverworldScene map=cerulean_city pos=11,17
-f0196 tick=1960 scene=OverworldScene map=cerulean_city pos=11,18
-f0197 tick=1970 scene=OverworldScene map=cerulean_city pos=11,18
-f0198 tick=1980 scene=OverworldScene map=cerulean_city pos=11,19
-f0199 tick=1990 scene=OverworldScene map=cerulean_city pos=11,19
-f0200 tick=2000 scene=OverworldScene map=route5 pos=5,0
-f0201 tick=2010 scene=OverworldScene map=route5 pos=5,1
-f0202 tick=2020 scene=OverworldScene map=route5 pos=5,1
-f0203 tick=2030 scene=OverworldScene map=route5 pos=5,2
-f0204 tick=2040 scene=OverworldScene map=route5 pos=5,2
-f0205 tick=2050 scene=OverworldScene map=route5 pos=5,3
-f0206 tick=2060 scene=OverworldScene map=route5 pos=5,3
-f0207 tick=2070 scene=OverworldScene map=route5 pos=5,4
-f0208 tick=2080 scene=OverworldScene map=route5 pos=5,5
-f0209 tick=2090 scene=OverworldScene map=route5 pos=5,5
-f0210 tick=2100 scene=OverworldScene map=route5 pos=6,5
-f0211 tick=2110 scene=OverworldScene map=route5 pos=6,5
-f0212 tick=2120 scene=OverworldScene map=route5 pos=7,5
-f0213 tick=2130 scene=OverworldScene map=route5 pos=8,5
-f0214 tick=2140 scene=OverworldScene map=route5 pos=8,5
-f0215 tick=2150 scene=OverworldScene map=route5 pos=8,5
-f0216 tick=2160 scene=OverworldScene map=route5 pos=8,5
-f0217 tick=2170 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0218 tick=2180 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0219 tick=2190 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0220 tick=2200 scene=BattleScene map=route5 pos=8,5 phase=fight
-f0221 tick=2210 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0222 tick=2220 scene=BattleScene map=route5 pos=8,5 phase=fight
-f0223 tick=2230 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0224 tick=2240 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0225 tick=2250 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0226 tick=2260 scene=BattleScene map=route5 pos=8,5 phase=fight
-f0227 tick=2270 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0167 tick=1670 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
+f0168 tick=1680 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
+f0169 tick=1690 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
+f0170 tick=1700 scene=BattleScene map=cerulean_gym pos=6,2 phase=menu
+f0171 tick=1710 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
+f0172 tick=1720 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
+f0173 tick=1730 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
+f0174 tick=1740 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
+f0175 tick=1750 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
+f0176 tick=1760 scene=BattleScene map=cerulean_gym pos=6,2 phase=msg
+f0177 tick=1770 scene=OverworldScene map=cerulean_gym pos=6,2
+f0178 tick=1780 scene=OverworldScene map=cerulean_gym pos=6,2
+f0179 tick=1790 scene=OverworldScene map=cerulean_gym pos=6,3
+f0180 tick=1800 scene=OverworldScene map=cerulean_gym pos=6,3
+f0181 tick=1810 scene=OverworldScene map=cerulean_gym pos=6,4
+f0182 tick=1820 scene=OverworldScene map=cerulean_gym pos=6,5
+f0183 tick=1830 scene=OverworldScene map=cerulean_gym pos=6,5
+f0184 tick=1840 scene=OverworldScene map=cerulean_gym pos=6,6
+f0185 tick=1850 scene=OverworldScene map=cerulean_gym pos=6,6
+f0186 tick=1860 scene=OverworldScene map=cerulean_gym pos=6,7
+f0187 tick=1870 scene=OverworldScene map=cerulean_gym pos=6,7
+f0188 tick=1880 scene=OverworldScene map=cerulean_gym pos=6,8
+f0189 tick=1890 scene=OverworldScene map=cerulean_city pos=11,8
+f0190 tick=1900 scene=OverworldScene map=cerulean_city pos=11,8
+f0191 tick=1910 scene=OverworldScene map=cerulean_city pos=11,9
+f0192 tick=1920 scene=OverworldScene map=cerulean_city pos=11,9
+f0193 tick=1930 scene=OverworldScene map=cerulean_city pos=11,10
+f0194 tick=1940 scene=OverworldScene map=cerulean_city pos=11,11
+f0195 tick=1950 scene=OverworldScene map=cerulean_city pos=11,11
+f0196 tick=1960 scene=OverworldScene map=cerulean_city pos=11,12
+f0197 tick=1970 scene=OverworldScene map=cerulean_city pos=11,12
+f0198 tick=1980 scene=OverworldScene map=cerulean_city pos=11,13
+f0199 tick=1990 scene=OverworldScene map=cerulean_city pos=11,13
+f0200 tick=2000 scene=OverworldScene map=cerulean_city pos=11,14
+f0201 tick=2010 scene=OverworldScene map=cerulean_city pos=11,15
+f0202 tick=2020 scene=OverworldScene map=cerulean_city pos=11,15
+f0203 tick=2030 scene=OverworldScene map=cerulean_city pos=11,16
+f0204 tick=2040 scene=OverworldScene map=cerulean_city pos=11,16
+f0205 tick=2050 scene=OverworldScene map=cerulean_city pos=11,17
+f0206 tick=2060 scene=OverworldScene map=cerulean_city pos=11,18
+f0207 tick=2070 scene=OverworldScene map=cerulean_city pos=11,18
+f0208 tick=2080 scene=OverworldScene map=cerulean_city pos=11,19
+f0209 tick=2090 scene=OverworldScene map=cerulean_city pos=11,19
+f0210 tick=2100 scene=OverworldScene map=route5 pos=5,0
+f0211 tick=2110 scene=OverworldScene map=route5 pos=5,0
+f0212 tick=2120 scene=OverworldScene map=route5 pos=5,1
+f0213 tick=2130 scene=OverworldScene map=route5 pos=5,2
+f0214 tick=2140 scene=OverworldScene map=route5 pos=5,2
+f0215 tick=2150 scene=OverworldScene map=route5 pos=5,3
+f0216 tick=2160 scene=OverworldScene map=route5 pos=5,3
+f0217 tick=2170 scene=OverworldScene map=route5 pos=5,4
+f0218 tick=2180 scene=OverworldScene map=route5 pos=5,5
+f0219 tick=2190 scene=OverworldScene map=route5 pos=5,5
+f0220 tick=2200 scene=OverworldScene map=route5 pos=6,5
+f0221 tick=2210 scene=OverworldScene map=route5 pos=6,5
+f0222 tick=2220 scene=OverworldScene map=route5 pos=7,5
+f0223 tick=2230 scene=OverworldScene map=route5 pos=7,5
+f0224 tick=2240 scene=OverworldScene map=route5 pos=8,5
+f0225 tick=2250 scene=OverworldScene map=route5 pos=8,5
+f0226 tick=2260 scene=OverworldScene map=route5 pos=8,5
+f0227 tick=2270 scene=OverworldScene map=route5 pos=8,5
 f0228 tick=2280 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0229 tick=2290 scene=BattleScene map=route5 pos=8,5 phase=menu
-f0230 tick=2300 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0229 tick=2290 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0230 tick=2300 scene=BattleScene map=route5 pos=8,5 phase=menu
 f0231 tick=2310 scene=BattleScene map=route5 pos=8,5 phase=msg
 f0232 tick=2320 scene=BattleScene map=route5 pos=8,5 phase=msg
 f0233 tick=2330 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0234 tick=2340 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0234 tick=2340 scene=BattleScene map=route5 pos=8,5 phase=menu
 f0235 tick=2350 scene=BattleScene map=route5 pos=8,5 phase=msg
 f0236 tick=2360 scene=BattleScene map=route5 pos=8,5 phase=msg
 f0237 tick=2370 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0238 tick=2380 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0238 tick=2380 scene=BattleScene map=route5 pos=8,5 phase=menu
 f0239 tick=2390 scene=BattleScene map=route5 pos=8,5 phase=msg
 f0240 tick=2400 scene=BattleScene map=route5 pos=8,5 phase=msg
 f0241 tick=2410 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0242 tick=2420 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0242 tick=2420 scene=BattleScene map=route5 pos=8,5 phase=menu
 f0243 tick=2430 scene=BattleScene map=route5 pos=8,5 phase=msg
 f0244 tick=2440 scene=BattleScene map=route5 pos=8,5 phase=msg
-f0245 tick=2450 scene=OverworldScene map=route5 pos=8,5
-f0246 tick=2460 scene=OverworldScene map=route5 pos=8,5
-f0247 tick=2470 scene=OverworldScene map=route5 pos=7,5
-f0248 tick=2480 scene=OverworldScene map=route5 pos=7,5
-f0249 tick=2490 scene=OverworldScene map=route5 pos=6,5
-f0250 tick=2500 scene=OverworldScene map=route5 pos=6,5
-f0251 tick=2510 scene=OverworldScene map=route5 pos=5,5
-f0252 tick=2520 scene=OverworldScene map=route5 pos=5,6
-f0253 tick=2530 scene=OverworldScene map=route5 pos=5,6
-f0254 tick=2540 scene=OverworldScene map=route5 pos=5,7
-f0255 tick=2550 scene=OverworldScene map=route5 pos=5,7
-f0256 tick=2560 scene=OverworldScene map=route5 pos=5,8
-f0257 tick=2570 scene=OverworldScene map=route5 pos=5,8
-f0258 tick=2580 scene=OverworldScene map=route5 pos=5,9
-f0259 tick=2590 scene=OverworldScene map=route5 pos=5,10
-f0260 tick=2600 scene=OverworldScene map=route5 pos=5,10
-f0261 tick=2610 scene=OverworldScene map=route5 pos=5,11
-f0262 tick=2620 scene=OverworldScene map=route5 pos=5,11
-f0263 tick=2630 scene=OverworldScene map=route5 pos=5,12
-f0264 tick=2640 scene=OverworldScene map=route5 pos=5,13
-f0265 tick=2650 scene=OverworldScene map=route5 pos=5,13
-f0266 tick=2660 scene=OverworldScene map=route5 pos=5,14
-f0267 tick=2670 scene=OverworldScene map=route5 pos=5,14
-f0268 tick=2680 scene=OverworldScene map=route5 pos=5,15
-f0269 tick=2690 scene=OverworldScene map=route5 pos=5,16
-f0270 tick=2700 scene=OverworldScene map=route5 pos=5,16
-f0271 tick=2710 scene=OverworldScene map=route5 pos=5,17
-f0272 tick=2720 scene=OverworldScene map=route5 pos=5,17
-f0273 tick=2730 scene=OverworldScene map=route5 pos=5,18
-f0274 tick=2740 scene=OverworldScene map=route5 pos=5,18
-f0275 tick=2750 scene=OverworldScene map=route5 pos=6,18
-f0276 tick=2760 scene=OverworldScene map=route5 pos=7,18
-f0277 tick=2770 scene=OverworldScene map=route5 pos=7,18
-f0278 tick=2780 scene=OverworldScene map=route5 pos=8,18
-f0279 tick=2790 scene=OverworldScene map=route5 pos=8,18
-f0280 tick=2800 scene=OverworldScene map=route5 pos=9,18
-f0281 tick=2810 scene=OverworldScene map=route5 pos=9,18
-f0282 tick=2820 scene=OverworldScene map=underground_path pos=2,3
-f0283 tick=2830 scene=OverworldScene map=route5 pos=9,18
-f0284 tick=2840 scene=OverworldScene map=route5 pos=9,18
-f0285 tick=2850 scene=OverworldScene map=underground_path pos=2,3
-f0286 tick=2860 scene=OverworldScene map=underground_path pos=2,3
-f0287 tick=2870 scene=OverworldScene map=underground_path pos=3,3
-f0288 tick=2880 scene=OverworldScene map=underground_path pos=3,3
-f0289 tick=2890 scene=OverworldScene map=underground_path pos=4,3
-f0290 tick=2900 scene=OverworldScene map=underground_path pos=5,3
-f0291 tick=2910 scene=OverworldScene map=underground_path pos=5,3
-f0292 tick=2920 scene=OverworldScene map=underground_path pos=6,3
-f0293 tick=2930 scene=OverworldScene map=underground_path pos=6,3
-f0294 tick=2940 scene=OverworldScene map=underground_path pos=7,3
-f0295 tick=2950 scene=OverworldScene map=underground_path pos=8,3
-f0296 tick=2960 scene=OverworldScene map=underground_path pos=8,3
-f0297 tick=2970 scene=OverworldScene map=underground_path pos=9,3
-f0298 tick=2980 scene=OverworldScene map=underground_path pos=9,3
-f0299 tick=2990 scene=OverworldScene map=underground_path pos=10,3
-f0300 tick=3000 scene=OverworldScene map=underground_path pos=10,3
-f0301 tick=3010 scene=OverworldScene map=underground_path pos=11,3
-f0302 tick=3020 scene=OverworldScene map=underground_path pos=12,3
-f0303 tick=3030 scene=OverworldScene map=underground_path pos=12,3
-f0304 tick=3040 scene=OverworldScene map=underground_path pos=13,3
-f0305 tick=3050 scene=OverworldScene map=underground_path pos=13,3
-f0306 tick=3060 scene=OverworldScene map=route6 pos=6,6
-f0307 tick=3070 scene=OverworldScene map=route6 pos=6,7
-f0308 tick=3080 scene=OverworldScene map=route6 pos=6,7
-f0309 tick=3090 scene=OverworldScene map=route6 pos=6,8
-f0310 tick=3100 scene=OverworldScene map=route6 pos=6,8
-f0311 tick=3110 scene=OverworldScene map=route6 pos=6,9
-f0312 tick=3120 scene=OverworldScene map=route6 pos=6,9
-f0313 tick=3130 scene=OverworldScene map=route6 pos=6,10
-f0314 tick=3140 scene=OverworldScene map=route6 pos=6,11
-f0315 tick=3150 scene=OverworldScene map=route6 pos=6,11
-f0316 tick=3160 scene=OverworldScene map=route6 pos=6,12
-f0317 tick=3170 scene=OverworldScene map=route6 pos=6,12
-f0318 tick=3180 scene=OverworldScene map=route6 pos=6,13
-f0319 tick=3190 scene=OverworldScene map=route6 pos=6,14
-f0320 tick=3200 scene=OverworldScene map=route6 pos=6,14
-f0321 tick=3210 scene=OverworldScene map=route6 pos=6,15
-f0322 tick=3220 scene=OverworldScene map=route6 pos=6,15
-f0323 tick=3230 scene=OverworldScene map=route6 pos=6,16
-f0324 tick=3240 scene=OverworldScene map=route6 pos=6,17
-f0325 tick=3250 scene=OverworldScene map=route6 pos=6,17
-f0326 tick=3260 scene=OverworldScene map=route6 pos=6,18
-f0327 tick=3270 scene=OverworldScene map=route6 pos=6,18
-f0328 tick=3280 scene=OverworldScene map=route6 pos=6,19
-f0329 tick=3290 scene=OverworldScene map=route6 pos=6,19
-f0330 tick=3300 scene=OverworldScene map=vermilion_mart pos=4,7
-f0331 tick=3310 scene=OverworldScene map=vermilion_mart pos=4,6
-f0332 tick=3320 scene=OverworldScene map=vermilion_mart pos=4,6
-f0333 tick=3330 scene=OverworldScene map=vermilion_mart pos=4,5
-f0334 tick=3340 scene=OverworldScene map=vermilion_mart pos=4,5
-f0335 tick=3350 scene=OverworldScene map=vermilion_mart pos=4,4
-f0336 tick=3360 scene=OverworldScene map=vermilion_mart pos=4,4
-f0337 tick=3370 scene=ShopScene map=vermilion_mart pos=4,3
-f0338 tick=3380 scene=OverworldScene map=vermilion_city pos=22,5
-f0339 tick=3390 scene=OverworldScene map=ss_anne pos=6,8
-f0340 tick=3400 scene=OverworldScene map=ss_anne pos=6,8
-f0341 tick=3410 scene=OverworldScene map=ss_anne pos=6,7
-f0342 tick=3420 scene=OverworldScene map=ss_anne pos=6,7
-f0343 tick=3430 scene=OverworldScene map=ss_anne pos=6,6
-f0344 tick=3440 scene=OverworldScene map=ss_anne pos=6,6
-f0345 tick=3450 scene=OverworldScene map=ss_anne pos=6,5
-f0346 tick=3460 scene=OverworldScene map=ss_anne pos=6,4
-f0347 tick=3470 scene=OverworldScene map=ss_anne pos=6,4
-f0348 tick=3480 scene=OverworldScene map=ss_anne pos=6,3
-f0349 tick=3490 scene=OverworldScene map=ss_anne pos=6,3
-f0350 tick=3500 scene=DialogueScene map=ss_anne pos=6,2
-f0351 tick=3510 scene=OverworldScene map=ss_anne pos=6,2
-f0352 tick=3520 scene=OverworldScene map=ss_anne pos=6,2
-f0353 tick=3530 scene=OverworldScene map=ss_anne pos=6,3
-f0354 tick=3540 scene=OverworldScene map=ss_anne pos=6,4
-f0355 tick=3550 scene=OverworldScene map=ss_anne pos=6,4
-f0356 tick=3560 scene=OverworldScene map=ss_anne pos=6,5
-f0357 tick=3570 scene=OverworldScene map=ss_anne pos=6,5
-f0358 tick=3580 scene=OverworldScene map=ss_anne pos=6,6
-f0359 tick=3590 scene=OverworldScene map=ss_anne pos=6,7
-f0360 tick=3600 scene=OverworldScene map=ss_anne pos=6,7
-f0361 tick=3610 scene=OverworldScene map=ss_anne pos=6,8
+f0245 tick=2450 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0246 tick=2460 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0247 tick=2470 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0248 tick=2480 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0249 tick=2490 scene=BattleScene map=route5 pos=8,5 phase=fight
+f0250 tick=2500 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0251 tick=2510 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0252 tick=2520 scene=BattleScene map=route5 pos=8,5 phase=menu
+f0253 tick=2530 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0254 tick=2540 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0255 tick=2550 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0256 tick=2560 scene=BattleScene map=route5 pos=8,5 phase=menu
+f0257 tick=2570 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0258 tick=2580 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0259 tick=2590 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0260 tick=2600 scene=BattleScene map=route5 pos=8,5 phase=menu
+f0261 tick=2610 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0262 tick=2620 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0263 tick=2630 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0264 tick=2640 scene=BattleScene map=route5 pos=8,5 phase=menu
+f0265 tick=2650 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0266 tick=2660 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0267 tick=2670 scene=BattleScene map=route5 pos=8,5 phase=msg
+f0268 tick=2680 scene=OverworldScene map=route5 pos=8,5
+f0269 tick=2690 scene=OverworldScene map=route5 pos=8,5
+f0270 tick=2700 scene=OverworldScene map=route5 pos=7,5
+f0271 tick=2710 scene=OverworldScene map=route5 pos=7,5
+f0272 tick=2720 scene=OverworldScene map=route5 pos=6,5
+f0273 tick=2730 scene=OverworldScene map=route5 pos=5,5
+f0274 tick=2740 scene=OverworldScene map=route5 pos=5,5
+f0275 tick=2750 scene=OverworldScene map=route5 pos=5,6
+f0276 tick=2760 scene=OverworldScene map=route5 pos=5,6
+f0277 tick=2770 scene=OverworldScene map=route5 pos=5,7
+f0278 tick=2780 scene=OverworldScene map=route5 pos=5,8
+f0279 tick=2790 scene=OverworldScene map=route5 pos=5,8
+f0280 tick=2800 scene=OverworldScene map=route5 pos=5,9
+f0281 tick=2810 scene=OverworldScene map=route5 pos=5,9
+f0282 tick=2820 scene=OverworldScene map=route5 pos=5,10
+f0283 tick=2830 scene=OverworldScene map=route5 pos=5,10
+f0284 tick=2840 scene=OverworldScene map=route5 pos=5,11
+f0285 tick=2850 scene=OverworldScene map=route5 pos=5,12
+f0286 tick=2860 scene=OverworldScene map=route5 pos=5,12
+f0287 tick=2870 scene=OverworldScene map=route5 pos=5,13
+f0288 tick=2880 scene=OverworldScene map=route5 pos=5,13
+f0289 tick=2890 scene=OverworldScene map=route5 pos=5,14
+f0290 tick=2900 scene=OverworldScene map=route5 pos=5,15
+f0291 tick=2910 scene=OverworldScene map=route5 pos=5,15
+f0292 tick=2920 scene=OverworldScene map=route5 pos=5,16
+f0293 tick=2930 scene=OverworldScene map=route5 pos=5,16
+f0294 tick=2940 scene=OverworldScene map=route5 pos=5,17
+f0295 tick=2950 scene=OverworldScene map=route5 pos=5,18
+f0296 tick=2960 scene=OverworldScene map=route5 pos=5,18
+f0297 tick=2970 scene=OverworldScene map=route5 pos=6,18
+f0298 tick=2980 scene=OverworldScene map=route5 pos=6,18
+f0299 tick=2990 scene=OverworldScene map=route5 pos=7,18
+f0300 tick=3000 scene=OverworldScene map=route5 pos=7,18
+f0301 tick=3010 scene=OverworldScene map=route5 pos=8,18
+f0302 tick=3020 scene=OverworldScene map=route5 pos=9,18
+f0303 tick=3030 scene=OverworldScene map=route5 pos=9,18
+f0304 tick=3040 scene=OverworldScene map=underground_path pos=2,3
+f0305 tick=3050 scene=OverworldScene map=underground_path pos=2,3
+f0306 tick=3060 scene=OverworldScene map=route5 pos=9,18
+f0307 tick=3070 scene=OverworldScene map=route5 pos=9,18
+f0308 tick=3080 scene=OverworldScene map=underground_path pos=2,3
+f0309 tick=3090 scene=OverworldScene map=underground_path pos=2,3
+f0310 tick=3100 scene=OverworldScene map=underground_path pos=3,3
+f0311 tick=3110 scene=OverworldScene map=underground_path pos=4,3
+f0312 tick=3120 scene=OverworldScene map=underground_path pos=4,3
+f0313 tick=3130 scene=OverworldScene map=underground_path pos=5,3
+f0314 tick=3140 scene=OverworldScene map=underground_path pos=5,3
+f0315 tick=3150 scene=OverworldScene map=underground_path pos=6,3
+f0316 tick=3160 scene=OverworldScene map=underground_path pos=7,3
+f0317 tick=3170 scene=OverworldScene map=underground_path pos=7,3
+f0318 tick=3180 scene=OverworldScene map=underground_path pos=8,3
+f0319 tick=3190 scene=OverworldScene map=underground_path pos=8,3
+f0320 tick=3200 scene=OverworldScene map=underground_path pos=9,3
+f0321 tick=3210 scene=OverworldScene map=underground_path pos=10,3
+f0322 tick=3220 scene=OverworldScene map=underground_path pos=10,3
+f0323 tick=3230 scene=OverworldScene map=underground_path pos=11,3
+f0324 tick=3240 scene=OverworldScene map=underground_path pos=11,3
+f0325 tick=3250 scene=OverworldScene map=underground_path pos=12,3
+f0326 tick=3260 scene=OverworldScene map=underground_path pos=12,3
+f0327 tick=3270 scene=OverworldScene map=underground_path pos=13,3
+f0328 tick=3280 scene=OverworldScene map=route6 pos=6,6
+f0329 tick=3290 scene=OverworldScene map=route6 pos=6,6
+f0330 tick=3300 scene=OverworldScene map=route6 pos=6,7
+f0331 tick=3310 scene=OverworldScene map=route6 pos=6,7
+f0332 tick=3320 scene=OverworldScene map=route6 pos=6,8
+f0333 tick=3330 scene=OverworldScene map=route6 pos=6,9
+f0334 tick=3340 scene=OverworldScene map=route6 pos=6,9
+f0335 tick=3350 scene=OverworldScene map=route6 pos=6,10
+f0336 tick=3360 scene=OverworldScene map=route6 pos=6,10
+f0337 tick=3370 scene=OverworldScene map=route6 pos=6,11
+f0338 tick=3380 scene=OverworldScene map=route6 pos=6,11
+f0339 tick=3390 scene=OverworldScene map=route6 pos=6,12
+f0340 tick=3400 scene=OverworldScene map=route6 pos=6,13
+f0341 tick=3410 scene=OverworldScene map=route6 pos=6,13
+f0342 tick=3420 scene=OverworldScene map=route6 pos=6,14
+f0343 tick=3430 scene=OverworldScene map=route6 pos=6,14
+f0344 tick=3440 scene=OverworldScene map=route6 pos=6,15
+f0345 tick=3450 scene=OverworldScene map=route6 pos=6,16
+f0346 tick=3460 scene=OverworldScene map=route6 pos=6,16
+f0347 tick=3470 scene=OverworldScene map=route6 pos=6,17
+f0348 tick=3480 scene=OverworldScene map=route6 pos=6,17
+f0349 tick=3490 scene=OverworldScene map=route6 pos=6,18
+f0350 tick=3500 scene=OverworldScene map=route6 pos=6,19
+f0351 tick=3510 scene=OverworldScene map=route6 pos=6,19
+f0352 tick=3520 scene=OverworldScene map=vermilion_mart pos=4,7
+f0353 tick=3530 scene=OverworldScene map=vermilion_mart pos=4,7
+f0354 tick=3540 scene=OverworldScene map=vermilion_mart pos=4,6
+f0355 tick=3550 scene=OverworldScene map=vermilion_mart pos=4,6
+f0356 tick=3560 scene=OverworldScene map=vermilion_mart pos=4,5
+f0357 tick=3570 scene=OverworldScene map=vermilion_mart pos=4,4
+f0358 tick=3580 scene=OverworldScene map=vermilion_mart pos=4,4
+f0359 tick=3590 scene=OverworldScene map=vermilion_mart pos=4,3
+f0360 tick=3600 scene=OverworldScene map=vermilion_city pos=22,5
+f0361 tick=3610 scene=OverworldScene map=vermilion_city pos=22,5
 f0362 tick=3620 scene=OverworldScene map=ss_anne pos=6,8
-f0363 tick=3630 scene=OverworldScene map=vermilion_city pos=11,8
-f0364 tick=3640 scene=OverworldScene map=vermilion_city pos=11,8
-f0365 tick=3650 scene=OverworldScene map=vermilion_gym pos=6,8
-f0366 tick=3660 scene=OverworldScene map=vermilion_gym pos=6,7
-f0367 tick=3670 scene=OverworldScene map=vermilion_gym pos=6,7
-f0368 tick=3680 scene=OverworldScene map=vermilion_gym pos=6,6
-f0369 tick=3690 scene=OverworldScene map=vermilion_gym pos=6,6
-f0370 tick=3700 scene=OverworldScene map=vermilion_gym pos=6,5
-f0371 tick=3710 scene=OverworldScene map=vermilion_gym pos=6,5
-f0372 tick=3720 scene=OverworldScene map=vermilion_gym pos=6,4
-f0373 tick=3730 scene=OverworldScene map=vermilion_gym pos=6,3
-f0374 tick=3740 scene=OverworldScene map=vermilion_gym pos=6,3
-f0375 tick=3750 scene=DialogueScene map=vermilion_gym pos=6,2
-f0376 tick=3760 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0377 tick=3770 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0378 tick=3780 scene=BattleScene map=vermilion_gym pos=6,2 phase=fight
-f0379 tick=3790 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0380 tick=3800 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0381 tick=3810 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
-f0382 tick=3820 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0383 tick=3830 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0384 tick=3840 scene=BattleScene map=vermilion_gym pos=6,2 phase=fight
-f0385 tick=3850 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
-f0386 tick=3860 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0387 tick=3870 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0388 tick=3880 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0389 tick=3890 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0390 tick=3900 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0391 tick=3910 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0392 tick=3920 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0393 tick=3930 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
-f0394 tick=3940 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0395 tick=3950 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
-f0396 tick=3960 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0397 tick=3970 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
+f0363 tick=3630 scene=OverworldScene map=ss_anne pos=6,8
+f0364 tick=3640 scene=OverworldScene map=ss_anne pos=6,7
+f0365 tick=3650 scene=OverworldScene map=ss_anne pos=6,6
+f0366 tick=3660 scene=OverworldScene map=ss_anne pos=6,6
+f0367 tick=3670 scene=OverworldScene map=ss_anne pos=6,5
+f0368 tick=3680 scene=OverworldScene map=ss_anne pos=6,5
+f0369 tick=3690 scene=OverworldScene map=ss_anne pos=6,4
+f0370 tick=3700 scene=OverworldScene map=ss_anne pos=6,4
+f0371 tick=3710 scene=OverworldScene map=ss_anne pos=6,3
+f0372 tick=3720 scene=OverworldScene map=ss_anne pos=6,2
+f0373 tick=3730 scene=OverworldScene map=ss_anne pos=6,2
+f0374 tick=3740 scene=OverworldScene map=ss_anne pos=6,2
+f0375 tick=3750 scene=OverworldScene map=ss_anne pos=6,3
+f0376 tick=3760 scene=OverworldScene map=ss_anne pos=6,3
+f0377 tick=3770 scene=OverworldScene map=ss_anne pos=6,4
+f0378 tick=3780 scene=OverworldScene map=ss_anne pos=6,4
+f0379 tick=3790 scene=OverworldScene map=ss_anne pos=6,5
+f0380 tick=3800 scene=OverworldScene map=ss_anne pos=6,6
+f0381 tick=3810 scene=OverworldScene map=ss_anne pos=6,6
+f0382 tick=3820 scene=OverworldScene map=ss_anne pos=6,7
+f0383 tick=3830 scene=OverworldScene map=ss_anne pos=6,7
+f0384 tick=3840 scene=OverworldScene map=ss_anne pos=6,8
+f0385 tick=3850 scene=OverworldScene map=vermilion_city pos=22,5
+f0386 tick=3860 scene=OverworldScene map=vermilion_city pos=11,8
+f0387 tick=3870 scene=OverworldScene map=vermilion_gym pos=6,8
+f0388 tick=3880 scene=OverworldScene map=vermilion_gym pos=6,8
+f0389 tick=3890 scene=OverworldScene map=vermilion_gym pos=6,7
+f0390 tick=3900 scene=OverworldScene map=vermilion_gym pos=6,7
+f0391 tick=3910 scene=OverworldScene map=vermilion_gym pos=6,6
+f0392 tick=3920 scene=OverworldScene map=vermilion_gym pos=6,5
+f0393 tick=3930 scene=OverworldScene map=vermilion_gym pos=6,5
+f0394 tick=3940 scene=OverworldScene map=vermilion_gym pos=6,4
+f0395 tick=3950 scene=OverworldScene map=vermilion_gym pos=6,4
+f0396 tick=3960 scene=OverworldScene map=vermilion_gym pos=6,3
+f0397 tick=3970 scene=OverworldScene map=vermilion_gym pos=6,3
 f0398 tick=3980 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0399 tick=3990 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
+f0399 tick=3990 scene=BattleScene map=vermilion_gym pos=6,2 phase=fight
 f0400 tick=4000 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0401 tick=4010 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
+f0401 tick=4010 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
 f0402 tick=4020 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0403 tick=4030 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
+f0403 tick=4030 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
 f0404 tick=4040 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0405 tick=4050 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
-f0406 tick=4060 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0407 tick=4070 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
+f0405 tick=4050 scene=BattleScene map=vermilion_gym pos=6,2 phase=fight
+f0406 tick=4060 scene=BattleScene map=vermilion_gym pos=6,2 phase=menu
+f0407 tick=4070 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
 f0408 tick=4080 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
 f0409 tick=4090 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
 f0410 tick=4100 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
-f0411 tick=4110 scene=OverworldScene map=vermilion_city pos=23,9
-f0412 tick=4120 scene=OverworldScene map=vermilion_city pos=23,9
-DONE ticks=4124 frames=412 badges=['boulder', 'cascade', 'thunder'] caught=2
+f0411 tick=4110 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0412 tick=4120 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0413 tick=4130 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0414 tick=4140 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0415 tick=4150 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0416 tick=4160 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0417 tick=4170 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0418 tick=4180 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0419 tick=4190 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0420 tick=4200 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0421 tick=4210 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0422 tick=4220 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0423 tick=4230 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0424 tick=4240 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0425 tick=4250 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0426 tick=4260 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0427 tick=4270 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0428 tick=4280 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0429 tick=4290 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0430 tick=4300 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0431 tick=4310 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0432 tick=4320 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0433 tick=4330 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0434 tick=4340 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0435 tick=4350 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0436 tick=4360 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0437 tick=4370 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0438 tick=4380 scene=BattleScene map=vermilion_gym pos=6,2 phase=msg
+f0439 tick=4390 scene=OverworldScene map=vermilion_city pos=23,9
+f0440 tick=4400 scene=OverworldScene map=vermilion_city pos=23,9
+f0441 tick=4410 scene=OverworldScene map=route11 pos=0,9
+f0442 tick=4420 scene=OverworldScene map=route11 pos=0,9
+f0443 tick=4430 scene=OverworldScene map=route11 pos=1,9
+f0444 tick=4440 scene=OverworldScene map=route11 pos=2,9
+f0445 tick=4450 scene=OverworldScene map=route11 pos=2,9
+f0446 tick=4460 scene=OverworldScene map=route11 pos=3,9
+f0447 tick=4470 scene=OverworldScene map=route11 pos=3,9
+f0448 tick=4480 scene=OverworldScene map=route11 pos=4,9
+f0449 tick=4490 scene=OverworldScene map=route11 pos=4,9
+f0450 tick=4500 scene=OverworldScene map=route11 pos=5,9
+f0451 tick=4510 scene=OverworldScene map=route11 pos=6,9
+f0452 tick=4520 scene=OverworldScene map=route11 pos=6,9
+f0453 tick=4530 scene=OverworldScene map=route11 pos=7,9
+f0454 tick=4540 scene=OverworldScene map=route11 pos=7,9
+f0455 tick=4550 scene=OverworldScene map=route11 pos=8,9
+f0456 tick=4560 scene=OverworldScene map=route11 pos=9,9
+f0457 tick=4570 scene=OverworldScene map=route11 pos=9,9
+f0458 tick=4580 scene=OverworldScene map=route11 pos=10,9
+f0459 tick=4590 scene=OverworldScene map=route11 pos=10,9
+f0460 tick=4600 scene=OverworldScene map=route11 pos=11,9
+f0461 tick=4610 scene=OverworldScene map=route11 pos=11,9
+f0462 tick=4620 scene=OverworldScene map=route12 pos=0,9
+f0463 tick=4630 scene=OverworldScene map=route12 pos=1,9
+f0464 tick=4640 scene=OverworldScene map=route12 pos=1,9
+f0465 tick=4650 scene=OverworldScene map=route12 pos=2,9
+f0466 tick=4660 scene=OverworldScene map=route12 pos=2,9
+f0467 tick=4670 scene=OverworldScene map=route12 pos=3,9
+f0468 tick=4680 scene=OverworldScene map=route12 pos=4,9
+f0469 tick=4690 scene=OverworldScene map=route12 pos=4,9
+f0470 tick=4700 scene=OverworldScene map=route12 pos=5,9
+f0471 tick=4710 scene=OverworldScene map=route12 pos=5,9
+f0472 tick=4720 scene=OverworldScene map=route12 pos=5,10
+f0473 tick=4730 scene=OverworldScene map=route12 pos=5,10
+f0474 tick=4740 scene=OverworldScene map=route12 pos=5,11
+f0475 tick=4750 scene=OverworldScene map=route12 pos=5,12
+f0476 tick=4760 scene=OverworldScene map=route12 pos=5,12
+f0477 tick=4770 scene=OverworldScene map=route12 pos=5,13
+f0478 tick=4780 scene=OverworldScene map=route12 pos=5,13
+f0479 tick=4790 scene=OverworldScene map=route12 pos=5,14
+f0480 tick=4800 scene=OverworldScene map=route12 pos=5,15
+f0481 tick=4810 scene=OverworldScene map=route12 pos=5,15
+f0482 tick=4820 scene=OverworldScene map=route12 pos=5,16
+f0483 tick=4830 scene=OverworldScene map=route12 pos=5,16
+f0484 tick=4840 scene=OverworldScene map=route12 pos=5,17
+f0485 tick=4850 scene=OverworldScene map=route12 pos=5,17
+f0486 tick=4860 scene=OverworldScene map=route12 pos=5,18
+f0487 tick=4870 scene=OverworldScene map=route12 pos=5,19
+f0488 tick=4880 scene=OverworldScene map=route12 pos=5,19
+f0489 tick=4890 scene=OverworldScene map=lavender_town pos=11,0
+f0490 tick=4900 scene=OverworldScene map=lavender_town pos=11,0
+f0491 tick=4910 scene=OverworldScene map=lavender_town pos=11,1
+f0492 tick=4920 scene=OverworldScene map=lavender_town pos=11,1
+f0493 tick=4930 scene=OverworldScene map=lavender_town pos=11,2
+f0494 tick=4940 scene=OverworldScene map=lavender_town pos=10,2
+f0495 tick=4950 scene=OverworldScene map=lavender_town pos=10,2
+f0496 tick=4960 scene=OverworldScene map=lavender_town pos=9,2
+f0497 tick=4970 scene=OverworldScene map=lavender_town pos=9,2
+f0498 tick=4980 scene=OverworldScene map=lavender_town pos=8,2
+f0499 tick=4990 scene=OverworldScene map=lavender_town pos=8,2
+f0500 tick=5000 scene=OverworldScene map=lavender_town pos=8,3
+f0501 tick=5010 scene=OverworldScene map=lavender_town pos=8,4
+f0502 tick=5020 scene=OverworldScene map=lavender_town pos=8,4
+f0503 tick=5030 scene=OverworldScene map=lavender_town pos=8,5
+f0504 tick=5040 scene=OverworldScene map=lavender_town pos=8,5
+f0505 tick=5050 scene=OverworldScene map=lavender_town pos=8,6
+f0506 tick=5060 scene=OverworldScene map=lavender_town pos=8,7
+f0507 tick=5070 scene=OverworldScene map=lavender_town pos=8,7
+f0508 tick=5080 scene=OverworldScene map=lavender_town pos=8,8
+f0509 tick=5090 scene=OverworldScene map=lavender_town pos=8,8
+f0510 tick=5100 scene=OverworldScene map=lavender_town pos=8,9
+f0511 tick=5110 scene=OverworldScene map=lavender_town pos=8,9
+f0512 tick=5120 scene=OverworldScene map=lavender_town pos=9,9
+f0513 tick=5130 scene=OverworldScene map=lavender_town pos=10,9
+f0514 tick=5140 scene=OverworldScene map=lavender_town pos=10,9
+f0515 tick=5150 scene=OverworldScene map=lavender_town pos=11,9
+f0516 tick=5160 scene=OverworldScene map=lavender_town pos=11,9
+f0517 tick=5170 scene=OverworldScene map=lavender_town pos=11,8
+f0518 tick=5180 scene=OverworldScene map=pokemon_tower pos=4,16
+f0519 tick=5190 scene=OverworldScene map=pokemon_tower pos=4,16
+f0520 tick=5200 scene=OverworldScene map=pokemon_tower pos=4,15
+f0521 tick=5210 scene=OverworldScene map=pokemon_tower pos=4,15
+f0522 tick=5220 scene=OverworldScene map=pokemon_tower pos=4,14
+f0523 tick=5230 scene=OverworldScene map=pokemon_tower pos=4,14
+f0524 tick=5240 scene=OverworldScene map=pokemon_tower pos=4,13
+f0525 tick=5250 scene=OverworldScene map=pokemon_tower pos=4,12
+f0526 tick=5260 scene=OverworldScene map=pokemon_tower pos=4,12
+f0527 tick=5270 scene=OverworldScene map=pokemon_tower pos=4,11
+f0528 tick=5280 scene=OverworldScene map=pokemon_tower pos=4,11
+f0529 tick=5290 scene=OverworldScene map=pokemon_tower pos=4,10
+f0530 tick=5300 scene=OverworldScene map=pokemon_tower pos=4,9
+f0531 tick=5310 scene=OverworldScene map=pokemon_tower pos=4,9
+f0532 tick=5320 scene=OverworldScene map=pokemon_tower pos=4,8
+f0533 tick=5330 scene=OverworldScene map=pokemon_tower pos=4,8
+f0534 tick=5340 scene=OverworldScene map=pokemon_tower pos=4,7
+f0535 tick=5350 scene=OverworldScene map=pokemon_tower pos=4,7
+f0536 tick=5360 scene=OverworldScene map=pokemon_tower pos=4,6
+f0537 tick=5370 scene=OverworldScene map=pokemon_tower pos=4,5
+f0538 tick=5380 scene=OverworldScene map=pokemon_tower pos=4,5
+f0539 tick=5390 scene=OverworldScene map=pokemon_tower pos=4,4
+f0540 tick=5400 scene=OverworldScene map=pokemon_tower pos=4,4
+f0541 tick=5410 scene=OverworldScene map=pokemon_tower pos=4,3
+f0542 tick=5420 scene=OverworldScene map=pokemon_tower pos=4,2
+f0543 tick=5430 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0544 tick=5440 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0545 tick=5450 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0546 tick=5460 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0547 tick=5470 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0548 tick=5480 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0549 tick=5490 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0550 tick=5500 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0551 tick=5510 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0552 tick=5520 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0553 tick=5530 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0554 tick=5540 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0555 tick=5550 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0556 tick=5560 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0557 tick=5570 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0558 tick=5580 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0559 tick=5590 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0560 tick=5600 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0561 tick=5610 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0562 tick=5620 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0563 tick=5630 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0564 tick=5640 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0565 tick=5650 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0566 tick=5660 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0567 tick=5670 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0568 tick=5680 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0569 tick=5690 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0570 tick=5700 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0571 tick=5710 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0572 tick=5720 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0573 tick=5730 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0574 tick=5740 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0575 tick=5750 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0576 tick=5760 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0577 tick=5770 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0578 tick=5780 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0579 tick=5790 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0580 tick=5800 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0581 tick=5810 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0582 tick=5820 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0583 tick=5830 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0584 tick=5840 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0585 tick=5850 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0586 tick=5860 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0587 tick=5870 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0588 tick=5880 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0589 tick=5890 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0590 tick=5900 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0591 tick=5910 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0592 tick=5920 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0593 tick=5930 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0594 tick=5940 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0595 tick=5950 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0596 tick=5960 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0597 tick=5970 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0598 tick=5980 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0599 tick=5990 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0600 tick=6000 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0601 tick=6010 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0602 tick=6020 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0603 tick=6030 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0604 tick=6040 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0605 tick=6050 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0606 tick=6060 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0607 tick=6070 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0608 tick=6080 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0609 tick=6090 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0610 tick=6100 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0611 tick=6110 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0612 tick=6120 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0613 tick=6130 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0614 tick=6140 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0615 tick=6150 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0616 tick=6160 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0617 tick=6170 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0618 tick=6180 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0619 tick=6190 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0620 tick=6200 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0621 tick=6210 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0622 tick=6220 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0623 tick=6230 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0624 tick=6240 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0625 tick=6250 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0626 tick=6260 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0627 tick=6270 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0628 tick=6280 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0629 tick=6290 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0630 tick=6300 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0631 tick=6310 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0632 tick=6320 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0633 tick=6330 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0634 tick=6340 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0635 tick=6350 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0636 tick=6360 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0637 tick=6370 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0638 tick=6380 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0639 tick=6390 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0640 tick=6400 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0641 tick=6410 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0642 tick=6420 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0643 tick=6430 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0644 tick=6440 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0645 tick=6450 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0646 tick=6460 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0647 tick=6470 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0648 tick=6480 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0649 tick=6490 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0650 tick=6500 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0651 tick=6510 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0652 tick=6520 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0653 tick=6530 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0654 tick=6540 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0655 tick=6550 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0656 tick=6560 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0657 tick=6570 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0658 tick=6580 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0659 tick=6590 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0660 tick=6600 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0661 tick=6610 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0662 tick=6620 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0663 tick=6630 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0664 tick=6640 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0665 tick=6650 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0666 tick=6660 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0667 tick=6670 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0668 tick=6680 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0669 tick=6690 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0670 tick=6700 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0671 tick=6710 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0672 tick=6720 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0673 tick=6730 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0674 tick=6740 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0675 tick=6750 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0676 tick=6760 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0677 tick=6770 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0678 tick=6780 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0679 tick=6790 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0680 tick=6800 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0681 tick=6810 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0682 tick=6820 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0683 tick=6830 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0684 tick=6840 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0685 tick=6850 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0686 tick=6860 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0687 tick=6870 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0688 tick=6880 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0689 tick=6890 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0690 tick=6900 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0691 tick=6910 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0692 tick=6920 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0693 tick=6930 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0694 tick=6940 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0695 tick=6950 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0696 tick=6960 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0697 tick=6970 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0698 tick=6980 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0699 tick=6990 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0700 tick=7000 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0701 tick=7010 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0702 tick=7020 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0703 tick=7030 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0704 tick=7040 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0705 tick=7050 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0706 tick=7060 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0707 tick=7070 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0708 tick=7080 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0709 tick=7090 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0710 tick=7100 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0711 tick=7110 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0712 tick=7120 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0713 tick=7130 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0714 tick=7140 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0715 tick=7150 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0716 tick=7160 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0717 tick=7170 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0718 tick=7180 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0719 tick=7190 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0720 tick=7200 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0721 tick=7210 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0722 tick=7220 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0723 tick=7230 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0724 tick=7240 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0725 tick=7250 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0726 tick=7260 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0727 tick=7270 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0728 tick=7280 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0729 tick=7290 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0730 tick=7300 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0731 tick=7310 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0732 tick=7320 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0733 tick=7330 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0734 tick=7340 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0735 tick=7350 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0736 tick=7360 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0737 tick=7370 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0738 tick=7380 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0739 tick=7390 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0740 tick=7400 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0741 tick=7410 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0742 tick=7420 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0743 tick=7430 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0744 tick=7440 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0745 tick=7450 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0746 tick=7460 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0747 tick=7470 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0748 tick=7480 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0749 tick=7490 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0750 tick=7500 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0751 tick=7510 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0752 tick=7520 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0753 tick=7530 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0754 tick=7540 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0755 tick=7550 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0756 tick=7560 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0757 tick=7570 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0758 tick=7580 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0759 tick=7590 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0760 tick=7600 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0761 tick=7610 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0762 tick=7620 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0763 tick=7630 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0764 tick=7640 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0765 tick=7650 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0766 tick=7660 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0767 tick=7670 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0768 tick=7680 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0769 tick=7690 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0770 tick=7700 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0771 tick=7710 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0772 tick=7720 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0773 tick=7730 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0774 tick=7740 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0775 tick=7750 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0776 tick=7760 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0777 tick=7770 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0778 tick=7780 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0779 tick=7790 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0780 tick=7800 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0781 tick=7810 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0782 tick=7820 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0783 tick=7830 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0784 tick=7840 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0785 tick=7850 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0786 tick=7860 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0787 tick=7870 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0788 tick=7880 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0789 tick=7890 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0790 tick=7900 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0791 tick=7910 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0792 tick=7920 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0793 tick=7930 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0794 tick=7940 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0795 tick=7950 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0796 tick=7960 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0797 tick=7970 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0798 tick=7980 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0799 tick=7990 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0800 tick=8000 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0801 tick=8010 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0802 tick=8020 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0803 tick=8030 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0804 tick=8040 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0805 tick=8050 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0806 tick=8060 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0807 tick=8070 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0808 tick=8080 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0809 tick=8090 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0810 tick=8100 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0811 tick=8110 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0812 tick=8120 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0813 tick=8130 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0814 tick=8140 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0815 tick=8150 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0816 tick=8160 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0817 tick=8170 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0818 tick=8180 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0819 tick=8190 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0820 tick=8200 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0821 tick=8210 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0822 tick=8220 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0823 tick=8230 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0824 tick=8240 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0825 tick=8250 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0826 tick=8260 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0827 tick=8270 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0828 tick=8280 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0829 tick=8290 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0830 tick=8300 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0831 tick=8310 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0832 tick=8320 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0833 tick=8330 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0834 tick=8340 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0835 tick=8350 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0836 tick=8360 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0837 tick=8370 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0838 tick=8380 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0839 tick=8390 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0840 tick=8400 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0841 tick=8410 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0842 tick=8420 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0843 tick=8430 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0844 tick=8440 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0845 tick=8450 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0846 tick=8460 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0847 tick=8470 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0848 tick=8480 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0849 tick=8490 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0850 tick=8500 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0851 tick=8510 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0852 tick=8520 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0853 tick=8530 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0854 tick=8540 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0855 tick=8550 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0856 tick=8560 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0857 tick=8570 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0858 tick=8580 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0859 tick=8590 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0860 tick=8600 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0861 tick=8610 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0862 tick=8620 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0863 tick=8630 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0864 tick=8640 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0865 tick=8650 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0866 tick=8660 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0867 tick=8670 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0868 tick=8680 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0869 tick=8690 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0870 tick=8700 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0871 tick=8710 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0872 tick=8720 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0873 tick=8730 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0874 tick=8740 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0875 tick=8750 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0876 tick=8760 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0877 tick=8770 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0878 tick=8780 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0879 tick=8790 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0880 tick=8800 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0881 tick=8810 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0882 tick=8820 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0883 tick=8830 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0884 tick=8840 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0885 tick=8850 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0886 tick=8860 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0887 tick=8870 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0888 tick=8880 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0889 tick=8890 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0890 tick=8900 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0891 tick=8910 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0892 tick=8920 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0893 tick=8930 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0894 tick=8940 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0895 tick=8950 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0896 tick=8960 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0897 tick=8970 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0898 tick=8980 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0899 tick=8990 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0900 tick=9000 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0901 tick=9010 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0902 tick=9020 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0903 tick=9030 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0904 tick=9040 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0905 tick=9050 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0906 tick=9060 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0907 tick=9070 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0908 tick=9080 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0909 tick=9090 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0910 tick=9100 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0911 tick=9110 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0912 tick=9120 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0913 tick=9130 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0914 tick=9140 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0915 tick=9150 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0916 tick=9160 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0917 tick=9170 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0918 tick=9180 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0919 tick=9190 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0920 tick=9200 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0921 tick=9210 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0922 tick=9220 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0923 tick=9230 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0924 tick=9240 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0925 tick=9250 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0926 tick=9260 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0927 tick=9270 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0928 tick=9280 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0929 tick=9290 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0930 tick=9300 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0931 tick=9310 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0932 tick=9320 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0933 tick=9330 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0934 tick=9340 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0935 tick=9350 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0936 tick=9360 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0937 tick=9370 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0938 tick=9380 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0939 tick=9390 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0940 tick=9400 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0941 tick=9410 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0942 tick=9420 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0943 tick=9430 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0944 tick=9440 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0945 tick=9450 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0946 tick=9460 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0947 tick=9470 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0948 tick=9480 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0949 tick=9490 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0950 tick=9500 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0951 tick=9510 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0952 tick=9520 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0953 tick=9530 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0954 tick=9540 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0955 tick=9550 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0956 tick=9560 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0957 tick=9570 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0958 tick=9580 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0959 tick=9590 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0960 tick=9600 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0961 tick=9610 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0962 tick=9620 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0963 tick=9630 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0964 tick=9640 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0965 tick=9650 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0966 tick=9660 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0967 tick=9670 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0968 tick=9680 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0969 tick=9690 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0970 tick=9700 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0971 tick=9710 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0972 tick=9720 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0973 tick=9730 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0974 tick=9740 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0975 tick=9750 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0976 tick=9760 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0977 tick=9770 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0978 tick=9780 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0979 tick=9790 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0980 tick=9800 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0981 tick=9810 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0982 tick=9820 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0983 tick=9830 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0984 tick=9840 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0985 tick=9850 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0986 tick=9860 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0987 tick=9870 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0988 tick=9880 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0989 tick=9890 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0990 tick=9900 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0991 tick=9910 scene=BattleScene map=pokemon_tower pos=4,2 phase=fight
+f0992 tick=9920 scene=BattleScene map=pokemon_tower pos=4,2 phase=menu
+f0993 tick=9930 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0994 tick=9940 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0995 tick=9950 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0996 tick=9960 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f0997 tick=9970 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0998 tick=9980 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f0999 tick=9990 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1000 tick=10000 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1001 tick=10010 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1002 tick=10020 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1003 tick=10030 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1004 tick=10040 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1005 tick=10050 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1006 tick=10060 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1007 tick=10070 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1008 tick=10080 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1009 tick=10090 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1010 tick=10100 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1011 tick=10110 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1012 tick=10120 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1013 tick=10130 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1014 tick=10140 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1015 tick=10150 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1016 tick=10160 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1017 tick=10170 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1018 tick=10180 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1019 tick=10190 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1020 tick=10200 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1021 tick=10210 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1022 tick=10220 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1023 tick=10230 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1024 tick=10240 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1025 tick=10250 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1026 tick=10260 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1027 tick=10270 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1028 tick=10280 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1029 tick=10290 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1030 tick=10300 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1031 tick=10310 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1032 tick=10320 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1033 tick=10330 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1034 tick=10340 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1035 tick=10350 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1036 tick=10360 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1037 tick=10370 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1038 tick=10380 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1039 tick=10390 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1040 tick=10400 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1041 tick=10410 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1042 tick=10420 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1043 tick=10430 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1044 tick=10440 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1045 tick=10450 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1046 tick=10460 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1047 tick=10470 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1048 tick=10480 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1049 tick=10490 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1050 tick=10500 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1051 tick=10510 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1052 tick=10520 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1053 tick=10530 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1054 tick=10540 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1055 tick=10550 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1056 tick=10560 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1057 tick=10570 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1058 tick=10580 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1059 tick=10590 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1060 tick=10600 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1061 tick=10610 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1062 tick=10620 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1063 tick=10630 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1064 tick=10640 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1065 tick=10650 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1066 tick=10660 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1067 tick=10670 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1068 tick=10680 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1069 tick=10690 scene=BattleScene map=pokemon_tower pos=4,2 phase=pokemon
+f1070 tick=10700 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1071 tick=10710 scene=BattleScene map=pokemon_tower pos=4,2 phase=msg
+f1072 tick=10720 scene=DialogueScene map=pokemon_tower pos=4,2
+f1073 tick=10730 scene=OverworldScene map=pokemon_tower pos=4,2
+f1074 tick=10740 scene=OverworldScene map=pokemon_tower pos=4,2
+f1075 tick=10750 scene=OverworldScene map=pokemon_tower pos=4,3
+f1076 tick=10760 scene=OverworldScene map=pokemon_tower pos=4,4
+f1077 tick=10770 scene=OverworldScene map=pokemon_tower pos=4,4
+f1078 tick=10780 scene=OverworldScene map=pokemon_tower pos=4,5
+f1079 tick=10790 scene=OverworldScene map=pokemon_tower pos=4,5
+f1080 tick=10800 scene=OverworldScene map=pokemon_tower pos=4,6
+f1081 tick=10810 scene=OverworldScene map=pokemon_tower pos=4,7
+f1082 tick=10820 scene=OverworldScene map=pokemon_tower pos=4,7
+f1083 tick=10830 scene=OverworldScene map=pokemon_tower pos=4,8
+f1084 tick=10840 scene=OverworldScene map=pokemon_tower pos=4,8
+f1085 tick=10850 scene=OverworldScene map=pokemon_tower pos=4,9
+f1086 tick=10860 scene=OverworldScene map=pokemon_tower pos=4,10
+f1087 tick=10870 scene=OverworldScene map=pokemon_tower pos=4,10
+f1088 tick=10880 scene=OverworldScene map=pokemon_tower pos=4,11
+f1089 tick=10890 scene=OverworldScene map=pokemon_tower pos=4,11
+f1090 tick=10900 scene=OverworldScene map=pokemon_tower pos=4,12
+f1091 tick=10910 scene=OverworldScene map=pokemon_tower pos=4,12
+f1092 tick=10920 scene=OverworldScene map=pokemon_tower pos=4,13
+f1093 tick=10930 scene=OverworldScene map=pokemon_tower pos=4,14
+f1094 tick=10940 scene=OverworldScene map=pokemon_tower pos=4,14
+f1095 tick=10950 scene=OverworldScene map=pokemon_tower pos=4,15
+f1096 tick=10960 scene=OverworldScene map=pokemon_tower pos=4,15
+f1097 tick=10970 scene=OverworldScene map=pokemon_tower pos=4,16
+f1098 tick=10980 scene=OverworldScene map=lavender_town pos=11,8
+DONE ticks=10980 frames=1098 badges=['boulder', 'cascade', 'thunder'] caught=2

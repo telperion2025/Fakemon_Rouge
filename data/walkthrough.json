@@ -105,11 +105,11 @@
   {
    "id": "route12_lavender_tower",
    "name": "Route 12 / Lavender Town / Pokemon Tower",
-   "status": "planned",
-   "maps": [],
-   "flags": [],
-   "items": [],
-   "trainers": [],
+   "status": "implemented",
+   "maps": ["route12", "lavender_town", "lavender_center", "lavender_mart", "lavender_house", "lavender_house2", "pokemon_tower"],
+   "flags": ["r12a_done", "r12b_done", "tca_done", "tcb_done", "tcc_done", "rival4_done"],
+   "items": ["super_potion", "hyper_potion", "elixer", "rare_candy"],
+   "trainers": ["route12_youngster", "route12_fisher", "tower_channeler_a", "tower_channeler_b", "tower_channeler_c", "rival4"],
    "badge": null
   },
   {
