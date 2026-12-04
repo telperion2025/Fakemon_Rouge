@@ -330,6 +330,49 @@ def test_full_playthrough(game):
     assert g.state.map_id == 'cerulean_city', g.state.map_id
     assert (g.state.x, g.state.y) == (23, 9), (g.state.x, g.state.y)
 
+    # Backtrack: Cerulean -> Route 9 -> Rock Tunnel -> Route 10 -> Lavender
+    walk(g, 'right', 1)          # (23,9) -> route9 (0,4)
+    assert g.state.map_id == 'route9', g.state.map_id
+    assert (g.state.x, g.state.y) == (0, 4), (g.state.x, g.state.y)
+    walk(g, 'right', 18)         # -> (18,4) warp -> rock_tunnel (17,5)
+    assert g.state.map_id == 'rock_tunnel', g.state.map_id
+    assert (g.state.x, g.state.y) == (17, 5), (g.state.x, g.state.y)
+    g.scenes.top().encounters.on_step = lambda zone: None   # no wild battles on the scripted corridor
+    walk(g, 'left', 16)          # -> (1,5) warp -> route10 (5,16)
+    assert g.state.map_id == 'route10', g.state.map_id
+    assert (g.state.x, g.state.y) == (5, 16), (g.state.x, g.state.y)
+    walk(g, 'up', 16)            # -> (5,0)
+    walk(g, 'up', 1)             # north seam -> lavender_town (11,19)
+    assert g.state.map_id == 'lavender_town', g.state.map_id
+    assert (g.state.x, g.state.y) == (11, 19), (g.state.x, g.state.y)
+
+    # Lavender east seam into Route 8, then east seam into Celadon City
+    walk(g, 'up', 10)            # (11,19) -> (11,9)
+    walk(g, 'right', 12)         # -> (23,9)
+    walk(g, 'right', 1)          # east seam -> route8 (0,9)
+    assert g.state.map_id == 'route8', g.state.map_id
+    assert (g.state.x, g.state.y) == (0, 9), (g.state.x, g.state.y)
+    walk(g, 'right', 11)         # -> (11,9)
+    walk(g, 'right', 1)          # east seam -> celadon_city (0,9)
+    assert g.state.map_id == 'celadon_city', g.state.map_id
+    assert (g.state.x, g.state.y) == (0, 9), (g.state.x, g.state.y)
+
+    # Celadon Gym: Erika -> Rainbow Badge + TM19
+    set_level(g.state.party[0], 55)
+    g.state.heal_party()
+    walk(g, 'right', 11)         # (0,9) -> (11,9)
+    walk(g, 'up', 2)             # gym door (11,7) -> celadon_gym (6,8)
+    assert g.state.map_id == 'celadon_gym', g.state.map_id
+    walk(g, 'up', 6)             # -> (6,2)
+    press(g, UP)                 # face erika at (6,1)
+    press(g, A)
+    assert drive(g), 'erika sequence completed'
+    assert 'rainbow' in g.state.badges, g.state.badges
+    assert g.state.flags.get('erika_defeated')
+    assert g.state.has_item('tm19')
+    walk(g, 'down', 7)           # exit warp (6,9) -> celadon_city (11,8)
+    assert g.state.map_id == 'celadon_city', g.state.map_id
+
     print('PLAYTHROUGH OK: starter=%s badges=%s caught=%d flags=%d' % (
         g.state.party[0].name, g.state.badges, len(g.state.pokedex_caught), len(g.state.flags)))
 

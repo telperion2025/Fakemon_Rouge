@@ -251,6 +251,21 @@ TRAINERS = {
  'rt_youngster': {'name':'YOUNGSTER','cls':'Youngster','sprite':'youngster','ai':'basic','prize':900,
    'party':[mon(81,29,['Thunder Shock','Screech']), mon(25,30,['Thunder Shock','Quick Attack','Thunder Wave'])],
    'intro':'PIKACHU lit my way through!','win':'Shocking loss!','lose':'Zap! You win!'},
+ 'route8_lass': {'name':'LASS','cls':'Lass','sprite':'lass','ai':'basic','prize':900,
+   'party':[mon(43,30,['Absorb','Poison Sting']), mon(16,30,['Gust','Sand-Attack'])],
+   'intro':'CELADON CITY is just east!','win':"I'll train more!",'lose':"You're strong!"},
+ 'route8_youngster': {'name':'YOUNGSTER','cls':'Youngster','sprite':'youngster','ai':'basic','prize':930,
+   'party':[mon(21,30,['Peck','Sand-Attack']), mon(23,31,['Wrap','Poison Sting'])],
+   'intro':'ROUTE 8 birds are the best!','win':'Clipped!','lose':'You win!'},
+ 'celadon_gym_trainer_a': {'name':'LASS','cls':'Lass','sprite':'lass','ai':'basic','prize':720,
+   'party':[mon(43,24,['Absorb','Poison Sting']), mon(44,25,['Vine Whip','Poison Powder'])],
+   'intro':'The LEADER keeps a beautiful garden!','win':'Wilted...','lose':'Blooming victory!'},
+ 'celadon_gym_trainer_b': {'name':'BEAUTY','cls':'Beauty','sprite':'girl_twin','ai':'basic','prize':780,
+   'party':[mon(45,26,['Mega Drain','Petal Dance']), mon(114,27,['Absorb','Sleep Powder'])],
+   'intro':'My FAKEMON smell lovely!','win':'Wilting...','lose':'A perfect bloom!'},
+ 'erika': {'name':'ERIKA','cls':'Gym Leader','sprite':'gym_leader_erika','ai':'elite','prize':2900,'gym':'celadon','badge':'rainbow',
+   'party':[mon(70,29,['Mega Drain','Poison Powder','Stun Spore']), mon(44,24,['Vine Whip','Growth']), mon(45,29,['Petal Dance','Mega Drain'])],
+   'intro':'ERIKA: Welcome to CELADON GYM! Grass-type FAKEMON bloom under my care!','win':'Oh! You are remarkably strong!','lose':'You earned the RAINBOW BADGE!'},
 }
 W('trainers.json', TRAINERS)
 

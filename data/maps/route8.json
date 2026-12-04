@@ -1,0 +1,191 @@
+{
+ "id": "route8",
+ "name": "ROUTE 8",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 12,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttt",
+   "t....G.....t",
+   "tG......G..t",
+   "t..G..G....t",
+   "t.......f.Gt",
+   "t.G..f.....t",
+   "t........G.t",
+   "tG..G.....Gt",
+   "t.n....G.n.t",
+   "pppppppppppp",
+   "pppppppppppp",
+   "tttttttttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [],
+ "npcs": [
+  {
+   "id": "r8a",
+   "sprite": "lass",
+   "x": 3,
+   "y": 4,
+   "dir": "S",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route8_lass",
+   "flag": "r8a_done",
+   "dialog": "route8_lass"
+  },
+  {
+   "id": "r8b",
+   "sprite": "youngster",
+   "x": 8,
+   "y": 5,
+   "dir": "N",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route8_youngster",
+   "flag": "r8b_done",
+   "dialog": "route8_youngster"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 43,
+     "level": 29,
+     "weight": 20
+    },
+    {
+     "species": 102,
+     "level": 29,
+     "weight": 20
+    },
+    {
+     "species": 16,
+     "level": 29,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 29,
+     "weight": 10
+    },
+    {
+     "species": 114,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 43,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 102,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 16,
+     "level": 30,
+     "weight": 5
+    },
+    {
+     "species": 114,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 21,
+     "level": 31,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 10,
+   "y": 1,
+   "item": "ether",
+   "count": 1,
+   "flag": "r8_h_ether"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_west",
+   "x": 2,
+   "y": 8,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 8 - LAVENDER TOWN west"
+    ]
+   ]
+  },
+  {
+   "id": "sign_east",
+   "x": 9,
+   "y": 8,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 8 - CELADON CITY east!"
+    ]
+   ]
+  }
+ ]
+}

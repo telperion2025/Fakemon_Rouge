@@ -1,0 +1,173 @@
+{
+ "id": "celadon_gym",
+ "name": "CELADON GYM",
+ "tileset": "interior",
+ "width": 14,
+ "height": 10,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs",
+  "k": "overworld:pokeball"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWWWWWW",
+   "WL,,,,,,,,,,LW",
+   "W,cccccccccc,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "WWWWWWccWWWWWW"
+  ],
+  "objects": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".k............",
+   ".............."
+  ],
+  "overlay": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ]
+ },
+ "warps": [
+  {
+   "x": 6,
+   "y": 9,
+   "to": "celadon_city",
+   "x2": 11,
+   "y2": 8,
+   "dir": "N"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "to": "celadon_city",
+   "x2": 12,
+   "y2": 8,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "cgym_a",
+   "sprite": "lass",
+   "x": 2,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "celadon_gym_trainer_a",
+   "flag": "cgym_a_done",
+   "dialog": "celadon_gym_trainer_a"
+  },
+  {
+   "id": "cgym_b",
+   "sprite": "girl_twin",
+   "x": 11,
+   "y": 5,
+   "dir": "W",
+   "type": "sight",
+   "sight": 3,
+   "battle": "celadon_gym_trainer_b",
+   "flag": "cgym_b_done",
+   "dialog": "celadon_gym_trainer_b"
+  },
+  {
+   "id": "erika",
+   "sprite": "gym_leader_erika",
+   "x": 6,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "erika",
+   "flag": "erika_done",
+   "script": [
+    [
+     "text",
+     "ERIKA: Welcome to CELADON GYM! Grass-type FAKEMON bloom under my care!"
+    ],
+    [
+     "battle",
+     "erika",
+     "erika_defeated"
+    ],
+    [
+     "give_badge",
+     "rainbow"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "give_item",
+     "tm19",
+     1
+    ],
+    [
+     "set_flag",
+     "erika_defeated"
+    ],
+    [
+     "text",
+     "ERIKA: Take TM19! You earned the RAINBOW BADGE!"
+    ]
+   ]
+  },
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 10,
+   "y": 8,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "GYM GUIDE: Grass is weak to FIRE, ICE, and POISON! WATER resists it!"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "x": 1,
+   "y": 8,
+   "item": "tm19",
+   "count": 1,
+   "flag": "gym_tm19",
+   "cond_flag": "erika_defeated"
+  }
+ ],
+ "events": []
+}

@@ -1161,5 +1161,156 @@
   "intro": "PIKACHU lit my way through!",
   "win": "Shocking loss!",
   "lose": "Zap! You win!"
+ },
+ "route8_lass": {
+  "name": "LASS",
+  "cls": "Lass",
+  "sprite": "lass",
+  "ai": "basic",
+  "prize": 900,
+  "party": [
+   {
+    "species": 43,
+    "level": 30,
+    "moves": [
+     "Absorb",
+     "Poison Sting"
+    ]
+   },
+   {
+    "species": 16,
+    "level": 30,
+    "moves": [
+     "Gust",
+     "Sand-Attack"
+    ]
+   }
+  ],
+  "intro": "CELADON CITY is just east!",
+  "win": "I'll train more!",
+  "lose": "You're strong!"
+ },
+ "route8_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 930,
+  "party": [
+   {
+    "species": 21,
+    "level": 30,
+    "moves": [
+     "Peck",
+     "Sand-Attack"
+    ]
+   },
+   {
+    "species": 23,
+    "level": 31,
+    "moves": [
+     "Wrap",
+     "Poison Sting"
+    ]
+   }
+  ],
+  "intro": "ROUTE 8 birds are the best!",
+  "win": "Clipped!",
+  "lose": "You win!"
+ },
+ "celadon_gym_trainer_a": {
+  "name": "LASS",
+  "cls": "Lass",
+  "sprite": "lass",
+  "ai": "basic",
+  "prize": 720,
+  "party": [
+   {
+    "species": 43,
+    "level": 24,
+    "moves": [
+     "Absorb",
+     "Poison Sting"
+    ]
+   },
+   {
+    "species": 44,
+    "level": 25,
+    "moves": [
+     "Vine Whip",
+     "Poison Powder"
+    ]
+   }
+  ],
+  "intro": "The LEADER keeps a beautiful garden!",
+  "win": "Wilted...",
+  "lose": "Blooming victory!"
+ },
+ "celadon_gym_trainer_b": {
+  "name": "BEAUTY",
+  "cls": "Beauty",
+  "sprite": "girl_twin",
+  "ai": "basic",
+  "prize": 780,
+  "party": [
+   {
+    "species": 45,
+    "level": 26,
+    "moves": [
+     "Mega Drain",
+     "Petal Dance"
+    ]
+   },
+   {
+    "species": 114,
+    "level": 27,
+    "moves": [
+     "Absorb",
+     "Sleep Powder"
+    ]
+   }
+  ],
+  "intro": "My FAKEMON smell lovely!",
+  "win": "Wilting...",
+  "lose": "A perfect bloom!"
+ },
+ "erika": {
+  "name": "ERIKA",
+  "cls": "Gym Leader",
+  "sprite": "gym_leader_erika",
+  "ai": "elite",
+  "prize": 2900,
+  "gym": "celadon",
+  "badge": "rainbow",
+  "party": [
+   {
+    "species": 70,
+    "level": 29,
+    "moves": [
+     "Mega Drain",
+     "Poison Powder",
+     "Stun Spore"
+    ]
+   },
+   {
+    "species": 44,
+    "level": 24,
+    "moves": [
+     "Vine Whip",
+     "Growth"
+    ]
+   },
+   {
+    "species": 45,
+    "level": 29,
+    "moves": [
+     "Petal Dance",
+     "Mega Drain"
+    ]
+   }
+  ],
+  "intro": "ERIKA: Welcome to CELADON GYM! Grass-type FAKEMON bloom under my care!",
+  "win": "Oh! You are remarkably strong!",
+  "lose": "You earned the RAINBOW BADGE!"
  }
 }
