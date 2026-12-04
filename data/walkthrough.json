@@ -124,12 +124,12 @@
   },
   {
    "id": "celadon",
-   "name": "Celadon City + Gym",
-   "status": "planned",
-   "maps": [],
-   "flags": [],
-   "items": [],
-   "trainers": [],
+   "name": "Route 8 / Celadon City + Gym",
+   "status": "implemented",
+   "maps": ["route8", "celadon_city", "celadon_mart", "celadon_center", "celadon_house", "celadon_house2", "celadon_gym"],
+   "flags": ["r8a_done", "r8b_done", "cgym_a_done", "cgym_b_done", "erika_defeated"],
+   "items": ["tm19", "ether", "pp_up"],
+   "trainers": ["route8_lass", "route8_youngster", "celadon_gym_trainer_a", "celadon_gym_trainer_b", "erika"],
    "badge": "rainbow"
   },
   {

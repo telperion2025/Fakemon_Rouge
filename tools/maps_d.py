@@ -50,6 +50,7 @@ def build():
     border(g, 't')
     g.hline(11, 12, 0, 'p')    # north -> Route 12
     g.hline(11, 12, 19, 'p')   # south -> Route 10
+    g.vline(23, 9, 10, 'p')    # east -> Route 8
     g.vline(11, 0, 19, 'p'); g.vline(12, 0, 19, 'p')
     g.hline(3, 20, 8, 'p'); g.hline(3, 20, 16, 'p')
     for (x, y) in [(1,2),(5,2),(18,2),(22,3),(2,12),(6,13),(17,12),(21,13),(2,18),(8,18),(15,18),(22,18)]:
@@ -59,7 +60,7 @@ def build():
     g.rect(9, 3, 6, 1, 'D'); g.rect(9, 4, 6, 2, 'R'); g.rect(9, 6, 6, 1, 'H')
     g.set(10, 6, 'O'); g.set(13, 6, 'O'); g.rect(9, 7, 6, 1, 'H'); g.set(11, 7, 'd'); g.set(12, 7, 'd')
     house(g, 3, 12); house(g, 16, 12)    # houses
-    g.set(10, 10, 'n'); g.set(13, 17, 'n'); g.set(14, 10, 'n'); g.set(14, 18, 'n')   # city / north / tower / south signs
+    g.set(10, 10, 'n'); g.set(13, 17, 'n'); g.set(14, 10, 'n'); g.set(14, 18, 'n'); g.set(22, 8, 'n')   # city / north / tower / south / east signs
     write(M('lavender_town', 'LAVENDER TOWN', 'overworld', legend(OW, TOWN), g.rows(),
         warps=[
             {'x': 5, 'y': 8, 'to': 'lavender_mart', 'x2': 4, 'y2': 7, 'dir': 'S'},
@@ -84,6 +85,7 @@ def build():
             {'id': 'sign_north', 'x': 13, 'y': 17, 'trigger': 'interact', 'script': [['text', 'ROUTE 12 north']]} ,
             {'id': 'sign_tower', 'x': 14, 'y': 10, 'trigger': 'interact', 'script': [['text', 'POKEMON TOWER (north) - A memorial to fallen FAKEMON. Do not disturb the spirits!']]} ,
             {'id': 'sign_south', 'x': 14, 'y': 18, 'trigger': 'interact', 'script': [['text', 'ROUTE 10 south - through ROCK TUNNEL to ROUTE 9 and CERULEAN CITY!']]} ,
+            {'id': 'sign_east', 'x': 22, 'y': 8, 'trigger': 'interact', 'script': [['text', 'ROUTE 8 east - CELADON CITY!']]} ,
         ]))
 
     simple_interior('lavender_center', 'FAKEMON CENTER', 'lavender_town', 5, 9, [

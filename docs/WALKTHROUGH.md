@@ -141,7 +141,19 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 - [ ] ROUTE 9 corridor (bug catcher + youngster, grass, signs); west seam
       back into CERULEAN CITY (east exit) — closes the loop
 
-## 14. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
+## 14. Route 8 → Celadon City → Celadon Gym — [ ] — Auto: `test_full_playthrough` — Frames: f1250–f1559
+
+- [ ] Backtrack Cerulean → Route 9 → Rock Tunnel → Route 10 → Lavender Town
+      (trainer flags already set, no re-battles; wild encounters suppressed on
+      the scripted cave corridor)
+- [ ] Lavender east seam crosses seamlessly into ROUTE 8 (2 sightline trainers,
+      grass, signs, hidden Ether); Route 8 east seam into CELADON CITY
+- [ ] Celadon City: department store mart, center, houses (game corner), gym sign,
+      hidden PP Up
+- [ ] CELADON GYM: 2 sightline trainers (lass/beauty), then **ERIKA** →
+      **RAINBOW BADGE** + TM19; exit warp back to Celadon
+
+## 15. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
 
 - [ ] Every menu: text stays inside the 160×144 screen (regression-tested)
 - [ ] B always closes a menu; D-pad auto-repeats, A/B/START fire once per tap
@@ -156,9 +168,9 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 
 | Milestone | Test | Status |
 |-----------|------|--------|
-| Full scripted run house→Rock Tunnel/Route 9 | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
+| Full scripted run house→Celadon Gym (Rainbow Badge) | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
 | Walkthrough encoded as data | `tests/test_data_validation.py::test_walkthrough_data` (`data/walkthrough.json`) | passing |
-| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 1249 frames + log |
+| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 1559 frames + log |
 | Text always on screen | `test_review_fixes.py::test_no_text_outside_buffer` | passing |
 | No blank map cells / item balls on ground | `test_review_fixes.py::test_no_blank_map_cells` | passing |
 | Whiteout respawn at home/last center | `test_review_fixes.py::test_whiteout_respawn_at_home`, `test_heal_records_last_center` | passing |
@@ -172,9 +184,8 @@ python3 tools/capture_walkthrough.py docs/screenshots/walkthrough 10
 
 ## Known limits of this slice (see README "Playable slice")
 
-- Playable content ends at Rock Tunnel / Route 9 back in Cerulean City
-  (3 badges: Boulder, Cascade, Thunder); the remaining Kanto areas are
-  planned stubs in `data/walkthrough.json` — same JSON schema, engine already
-  supports them
+- Playable content ends at Celadon Gym (4 badges: Boulder, Cascade, Thunder,
+  Rainbow); the remaining Kanto areas are planned stubs in
+  `data/walkthrough.json` — same JSON schema, engine already supports them
 - No EXP-All, no trades, HM field use limited to Surf gating (water),
   no battle animations beyond the HP-bar flash, map-name toast is fixed 2 s
