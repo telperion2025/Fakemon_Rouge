@@ -29,8 +29,9 @@ gfx/
                         boulder, rock wall, cave hole, sign, fence, pokeball
     town        9 tiles  walls, brick, roofs, ridge, window, door, mart/pokemon
                         center/gym signs
-    interior   14 tiles  floors (wood/tile/carpet), wall, bookshelf, table,
-                        PC, TV, bed, plant, mart shelf, counter, stairs, door mat
+    interior   15 tiles  floors (wood/tile/carpet), wall, bookshelf, table,
+                        PC, TV, bed, plant, mart shelf, counter, stairs, door mat,
+                        mansion_floor (burnt ruin floor; encounter zone 'mansion')
     cave        6 tiles  floor x2, wall, rubble, water, ledge
   overworld/
     {character}.png                 sheet: rows = N/E/S/W, cols = stand/walk1/walk2

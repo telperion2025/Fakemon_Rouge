@@ -1,6 +1,7 @@
 """Maps part I: the Cinnabar Island leg of the walkthrough (GameFAQs 64175 order:
 Fuchsia -> Route 18 (sea route) -> Cinnabar Island -> Cinnabar Gym, Volcano Badge;
-Pokemon Mansion lobby included, the mansion itself is a later leg).
+the POKEMON MANSION ruin (1F/2F/top) is explored here too, with wild encounters and
+a MEWTWO slot on the top floor.
 Also flips data/walkthrough.json saffron_gym to implemented (already built and
 exercised by the playthrough in the Saffron leg) so that cinnabar/volcano (7th)
 keeps the badges_order prefix invariant.
@@ -105,11 +106,95 @@ def build():
         {'id': 'woman', 'sprite': 'lass', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',
          'script': [["text", "WOMAN: My CLEFAIRY... sorry, my FAKEMON loves the warm island air!"]]}],
         extra=lambda g: (g.rect(1, 1, 3, 2, 'E'), g.set(7, 1, 'V'), g.rect(2, 4, 6, 2, 'T')))
-    # POKEMON MANSION lobby (the ruins themselves are a later leg)
-    simple_interior('cinnabar_mansion', 'POKEMON MANSION', 'cinnabar_island', 18, 17, [
-        {'id': 'guard', 'sprite': 'guard', 'x': 4, 'y': 1, 'dir': 'S', 'type': 'static',
-         'script': [["text", "GUARD: The MANSION is a burned ruin - entry is forbidden! ...someday we may explore it!"]]}],
-        extra=lambda g: (g.set(1, 1, 'P'), g.set(8, 1, 'L')))
+    # ---------------- POKEMON MANSION (burned ruin: 1F, 2F, top floor) ----------------
+    # Floors 10x9, interior tileset; 'x' = burnt floor (interior:mansion_floor) with
+    # the 'mansion' wild-encounter zone; the top floor can spawn MEWTWO (dex 150).
+    # All floors: up-stairs 'U' at (4,1),(5,1), down-stairs 'U' at (4,8),(5,8).
+    # 1F
+    g = G(10, 9, '.')
+    border(g, 'W', 'NESW')
+    g.set(4, 8, 'm'); g.set(5, 8, 'm')          # exit -> cinnabar_island
+    g.set(4, 1, 'U'); g.set(5, 1, 'U')          # up -> mansion_f2
+    g.rect(1, 3, 2, 2, 'x'); g.rect(7, 4, 2, 2, 'x')   # burnt patches (encounters)
+    g.set(1, 1, 'B'); g.set(8, 7, 'k')          # plaque, TM44 ball
+    write(M('cinnabar_mansion', 'POKEMON MANSION 1F', 'interior', legend(INT, {'k': 'overworld:pokeball'}), g.rows(),
+        warps=[
+            {'x': 4, 'y': 8, 'to': 'cinnabar_island', 'x2': 18, 'y2': 17, 'dir': 'N'},
+            {'x': 5, 'y': 8, 'to': 'cinnabar_island', 'x2': 19, 'y2': 17, 'dir': 'N'},
+            {'x': 4, 'y': 1, 'to': 'mansion_f2', 'x2': 4, 'y2': 7, 'dir': 'N'},
+            {'x': 5, 'y': 1, 'to': 'mansion_f2', 'x2': 5, 'y2': 7, 'dir': 'N'},
+        ],
+        npcs=[
+            {'id': 'scientist', 'sprite': 'psychic', 'x': 7, 'y': 2, 'dir': 'S', 'type': 'static',
+             'script': [["text", "SCIENTIST: The MANSION burned years ago... but something still lurks on the top floor!"]]} ,
+        ],
+        items=[{'x': 8, 'y': 7, 'item': 'tm44', 'count': 1, 'flag': 'mansion_tm44'}],
+        events=[
+            {'id': 'plaque', 'x': 1, 'y': 1, 'trigger': 'interact', 'script': [['text', 'A charred plaque: POKEMON MANSION - built in the last century. Restricted area.']]} ,
+        ],
+        encounters={'mansion': {'rate': 25, 'slots': [
+            {'species': 88, 'level': 33, 'weight': 20}, {'species': 109, 'level': 33, 'weight': 20},
+            {'species': 19, 'level': 33, 'weight': 10}, {'species': 88, 'level': 34, 'weight': 10},
+            {'species': 109, 'level': 34, 'weight': 10}, {'species': 89, 'level': 35, 'weight': 10},
+            {'species': 110, 'level': 36, 'weight': 5}, {'species': 126, 'level': 37, 'weight': 5},
+            {'species': 20, 'level': 34, 'weight': 5}, {'species': 132, 'level': 38, 'weight': 5}]}}))
+    # 2F
+    g = G(10, 9, '.')
+    border(g, 'W', 'NESW')
+    g.set(4, 8, 'U'); g.set(5, 8, 'U')          # down -> 1F
+    g.set(4, 1, 'U'); g.set(5, 1, 'U')          # up -> top floor
+    g.rect(1, 2, 3, 3, 'x'); g.rect(6, 2, 3, 3, 'x')
+    g.set(1, 7, 'k')                            # TM29 ball
+    write(M('mansion_f2', 'POKEMON MANSION 2F', 'interior', legend(INT, {'k': 'overworld:pokeball'}), g.rows(),
+        warps=[
+            {'x': 4, 'y': 8, 'to': 'cinnabar_mansion', 'x2': 4, 'y2': 2, 'dir': 'S'},
+            {'x': 5, 'y': 8, 'to': 'cinnabar_mansion', 'x2': 5, 'y2': 2, 'dir': 'S'},
+            {'x': 4, 'y': 1, 'to': 'mansion_f3', 'x2': 4, 'y2': 7, 'dir': 'N'},
+            {'x': 5, 'y': 1, 'to': 'mansion_f3', 'x2': 5, 'y2': 7, 'dir': 'N'},
+        ],
+        npcs=[
+            {'id': 'burglar', 'sprite': 'rocker', 'x': 2, 'y': 5, 'dir': 'E', 'type': 'static',
+             'script': [["text", "BURGLAR: This ruin is mine! Beat me and search it!"],
+                        ['battle', 'mansion_burglar', 'mansion_burglar_done'],
+                        ["text", "BURGLAR: Robbed!"]]} ,
+            {'id': 'scientist2', 'sprite': 'psychic', 'x': 7, 'y': 5, 'dir': 'W', 'type': 'static',
+             'script': [["text", "SCIENTIST: My FAKEMON experiments escaped into the mansion!"],
+                        ['battle', 'mansion_scientist', 'mansion_scientist_done'],
+                        ["text", "SCIENTIST: Fascinating!"]]} ,
+        ],
+        items=[{'x': 1, 'y': 7, 'item': 'tm29', 'count': 1, 'flag': 'mansion_tm29'}],
+        events=[],
+        encounters={'mansion': {'rate': 30, 'slots': [
+            {'species': 88, 'level': 35, 'weight': 20}, {'species': 109, 'level': 35, 'weight': 20},
+            {'species': 89, 'level': 36, 'weight': 15}, {'species': 110, 'level': 37, 'weight': 10},
+            {'species': 126, 'level': 38, 'weight': 10}, {'species': 19, 'level': 35, 'weight': 10},
+            {'species': 20, 'level': 36, 'weight': 5}, {'species': 132, 'level': 37, 'weight': 10}]}}))
+    # Top floor: the whole floor is burnt rubble (encounter zone); MEWTWO can appear
+    g = G(10, 9, '.')
+    border(g, 'W', 'NESW')
+    g.set(4, 8, 'U'); g.set(5, 8, 'U')          # down -> 2F
+    g.rect(1, 1, 8, 6, 'x')
+    g.rect(3, 3, 4, 1, 'c')                     # altar carpet
+    g.set(1, 7, 'k')                            # MAX REVIVE ball
+    write(M('mansion_f3', 'POKEMON MANSION TOP', 'interior', legend(INT, {'k': 'overworld:pokeball'}), g.rows(),
+        warps=[
+            {'x': 4, 'y': 8, 'to': 'mansion_f2', 'x2': 4, 'y2': 2, 'dir': 'S'},
+            {'x': 5, 'y': 8, 'to': 'mansion_f2', 'x2': 5, 'y2': 2, 'dir': 'S'},
+        ],
+        npcs=[
+            {'id': 'scientist3', 'sprite': 'psychic', 'x': 8, 'y': 2, 'dir': 'W', 'type': 'static',
+             'script': [["text", "SCIENTIST: The top floor... MEWTWO was created here!"],
+                        ['battle', 'mansion_scientist_b', 'mansion_scientist_b_done'],
+                        ["text", "SCIENTIST: It waits in the ashes..."]]} ,
+        ],
+        items=[{'x': 1, 'y': 7, 'item': 'max_revive', 'count': 1, 'flag': 'mansion_maxrevive'}],
+        events=[
+            {'id': 'diary', 'x': 4, 'y': 3, 'trigger': 'interact', 'script': [["text", "A burned diary: '...it grew too strong. It waits in the ashes above.'"]]} ,
+        ],
+        encounters={'mansion': {'rate': 40, 'slots': [
+            {'species': 89, 'level': 38, 'weight': 25}, {'species': 110, 'level': 38, 'weight': 25},
+            {'species': 126, 'level': 39, 'weight': 15}, {'species': 88, 'level': 38, 'weight': 10},
+            {'species': 109, 'level': 38, 'weight': 10}, {'species': 150, 'level': 70, 'weight': 15}]}}))
 
     # ---------------- CINNABAR GYM 14x10 ----------------
     g = G(14, 10, ',')

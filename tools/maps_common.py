@@ -80,7 +80,7 @@ TOWN = {k: 'town:' + v for k, v in {
 INT = {k: 'interior:' + v for k, v in {
  '.': 'wood_floor', ',': 'tile_floor', 'c': 'carpet', 'm': 'door_mat', 'W': 'wall', 'B': 'bookshelf',
  'T': 'table', 'P': 'pc', 'V': 'tv', 'E': 'bed', 'L': 'plant', 'K': 'counter', 'S': 'mart_shelf',
- 'U': 'stairs'}.items()}
+ 'U': 'stairs', 'x': 'mansion_floor'}.items()}
 CAVE = {k: 'cave:' + v for k, v in {'.': 'floor', '#': 'wall', 'o': 'rubble', '~': 'water1', 'l': 'ledge_face'}.items()}
 
 def legend(*dicts):

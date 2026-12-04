@@ -19,6 +19,7 @@
   "K": "interior:counter",
   "S": "interior:mart_shelf",
   "U": "interior:stairs",
+  "x": "interior:mansion_floor",
   "~": "overworld:water1",
   "k": "overworld:pokeball"
  },

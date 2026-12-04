@@ -1,0 +1,199 @@
+{
+ "id": "mansion_f2",
+ "name": "POKEMON MANSION 2F",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs",
+  "x": "interior:mansion_floor",
+  "k": "overworld:pokeball"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "W...UU...W",
+   "Wxxx..xxxW",
+   "Wxxx..xxxW",
+   "Wxxx..xxxW",
+   "W........W",
+   "W........W",
+   "W........W",
+   "WWWWUUWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".k........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "cinnabar_mansion",
+   "x2": 4,
+   "y2": 2,
+   "dir": "S"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "cinnabar_mansion",
+   "x2": 5,
+   "y2": 2,
+   "dir": "S"
+  },
+  {
+   "x": 4,
+   "y": 1,
+   "to": "mansion_f3",
+   "x2": 4,
+   "y2": 7,
+   "dir": "N"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "to": "mansion_f3",
+   "x2": 5,
+   "y2": 7,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "burglar",
+   "sprite": "rocker",
+   "x": 2,
+   "y": 5,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "BURGLAR: This ruin is mine! Beat me and search it!"
+    ],
+    [
+     "battle",
+     "mansion_burglar",
+     "mansion_burglar_done"
+    ],
+    [
+     "text",
+     "BURGLAR: Robbed!"
+    ]
+   ]
+  },
+  {
+   "id": "scientist2",
+   "sprite": "psychic",
+   "x": 7,
+   "y": 5,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "SCIENTIST: My FAKEMON experiments escaped into the mansion!"
+    ],
+    [
+     "battle",
+     "mansion_scientist",
+     "mansion_scientist_done"
+    ],
+    [
+     "text",
+     "SCIENTIST: Fascinating!"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "x": 1,
+   "y": 7,
+   "item": "tm29",
+   "count": 1,
+   "flag": "mansion_tm29"
+  }
+ ],
+ "events": [],
+ "encounters": {
+  "mansion": {
+   "rate": 30,
+   "slots": [
+    {
+     "species": 88,
+     "level": 35,
+     "weight": 20
+    },
+    {
+     "species": 109,
+     "level": 35,
+     "weight": 20
+    },
+    {
+     "species": 89,
+     "level": 36,
+     "weight": 15
+    },
+    {
+     "species": 110,
+     "level": 37,
+     "weight": 10
+    },
+    {
+     "species": 126,
+     "level": 38,
+     "weight": 10
+    },
+    {
+     "species": 19,
+     "level": 35,
+     "weight": 10
+    },
+    {
+     "species": 20,
+     "level": 36,
+     "weight": 5
+    },
+    {
+     "species": 132,
+     "level": 37,
+     "weight": 10
+    }
+   ]
+  }
+ }
+}

@@ -503,6 +503,89 @@ def test_full_playthrough(game):
     walk(g, 'down', 7)           # exit warp (6,9) -> saffron_city (11,8)
     assert g.state.map_id == 'saffron_city', g.state.map_id
 
+    # Silph Co. tower: 1F grunt -> 2F grunt + LIFT KEY -> 3F CARD KEY gate ->
+    # GIOVANNI boss -> PRESIDENT's MASTER BALL, then back down to Saffron City
+    set_level(g.state.party[0], 75)
+    g.state.heal_party()
+    walk(g, 'down', 10)          # (11,8) -> (11,18)
+    walk(g, 'right', 7)          # -> (18,18)
+    walk(g, 'up', 2)             # -> (18,16) door -> saffron_silph (4,7)
+    assert g.state.map_id == 'saffron_silph', g.state.map_id
+    assert (g.state.x, g.state.y) == (4, 7)
+    walk(g, 'up', 2)             # -> (4,5)
+    walk(g, 'right', 2)          # -> (6,5)
+    press(g, RIGHT)              # face grunt1 at (7,5)
+    press(g, A)
+    assert drive(g), 'silph grunt 1 sequence'
+    assert g.state.flags.get('silph_r1_done')
+    walk(g, 'left', 2)           # -> (4,5)
+    walk(g, 'up', 4)             # stairs -> silph_f2 (4,7)
+    assert g.state.map_id == 'silph_f2'
+    walk(g, 'up', 2)             # -> (4,5)
+    walk(g, 'left', 1)           # -> (3,5)
+    press(g, LEFT)               # face grunt2 at (2,5)
+    press(g, A)
+    assert drive(g), 'silph grunt 2 sequence'
+    assert g.state.flags.get('silph_r2_done')
+    walk(g, 'right', 5)          # -> (8,5)
+    walk(g, 'down', 1)           # -> (8,6)
+    press(g, DOWN)               # face the LIFT KEY ball at (8,7)
+    press(g, A)
+    assert drive(g)
+    assert g.state.has_item('lift_key')
+    walk(g, 'left', 4)           # -> (4,6)
+    walk(g, 'up', 5)             # stairs -> silph_f3 (4,7)
+    assert g.state.map_id == 'silph_f3'
+    walk(g, 'up', 6)             # -> (4,1) card_gate: locked without the CARD KEY
+    assert drive(g)
+    assert g.state.map_id == 'silph_f3', 'card gate stays locked without the key'
+    walk(g, 'down', 6)           # -> (4,7)
+    walk(g, 'up', 3)             # -> (4,4)
+    walk(g, 'right', 3)          # -> (7,4)
+    press(g, UP)                 # face the scientist at (7,3)
+    press(g, A)
+    assert drive(g), 'scientist card key sequence'
+    assert g.state.flags.get('got_card_key') and g.state.has_item('card_key')
+    walk(g, 'left', 3)           # -> (4,4)
+    walk(g, 'down', 1)           # -> (4,5)
+    walk(g, 'left', 1)           # -> (3,5)
+    press(g, LEFT)               # face grunt3 at (2,5)
+    press(g, A)
+    assert drive(g), 'silph grunt 3 sequence'
+    assert g.state.flags.get('silph_r3_done')
+    walk(g, 'right', 5)          # -> (8,5)
+    walk(g, 'down', 1)           # -> (8,6)
+    press(g, DOWN)               # face the ULTRA BALL x3 at (8,7)
+    press(g, A)
+    assert drive(g)
+    assert g.state.count_item('ultra_ball') >= 3
+    walk(g, 'left', 4)           # -> (4,6)
+    walk(g, 'up', 5)             # card gate opens -> silph_top (4,7)
+    assert drive(g)
+    assert g.state.map_id == 'silph_top', g.state.map_id
+    walk(g, 'up', 5)             # -> (4,2)
+    g.state.heal_party()        # fresh for the boss (grunts above wore us down)
+    press(g, UP)                 # face GIOVANNI at (4,1)
+    press(g, A)
+    assert drive(g), 'giovanni (silph) sequence'
+    assert g.state.flags.get('giovanni_silph_defeated')
+    assert g.state.flags.get('silph_cleared')
+    walk(g, 'right', 3)          # -> (7,2)
+    press(g, UP)                 # face the PRESIDENT at (7,1)
+    press(g, A)
+    assert drive(g), 'president sequence'
+    assert g.state.flags.get('got_master_ball') and g.state.has_item('master_ball')
+    walk(g, 'left', 3)           # -> (4,2)
+    walk(g, 'down', 6)           # -> (4,8) -> silph_f3 (4,2)
+    assert g.state.map_id == 'silph_f3'
+    walk(g, 'down', 6)           # -> silph_f2 (4,2)
+    assert g.state.map_id == 'silph_f2'
+    walk(g, 'down', 6)           # -> saffron_silph (4,2)
+    assert g.state.map_id == 'saffron_silph'
+    walk(g, 'down', 6)           # exit -> saffron_city (18,17)
+    assert g.state.map_id == 'saffron_city'
+    assert (g.state.x, g.state.y) == (18, 17)
+
     # Backtrack to Celadon, then south: Route 16 -> Route 17 -> Fuchsia City
     g.start_overworld('celadon_city', 11, 8, 'S')
     walk(g, 'down', 11)          # (11,8) -> (11,19)
@@ -604,6 +687,88 @@ def test_full_playthrough(game):
     assert g.state.has_item('tm38')
     walk(g, 'down', 7)           # exit warp (6,9) -> cinnabar_island (11,8)
     assert g.state.map_id == 'cinnabar_island', g.state.map_id
+
+    # Pokemon Mansion: 1F -> 2F (burglar + scientist) -> top floor; catch MEWTWO
+    # with the MASTER BALL from Silph Co., then back down to Cinnabar Island
+    set_level(g.state.party[0], 78)
+    g.state.heal_party()
+    walk(g, 'down', 10)          # (11,8) -> (11,18)
+    walk(g, 'right', 7)          # -> (18,18)
+    walk(g, 'up', 2)             # -> (18,16) door -> cinnabar_mansion (4,7)
+    assert g.state.map_id == 'cinnabar_mansion', g.state.map_id
+    ow = g.scenes.top()
+    ow.encounters.on_step = lambda zone: None   # scripted route: no random battles
+    walk(g, 'up', 6)             # stairs -> mansion_f2 (4,7)
+    assert g.state.map_id == 'mansion_f2'
+    walk(g, 'up', 2)             # -> (4,5)
+    walk(g, 'left', 1)           # -> (3,5)
+    press(g, LEFT)               # face the burglar at (2,5)
+    press(g, A)
+    assert drive(g), 'mansion burglar sequence'
+    assert g.state.flags.get('mansion_burglar_done')
+    walk(g, 'right', 3)          # -> (6,5)
+    press(g, RIGHT)              # face the scientist at (7,5)
+    press(g, A)
+    assert drive(g), 'mansion scientist sequence'
+    assert g.state.flags.get('mansion_scientist_done')
+    walk(g, 'left', 2)           # -> (4,5)
+    walk(g, 'up', 4)             # stairs -> mansion_f3 (4,7)
+    assert g.state.map_id == 'mansion_f3'
+    assert (g.state.x, g.state.y) == (4, 7)
+    g.state.heal_party()        # fresh for the top floor
+    # a bulky lead so the MASTER BALL resolves before anything can faint us
+    from battle.pokemon import Pokemon as _P
+    g.state.party.insert(0, _P(9, 100, ot='TESTER', rng=random.Random(11)))
+    g.state.heal_party()
+    # force the MEWTWO encounter on the burnt floor and catch it with the MASTER BALL
+    ow.encounters.on_step = lambda zone: {'species': 150, 'level': 70, 'weight': 100}
+    walk(g, 'up', 1)             # -> (4,6) burnt floor -> wild MEWTWO battle
+    assert isinstance(g.scenes.top(), BattleScene) and not g.scenes.top().is_trainer
+    n = 0
+    while isinstance(g.scenes.top(), BattleScene) and n < 3000:
+        bs = g.scenes.top()
+        if bs.phase == 'menu':
+            press(g, DOWN)       # BAG
+            press(g, A)
+        elif bs.phase == 'bag':
+            if 'master_ball' not in bs.bag_items:
+                press(g, B)      # ball already spent; fall back to fighting
+                continue
+            idx = bs.bag_items.index('master_ball')
+            while bs.bag_idx != idx:
+                press(g, DOWN)
+            press(g, A)          # throw the MASTER BALL (never fails)
+        elif bs.phase == 'pokemon':
+            mons = bs.player_side.mons
+            target = next((i for i, m in enumerate(mons) if not m.fainted and i != bs.player_side.active), None)
+            if target is None:
+                press(g, B)
+            else:
+                while bs.party_idx != target:
+                    press(g, DOWN)
+                press(g, A)
+        elif bs.phase == 'msg':
+            press(g, A)
+        else:
+            g.tick()
+        n += 1
+    assert not isinstance(g.scenes.top(), BattleScene)
+    assert 150 in g.state.pokedex_caught, 'MEWTWO caught with the MASTER BALL'
+    ow.encounters.on_step = lambda zone: None
+    walk(g, 'right', 4)          # (4,6) -> (8,6)
+    walk(g, 'up', 3)             # -> (8,3)
+    press(g, UP)                 # face scientist3 at (8,2)
+    press(g, A)
+    assert drive(g), 'mansion scientist b sequence'
+    assert g.state.flags.get('mansion_scientist_b_done')
+    walk(g, 'left', 4)           # -> (4,3)
+    walk(g, 'down', 5)           # -> (4,8) -> mansion_f2 (4,2)
+    assert g.state.map_id == 'mansion_f2'
+    walk(g, 'down', 6)           # -> cinnabar_mansion (4,2)
+    assert g.state.map_id == 'cinnabar_mansion'
+    walk(g, 'down', 6)           # exit -> cinnabar_island (18,17)
+    assert g.state.map_id == 'cinnabar_island'
+    assert (g.state.x, g.state.y) == (18, 17)
 
     # Viridian Gym: city door gate opens with 7 badges (volcano), lobby north
     # door leads to the gym; Giovanni -> Earth Badge + TM26

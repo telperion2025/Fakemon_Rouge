@@ -377,7 +377,7 @@
   },
   {
    "id": "saffron_city",
-   "name": "Route 7 / Saffron City + Silph Co. lobby",
+   "name": "Route 7 / Saffron City + Silph Co. 1F",
    "status": "implemented",
    "maps": [
     "route7",
@@ -459,26 +459,46 @@
    "name": "Saffron Gym (Sabrina) + Silph Co. tower",
    "status": "implemented",
    "maps": [
-    "saffron_gym"
+    "saffron_gym",
+    "saffron_silph",
+    "silph_f2",
+    "silph_f3",
+    "silph_top"
    ],
    "flags": [
     "sgym_a_done",
     "sgym_b_done",
-    "sabrina_defeated"
+    "sabrina_defeated",
+    "silph_r1_done",
+    "silph_r2_done",
+    "silph_r3_done",
+    "got_card_key",
+    "giovanni_silph_defeated",
+    "silph_cleared",
+    "got_master_ball"
    ],
    "items": [
-    "tm46"
+    "tm46",
+    "card_key",
+    "lift_key",
+    "ultra_ball",
+    "tm36",
+    "master_ball"
    ],
    "trainers": [
     "saffron_gym_trainer_a",
     "saffron_gym_trainer_b",
-    "sabrina"
+    "sabrina",
+    "silph_rocket_a",
+    "silph_rocket_b",
+    "silph_rocket_c",
+    "giovanni_silph"
    ],
    "badge": "marsh"
   },
   {
    "id": "cinnabar",
-   "name": "Route 18 / Cinnabar Island + Gym + Mansion lobby",
+   "name": "Route 18 / Cinnabar Island + Gym + Pokemon Mansion",
    "status": "implemented",
    "maps": [
     "route18",
@@ -487,26 +507,37 @@
     "cinnabar_center",
     "cinnabar_gym",
     "cinnabar_house",
-    "cinnabar_mansion"
+    "cinnabar_mansion",
+    "mansion_f2",
+    "mansion_f3"
    ],
    "flags": [
     "r18a_done",
     "r18b_done",
     "cgym_a_done",
     "cgym_b_done",
-    "blaine_defeated"
+    "blaine_defeated",
+    "mansion_burglar_done",
+    "mansion_scientist_done",
+    "mansion_scientist_b_done"
    ],
    "items": [
     "tm38",
     "max_potion",
-    "full_restore"
+    "full_restore",
+    "tm44",
+    "tm29",
+    "max_revive"
    ],
    "trainers": [
     "route18_swimmer_a",
     "route18_swimmer_b",
     "cinnabar_gym_trainer_a",
     "cinnabar_gym_trainer_b",
-    "blaine"
+    "blaine",
+    "mansion_burglar",
+    "mansion_scientist",
+    "mansion_scientist_b"
    ],
    "badge": "volcano"
   },

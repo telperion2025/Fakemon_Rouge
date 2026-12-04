@@ -408,6 +408,14 @@ def mat(mat_col=DARK):
     c.rect(5, 7, 6, 3, RED)
     c.rect(7, 7, 2, 1, DK)
     return c
+def mansion_floor(seed=3):
+    """Burnt ruin floor (Pokemon Mansion): dark ash with ember glints. Walking on
+    it can trigger wild encounters (props.encounter = 'mansion')."""
+    c = blank(WOOD_D)
+    speckle(c, 12, DARK, seed); speckle(c, 6, DK, seed + 7)
+    speckle(c, 3, RED, seed + 13)
+    c.px(3, 12, EARTH_D); c.px(12, 4, EARTH_D)
+    return c
 
 # ---------- cave ----------
 def cave_floor(seed=1):
@@ -458,6 +466,7 @@ PROPS = {
         'table': {'solid': True}, 'pc': {'solid': True, 'pc': True}, 'tv': {'solid': True, 'sign': True},
         'bed': {'solid': True}, 'plant': {'solid': True}, 'counter': {'solid': True, 'counter': True},
         'mart_shelf': {'solid': True}, 'stairs': {'stairs': True},
+        'mansion_floor': {'encounter': 'mansion'},
     },
     'cave': {
         'floor': {'encounter': 'cave'}, 'floor2': {'encounter': 'cave'},
@@ -495,7 +504,7 @@ def build(outroot):
             'wall': inner_wall(), 'bookshelf': bookshelf(), 'table': table(),
             'pc': pc_set(), 'tv': tv(), 'bed': bed(), 'plant': plant(),
             'counter': counter(), 'mart_shelf': mart_shelf(), 'stairs': stairs(),
-            'door_mat': mat(),
+            'door_mat': mat(), 'mansion_floor': mansion_floor(),
         },
         'cave': lambda: {
             'floor': cave_floor(1), 'floor2': cave_floor(5), 'wall': cave_wall(),
