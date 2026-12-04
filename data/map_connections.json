@@ -82,5 +82,19 @@
   "b": "lavender_town",
   "edge_b": "N",
   "offset": 6
+ },
+ {
+  "a": "route10",
+  "edge_a": "N",
+  "b": "lavender_town",
+  "edge_b": "S",
+  "offset": 6
+ },
+ {
+  "a": "route9",
+  "edge_a": "W",
+  "b": "cerulean_city",
+  "edge_b": "E",
+  "offset": 5
  }
 ]

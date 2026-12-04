@@ -115,11 +115,11 @@
   {
    "id": "rock_tunnel_route9_10",
    "name": "Rock Tunnel / Routes 9-10",
-   "status": "planned",
-   "maps": [],
-   "flags": [],
-   "items": [],
-   "trainers": [],
+   "status": "implemented",
+   "maps": ["route10", "rock_tunnel", "route9"],
+   "flags": ["r10a_done", "r10b_done", "r9a_done", "r9b_done", "rta_done", "rtb_done", "rtc_done", "rtd_done"],
+   "items": ["great_ball", "full_restore", "ether", "super_potion"],
+   "trainers": ["route10_hiker", "route10_youngster", "route9_bugcatcher", "route9_youngster", "rt_hiker_a", "rt_hiker_b", "rt_lass", "rt_youngster"],
    "badge": null
   },
   {

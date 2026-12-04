@@ -130,7 +130,18 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
       Elixer + Rare Candy balls, MAROWAK spirit sign, and **RIVAL at the top**
       (scripted battle → `rival4_done`); exit warp back to Lavender
 
-## 13. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
+## 13. Route 10 → Rock Tunnel → Route 9 → Cerulean City — [ ] — Auto: `test_full_playthrough` — Frames: f1098–f1249
+
+- [ ] Lavender Town south seam crosses seamlessly into ROUTE 10 (hiker +
+      youngster sightline trainers, electric-type grass, Great Ball hidden item)
+- [ ] Route 10 south cave mouth warps into ROCK TUNNEL (west end)
+- [ ] Rock Tunnel: cave encounters (Zubat/Geodude/Machop/Onix), sightline
+      trainers (scripted corridor battle → `rta_done`), Full Restore + Great
+      Ball item balls, hidden Ether/Super Potion, east mouth warps to Route 9
+- [ ] ROUTE 9 corridor (bug catcher + youngster, grass, signs); west seam
+      back into CERULEAN CITY (east exit) — closes the loop
+
+## 14. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
 
 - [ ] Every menu: text stays inside the 160×144 screen (regression-tested)
 - [ ] B always closes a menu; D-pad auto-repeats, A/B/START fire once per tap
@@ -145,9 +156,9 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 
 | Milestone | Test | Status |
 |-----------|------|--------|
-| Full scripted run house→Thunder Badge | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
+| Full scripted run house→Rock Tunnel/Route 9 | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
 | Walkthrough encoded as data | `tests/test_data_validation.py::test_walkthrough_data` (`data/walkthrough.json`) | passing |
-| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 1098 frames + log |
+| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 1249 frames + log |
 | Text always on screen | `test_review_fixes.py::test_no_text_outside_buffer` | passing |
 | No blank map cells / item balls on ground | `test_review_fixes.py::test_no_blank_map_cells` | passing |
 | Whiteout respawn at home/last center | `test_review_fixes.py::test_whiteout_respawn_at_home`, `test_heal_records_last_center` | passing |
@@ -161,8 +172,9 @@ python3 tools/capture_walkthrough.py docs/screenshots/walkthrough 10
 
 ## Known limits of this slice (see README "Playable slice")
 
-- Playable content ends at Lavender Town / Pokémon Tower (3 badges: Boulder,
-  Cascade, Thunder); the remaining Kanto areas are planned stubs in
-  `data/walkthrough.json` — same JSON schema, engine already supports them
+- Playable content ends at Rock Tunnel / Route 9 back in Cerulean City
+  (3 badges: Boulder, Cascade, Thunder); the remaining Kanto areas are
+  planned stubs in `data/walkthrough.json` — same JSON schema, engine already
+  supports them
 - No EXP-All, no trades, HM field use limited to Surf gating (water),
   no battle animations beyond the HP-bar flash, map-name toast is fixed 2 s

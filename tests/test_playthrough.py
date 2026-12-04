@@ -293,6 +293,43 @@ def test_full_playthrough(game):
     walk(g, 'down', 15)          # (4,2) -> exit warp (4,17) -> lavender_town (11,8)
     assert g.state.map_id == 'lavender_town', g.state.map_id
 
+    # Lavender south seam into Route 10 (lavender_town.S <-> route10.N)
+    walk(g, 'down', 11)          # (11,8) -> (11,19)
+    walk(g, 'down', 1)           # across the seam
+    assert g.state.map_id == 'route10', g.state.map_id
+    assert (g.state.x, g.state.y) == (5, 0), (g.state.x, g.state.y)
+
+    # Route 10: walk south into the Rock Tunnel mouth warp
+    walk(g, 'down', 17)          # (5,0) -> (5,17) warp -> rock_tunnel (2,5)
+    assert g.state.map_id == 'rock_tunnel', g.state.map_id
+    assert (g.state.x, g.state.y) == (2, 5), (g.state.x, g.state.y)
+
+    # Rock Tunnel: fight the hiker guarding the corridor, then exit east
+    g.state.heal_party()
+    ow = g.scenes.top()
+    ow.encounters.on_step = lambda zone: None   # scripted corridor walk: no wild battles
+    walk(g, 'right', 6)          # (2,5) -> (8,5), inside rta's sight cone
+    for _ in range(60):          # exclaim timer (40 ticks) -> battle starts
+        g.tick()
+    assert isinstance(g.scenes.top(), BattleScene), 'rock tunnel sight battle triggered'
+    drive(g)
+    assert g.state.flags.get('rta_done'), 'tunnel hiker beaten'
+    walk(g, 'right', 10)         # (8,5) -> (18,5) warp -> route9 (17,4)
+    assert g.state.map_id == 'route9', g.state.map_id
+    assert (g.state.x, g.state.y) == (17, 4), (g.state.x, g.state.y)
+
+    # Route 9: fight the bug catcher on the corridor, then west seam to Cerulean
+    walk(g, 'left', 9)           # (17,4) -> (8,4), inside r9a's sight cone
+    for _ in range(60):
+        g.tick()
+    assert isinstance(g.scenes.top(), BattleScene), 'route9 sight battle triggered'
+    drive(g)
+    assert g.state.flags.get('r9a_done'), 'route9 bug catcher beaten'
+    walk(g, 'left', 8)           # -> (0,4)
+    walk(g, 'left', 1)           # west seam into cerulean_city
+    assert g.state.map_id == 'cerulean_city', g.state.map_id
+    assert (g.state.x, g.state.y) == (23, 9), (g.state.x, g.state.y)
+
     print('PLAYTHROUGH OK: starter=%s badges=%s caught=%d flags=%d' % (
         g.state.party[0].name, g.state.badges, len(g.state.pokedex_caught), len(g.state.flags)))
 
