@@ -70,7 +70,8 @@
     "old_man_moved"
    ],
    "items": [
-    "potion"
+    "potion",
+    "hm05"
    ],
    "trainers": [
     "bug_catcher_a",
@@ -280,7 +281,8 @@
     "super_potion",
     "hyper_potion",
     "elixer",
-    "rare_candy"
+    "rare_candy",
+    "hm02"
    ],
    "trainers": [
     "route12_youngster",
@@ -425,7 +427,9 @@
     "max_ether",
     "safari_ball",
     "bait",
-    "rock"
+    "rock",
+    "hm03",
+    "hm04"
    ],
    "trainers": [
     "route16_youngster",

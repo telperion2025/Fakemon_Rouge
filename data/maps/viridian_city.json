@@ -349,6 +349,26 @@
       10,
       1,
       "W"
+     ],
+     [
+      "if_not_flag",
+      "got_hm05",
+      [
+       [
+        "give_item",
+        "hm05",
+        1
+       ],
+       [
+        "set_flag",
+        "got_hm05"
+       ],
+       [
+        "text",
+        "AIDE: Take HM05 FLASH - it lights up dark caves!"
+       ]
+      ],
+      []
      ]
     ],
     [

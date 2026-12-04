@@ -57,6 +57,15 @@ class Renderer:
         else:
             pygame.draw.rect(self.buffer, self.colors[idx], r, 1)
 
+    def rect_rgb(self, x, y, w, h, rgba, fill=True):
+        """rect() with an explicit RGBA color (for effects like cave darkness)."""
+        r = pygame.Rect(x - self.cam_x, y - self.cam_y, w, h)
+        c = pygame.Color(*rgba)
+        if fill:
+            self.buffer.fill(c, r)
+        else:
+            pygame.draw.rect(self.buffer, c, r, 1)
+
     def box(self, x, y, w, h, fill=0, border=3):
         """Amiga-style beveled window: fill, dark outer border, then an inner
         bevel (slot 4 light on top/left, slot 5 dark on bottom/right)."""

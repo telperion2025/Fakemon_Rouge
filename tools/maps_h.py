@@ -133,7 +133,12 @@ def build():
         extra=lambda g: (g.set(1, 1, 'S'), g.set(8, 1, 'S'), g.set(1, 4, 'S'), g.set(8, 4, 'S')))
     simple_interior('fuchsia_house', 'FUCHSIA HOUSE', 'fuchsia_city', 5, 17, [
         {'id': 'man', 'sprite': 'fisher', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',
-         'script': [["text", "MAN: KOGA used to be a ninja! Now he runs the FUCHSIA GYM!"]]}],
+         'script': [["if_not_flag", "got_hm03",
+                     [["text", "MAN: KOGA used to be a ninja! Now he runs the FUCHSIA GYM!"],
+                      ["give_item", "hm03", 1], ["set_flag", "got_hm03"],
+                      ["give_item", "hm04", 1], ["set_flag", "got_hm04"],
+                      ["text", "MAN: HM03 SURF and HM04 STRENGTH - the sea and the boulders obey now!"]],
+                     [["text", "MAN: KOGA used to be a ninja! Now he runs the FUCHSIA GYM!"]]]]}],
         extra=lambda g: (g.rect(1, 1, 3, 2, 'E'), g.set(7, 1, 'V'), g.rect(2, 4, 6, 2, 'T')))
     # SAFARI ZONE gate lobby: pay the warden, then the north gate (event-gated)
     # warps into the zone itself
