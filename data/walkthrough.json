@@ -1,24 +1,54 @@
 {
  "source": "Walkthrough order follows the walkthrough section of zerokid's 'Pokemon Red Version Walkthrough & Guide' (GameFAQs FAQ 64175). Structure only - all names, text and art in this repo are original.",
- "badges_order": ["boulder", "cascade", "thunder", "rainbow", "soul", "marsh", "volcano", "earth"],
+ "badges_order": [
+  "boulder",
+  "cascade",
+  "thunder",
+  "rainbow",
+  "soul",
+  "marsh",
+  "volcano",
+  "earth"
+ ],
  "areas": [
   {
    "id": "pallet_town",
    "name": "Pallet Town / Oak's Lab",
    "status": "implemented",
-   "maps": ["player_house", "pallet_town", "rival_house", "oak_lab"],
-   "flags": ["got_starter", "rival1_done", "has_parcel", "pokedex_received"],
-   "items": ["oaks_parcel", "town_map"],
-   "trainers": ["rival1_charmander", "rival1_squirtle", "rival1_bulbasaur"],
+   "maps": [
+    "player_house",
+    "pallet_town",
+    "rival_house",
+    "oak_lab"
+   ],
+   "flags": [
+    "got_starter",
+    "rival1_done",
+    "has_parcel",
+    "pokedex_received"
+   ],
+   "items": [
+    "oaks_parcel",
+    "town_map"
+   ],
+   "trainers": [
+    "rival1_charmander",
+    "rival1_squirtle",
+    "rival1_bulbasaur"
+   ],
    "badge": null
   },
   {
    "id": "route1",
    "name": "Route 1",
    "status": "implemented",
-   "maps": ["route1"],
+   "maps": [
+    "route1"
+   ],
    "flags": [],
-   "items": ["potion"],
+   "items": [
+    "potion"
+   ],
    "trainers": [],
    "badge": null
   },
@@ -26,170 +56,499 @@
    "id": "viridian",
    "name": "Viridian City + Route 2 + Viridian Forest",
    "status": "implemented",
-   "maps": ["viridian_city", "viridian_mart", "viridian_center", "viridian_house", "viridian_house2", "viridian_gym_lobby", "route2", "viridian_forest"],
-   "flags": ["old_man_moved"],
-   "items": ["potion"],
-   "trainers": ["bug_catcher_a", "bug_catcher_b", "bug_catcher_c"],
+   "maps": [
+    "viridian_city",
+    "viridian_mart",
+    "viridian_center",
+    "viridian_house",
+    "viridian_house2",
+    "viridian_gym_lobby",
+    "route2",
+    "viridian_forest"
+   ],
+   "flags": [
+    "old_man_moved"
+   ],
+   "items": [
+    "potion"
+   ],
+   "trainers": [
+    "bug_catcher_a",
+    "bug_catcher_b",
+    "bug_catcher_c"
+   ],
    "badge": null
   },
   {
    "id": "pewter",
    "name": "Pewter City + Gym + Museum",
    "status": "implemented",
-   "maps": ["pewter_city", "pewter_gym", "pewter_museum", "pewter_mart", "pewter_center", "pewter_house", "pewter_house2"],
-   "flags": ["brock_defeated"],
-   "items": ["tm34", "old_amber"],
-   "trainers": ["jr_trainer_a", "brock"],
+   "maps": [
+    "pewter_city",
+    "pewter_gym",
+    "pewter_museum",
+    "pewter_mart",
+    "pewter_center",
+    "pewter_house",
+    "pewter_house2"
+   ],
+   "flags": [
+    "brock_defeated"
+   ],
+   "items": [
+    "tm34",
+    "old_amber"
+   ],
+   "trainers": [
+    "jr_trainer_a",
+    "brock"
+   ],
    "badge": "boulder"
   },
   {
    "id": "route3_mt_moon_route4",
    "name": "Route 3 / Mt. Moon / Route 4",
    "status": "implemented",
-   "maps": ["route3", "mt_moon", "route4"],
-   "flags": ["chose_fossil"],
-   "items": ["tm01", "tm12", "moon_stone", "great_ball"],
-   "trainers": ["route3_bugcatcher", "route3_youngster", "route3_lass", "rocket_j", "rocket_k", "route4_lass"],
+   "maps": [
+    "route3",
+    "mt_moon",
+    "route4"
+   ],
+   "flags": [
+    "chose_fossil"
+   ],
+   "items": [
+    "tm01",
+    "tm12",
+    "moon_stone",
+    "great_ball"
+   ],
+   "trainers": [
+    "route3_bugcatcher",
+    "route3_youngster",
+    "route3_lass",
+    "rocket_j",
+    "rocket_k",
+    "route4_lass"
+   ],
    "badge": null
   },
   {
    "id": "cerulean",
    "name": "Cerulean City + Gym + Route 24",
    "status": "implemented",
-   "maps": ["cerulean_city", "cerulean_gym", "cerulean_mart", "cerulean_center", "cerulean_house", "cerulean_house2", "route24"],
-   "flags": ["misty_defeated", "rival3_done"],
-   "items": ["tm11", "tm28", "nugget"],
-   "trainers": ["misty", "rival3"],
+   "maps": [
+    "cerulean_city",
+    "cerulean_gym",
+    "cerulean_mart",
+    "cerulean_center",
+    "cerulean_house",
+    "cerulean_house2",
+    "route24"
+   ],
+   "flags": [
+    "misty_defeated",
+    "rival3_done"
+   ],
+   "items": [
+    "tm11",
+    "tm28",
+    "nugget"
+   ],
+   "trainers": [
+    "misty",
+    "rival3"
+   ],
    "badge": "cascade"
   },
   {
    "id": "route5_underground_route6",
    "name": "Route 5 / Underground Path / Route 6",
    "status": "implemented",
-   "maps": ["route5", "underground_path", "route6"],
-   "flags": ["r5a_done", "r6a_done", "r6b_done"],
-   "items": ["ether", "full_restore", "antidote"],
-   "trainers": ["route5_lass", "route6_youngster", "route6_lass"],
+   "maps": [
+    "route5",
+    "underground_path",
+    "route6"
+   ],
+   "flags": [
+    "r5a_done",
+    "r6a_done",
+    "r6b_done"
+   ],
+   "items": [
+    "ether",
+    "full_restore",
+    "antidote"
+   ],
+   "trainers": [
+    "route5_lass",
+    "route6_youngster",
+    "route6_lass"
+   ],
    "badge": null
   },
   {
    "id": "vermilion",
    "name": "Vermilion City + S.S. Anne",
    "status": "implemented",
-   "maps": ["vermilion_city", "vermilion_mart", "vermilion_center", "vermilion_fanclub", "vermilion_house", "ss_anne"],
-   "flags": ["got_cut", "ssa_sailor_done", "ssa_youngster_done"],
-   "items": ["hm01", "pp_up", "great_ball"],
-   "trainers": ["ss_anne_sailor", "ss_anne_youngster"],
+   "maps": [
+    "vermilion_city",
+    "vermilion_mart",
+    "vermilion_center",
+    "vermilion_fanclub",
+    "vermilion_house",
+    "ss_anne"
+   ],
+   "flags": [
+    "got_cut",
+    "ssa_sailor_done",
+    "ssa_youngster_done"
+   ],
+   "items": [
+    "hm01",
+    "pp_up",
+    "great_ball"
+   ],
+   "trainers": [
+    "ss_anne_sailor",
+    "ss_anne_youngster"
+   ],
    "badge": null
   },
   {
    "id": "vermilion_gym",
    "name": "Vermilion Gym (Lt. Surge)",
    "status": "implemented",
-   "maps": ["vermilion_gym"],
-   "flags": ["surge_defeated", "vgym_done"],
-   "items": ["tm24"],
-   "trainers": ["vermilion_gym_trainer", "surge"],
+   "maps": [
+    "vermilion_gym"
+   ],
+   "flags": [
+    "surge_defeated",
+    "vgym_done"
+   ],
+   "items": [
+    "tm24"
+   ],
+   "trainers": [
+    "vermilion_gym_trainer",
+    "surge"
+   ],
    "badge": "thunder"
   },
   {
    "id": "route11",
    "name": "Route 11",
    "status": "implemented",
-   "maps": ["route11"],
-   "flags": ["r11a_done", "r11b_done"],
-   "items": ["ether"],
-   "trainers": ["route11_youngster_a", "route11_youngster_b"],
+   "maps": [
+    "route11"
+   ],
+   "flags": [
+    "r11a_done",
+    "r11b_done"
+   ],
+   "items": [
+    "ether"
+   ],
+   "trainers": [
+    "route11_youngster_a",
+    "route11_youngster_b"
+   ],
    "badge": null
   },
   {
    "id": "route12_lavender_tower",
    "name": "Route 12 / Lavender Town / Pokemon Tower",
    "status": "implemented",
-   "maps": ["route12", "lavender_town", "lavender_center", "lavender_mart", "lavender_house", "lavender_house2", "pokemon_tower"],
-   "flags": ["r12a_done", "r12b_done", "tca_done", "tcb_done", "tcc_done", "rival4_done"],
-   "items": ["super_potion", "hyper_potion", "elixer", "rare_candy"],
-   "trainers": ["route12_youngster", "route12_fisher", "tower_channeler_a", "tower_channeler_b", "tower_channeler_c", "rival4"],
+   "maps": [
+    "route12",
+    "lavender_town",
+    "lavender_center",
+    "lavender_mart",
+    "lavender_house",
+    "lavender_house2",
+    "pokemon_tower"
+   ],
+   "flags": [
+    "r12a_done",
+    "r12b_done",
+    "tca_done",
+    "tcb_done",
+    "tcc_done",
+    "rival4_done"
+   ],
+   "items": [
+    "super_potion",
+    "hyper_potion",
+    "elixer",
+    "rare_candy"
+   ],
+   "trainers": [
+    "route12_youngster",
+    "route12_fisher",
+    "tower_channeler_a",
+    "tower_channeler_b",
+    "tower_channeler_c",
+    "rival4"
+   ],
    "badge": null
   },
   {
    "id": "rock_tunnel_route9_10",
    "name": "Rock Tunnel / Routes 9-10",
    "status": "implemented",
-   "maps": ["route10", "rock_tunnel", "route9"],
-   "flags": ["r10a_done", "r10b_done", "r9a_done", "r9b_done", "rta_done", "rtb_done", "rtc_done", "rtd_done"],
-   "items": ["great_ball", "full_restore", "ether", "super_potion"],
-   "trainers": ["route10_hiker", "route10_youngster", "route9_bugcatcher", "route9_youngster", "rt_hiker_a", "rt_hiker_b", "rt_lass", "rt_youngster"],
+   "maps": [
+    "route10",
+    "rock_tunnel",
+    "route9"
+   ],
+   "flags": [
+    "r10a_done",
+    "r10b_done",
+    "r9a_done",
+    "r9b_done",
+    "rta_done",
+    "rtb_done",
+    "rtc_done",
+    "rtd_done"
+   ],
+   "items": [
+    "great_ball",
+    "full_restore",
+    "ether",
+    "super_potion"
+   ],
+   "trainers": [
+    "route10_hiker",
+    "route10_youngster",
+    "route9_bugcatcher",
+    "route9_youngster",
+    "rt_hiker_a",
+    "rt_hiker_b",
+    "rt_lass",
+    "rt_youngster"
+   ],
    "badge": null
   },
   {
    "id": "celadon",
    "name": "Route 8 / Celadon City + Gym",
    "status": "implemented",
-   "maps": ["route8", "celadon_city", "celadon_mart", "celadon_center", "celadon_house", "celadon_house2", "celadon_gym"],
-   "flags": ["r8a_done", "r8b_done", "cgym_a_done", "cgym_b_done", "erika_defeated"],
-   "items": ["tm19", "ether", "pp_up"],
-   "trainers": ["route8_lass", "route8_youngster", "celadon_gym_trainer_a", "celadon_gym_trainer_b", "erika"],
+   "maps": [
+    "route8",
+    "celadon_city",
+    "celadon_mart",
+    "celadon_center",
+    "celadon_house",
+    "celadon_house2",
+    "celadon_gym"
+   ],
+   "flags": [
+    "r8a_done",
+    "r8b_done",
+    "cgym_a_done",
+    "cgym_b_done",
+    "erika_defeated"
+   ],
+   "items": [
+    "tm19",
+    "ether",
+    "pp_up",
+    "exp_all"
+   ],
+   "trainers": [
+    "route8_lass",
+    "route8_youngster",
+    "celadon_gym_trainer_a",
+    "celadon_gym_trainer_b",
+    "erika"
+   ],
    "badge": "rainbow"
   },
   {
    "id": "saffron_city",
    "name": "Route 7 / Saffron City + Silph Co. lobby",
    "status": "implemented",
-   "maps": ["route7", "saffron_city", "saffron_mart", "saffron_center", "saffron_house", "saffron_silph"],
-   "flags": ["r7a_done", "r7b_done"],
-   "items": ["ultra_ball", "full_heal"],
-   "trainers": ["route7_youngster", "route7_lass"],
+   "maps": [
+    "route7",
+    "saffron_city",
+    "saffron_mart",
+    "saffron_center",
+    "saffron_house",
+    "saffron_silph"
+   ],
+   "flags": [
+    "r7a_done",
+    "r7b_done"
+   ],
+   "items": [
+    "ultra_ball",
+    "full_heal"
+   ],
+   "trainers": [
+    "route7_youngster",
+    "route7_lass"
+   ],
    "badge": null
   },
   {
    "id": "fuchsia",
-   "name": "Route 16-17 / Fuchsia City + Gym + Safari Zone lobby",
+   "name": "Route 16-17 / Fuchsia City + Gym + Safari Zone",
    "status": "implemented",
-   "maps": ["route16", "route17", "fuchsia_city", "fuchsia_mart", "fuchsia_center", "fuchsia_gym", "fuchsia_house", "fuchsia_safari"],
-   "flags": ["r16a_done", "r16b_done", "r17a_done", "r17b_done", "fgym_a_done", "fgym_b_done", "koga_defeated"],
-   "items": ["tm06", "great_ball", "max_ether", "safari_ball"],
-   "trainers": ["route16_youngster", "route16_lass", "route17_biker_a", "route17_biker_b", "fuchsia_gym_trainer_a", "fuchsia_gym_trainer_b", "koga"],
+   "maps": [
+    "route16",
+    "route17",
+    "fuchsia_city",
+    "fuchsia_mart",
+    "fuchsia_center",
+    "fuchsia_gym",
+    "fuchsia_house",
+    "fuchsia_safari",
+    "safari_zone"
+   ],
+   "flags": [
+    "r16a_done",
+    "r16b_done",
+    "r17a_done",
+    "r17b_done",
+    "fgym_a_done",
+    "fgym_b_done",
+    "koga_defeated",
+    "safari_active",
+    "sz_ball1",
+    "sz_bait",
+    "sz_rock",
+    "sz_fullrestore"
+   ],
+   "items": [
+    "tm06",
+    "great_ball",
+    "max_ether",
+    "safari_ball",
+    "bait",
+    "rock"
+   ],
+   "trainers": [
+    "route16_youngster",
+    "route16_lass",
+    "route17_biker_a",
+    "route17_biker_b",
+    "fuchsia_gym_trainer_a",
+    "fuchsia_gym_trainer_b",
+    "koga"
+   ],
    "badge": "soul"
   },
   {
    "id": "saffron_gym",
    "name": "Saffron Gym (Sabrina) + Silph Co. tower",
    "status": "implemented",
-   "maps": ["saffron_gym"],
-   "flags": ["sgym_a_done", "sgym_b_done", "sabrina_defeated"],
-   "items": ["tm46"],
-   "trainers": ["saffron_gym_trainer_a", "saffron_gym_trainer_b", "sabrina"],
+   "maps": [
+    "saffron_gym"
+   ],
+   "flags": [
+    "sgym_a_done",
+    "sgym_b_done",
+    "sabrina_defeated"
+   ],
+   "items": [
+    "tm46"
+   ],
+   "trainers": [
+    "saffron_gym_trainer_a",
+    "saffron_gym_trainer_b",
+    "sabrina"
+   ],
    "badge": "marsh"
   },
   {
    "id": "cinnabar",
    "name": "Route 18 / Cinnabar Island + Gym + Mansion lobby",
    "status": "implemented",
-   "maps": ["route18", "cinnabar_island", "cinnabar_mart", "cinnabar_center", "cinnabar_gym", "cinnabar_house", "cinnabar_mansion"],
-   "flags": ["r18a_done", "r18b_done", "cgym_a_done", "cgym_b_done", "blaine_defeated"],
-   "items": ["tm38", "max_potion", "full_restore"],
-   "trainers": ["route18_swimmer_a", "route18_swimmer_b", "cinnabar_gym_trainer_a", "cinnabar_gym_trainer_b", "blaine"],
+   "maps": [
+    "route18",
+    "cinnabar_island",
+    "cinnabar_mart",
+    "cinnabar_center",
+    "cinnabar_gym",
+    "cinnabar_house",
+    "cinnabar_mansion"
+   ],
+   "flags": [
+    "r18a_done",
+    "r18b_done",
+    "cgym_a_done",
+    "cgym_b_done",
+    "blaine_defeated"
+   ],
+   "items": [
+    "tm38",
+    "max_potion",
+    "full_restore"
+   ],
+   "trainers": [
+    "route18_swimmer_a",
+    "route18_swimmer_b",
+    "cinnabar_gym_trainer_a",
+    "cinnabar_gym_trainer_b",
+    "blaine"
+   ],
    "badge": "volcano"
   },
   {
    "id": "viridian_gym",
    "name": "Viridian Gym (Giovanni)",
    "status": "implemented",
-   "maps": ["viridian_gym_lobby", "viridian_gym"],
-   "flags": ["vgym_a_done", "vgym_b_done", "giovanni_defeated", "earth_badge"],
-   "items": ["tm26"],
-   "trainers": ["viridian_gym_trainer_a", "viridian_gym_trainer_b", "giovanni"],
+   "maps": [
+    "viridian_gym_lobby",
+    "viridian_gym"
+   ],
+   "flags": [
+    "vgym_a_done",
+    "vgym_b_done",
+    "giovanni_defeated",
+    "earth_badge"
+   ],
+   "items": [
+    "tm26"
+   ],
+   "trainers": [
+    "viridian_gym_trainer_a",
+    "viridian_gym_trainer_b",
+    "giovanni"
+   ],
    "badge": "earth"
   },
   {
    "id": "elite_four",
    "name": "Route 22 / Indigo Plateau / Elite Four / Champion",
    "status": "implemented",
-   "maps": ["route22", "indigo_plateau", "indigo_center", "indigo_house", "elite_four_hall"],
-   "flags": ["r22a_done", "r22_gate_open", "lorelei_defeated", "bruno_defeated", "agatha_defeated", "lance_defeated", "champion_defeated"],
-   "items": ["full_restore"],
-   "trainers": ["route22_youngster", "lorelei", "bruno", "agatha", "lance", "champion"],
+   "maps": [
+    "route22",
+    "indigo_plateau",
+    "indigo_center",
+    "indigo_house",
+    "elite_four_hall"
+   ],
+   "flags": [
+    "r22a_done",
+    "r22_gate_open",
+    "lorelei_defeated",
+    "bruno_defeated",
+    "agatha_defeated",
+    "lance_defeated",
+    "champion_defeated"
+   ],
+   "items": [
+    "full_restore"
+   ],
+   "trainers": [
+    "route22_youngster",
+    "lorelei",
+    "bruno",
+    "agatha",
+    "lance",
+    "champion"
+   ],
    "badge": null
   }
  ]

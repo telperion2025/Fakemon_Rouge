@@ -127,6 +127,18 @@ class OverworldScene(Scene):
         # repel
         if st.repel_steps > 0:
             st.repel_steps -= 1
+        # Safari Zone: each step in the zone burns one of the 500 entry steps
+        if st.flags.get('safari_active') and self.world.current == 'safari_zone':
+            steps = st.vars.get('safari_steps', 0) - 1
+            st.vars['safari_steps'] = steps
+            if steps <= 0:
+                self.run_script([
+                    ['text', "WARDEN (from the gate): You're out of steps!"],
+                    ['text', 'The Safari Game is over!'],
+                    ['clear_flag', 'safari_active'],
+                    ['take_item', 'safari_ball', 99],
+                    ['warp', 'fuchsia_safari', 4, 1, 'S']])
+                return
         # warp tiles (doors/stairs/holes)
         m = self.world.get_map(self.world.current)
         wp = m.warp_at(p.x, p.y)
@@ -173,6 +185,15 @@ class OverworldScene(Scene):
 
     def _after_wild(self, won):
         self.encounters.after_battle()
+        st = self.game.state
+        # Safari Game ends when the balls run out too
+        if st.flags.get('safari_active') and self.world.current == 'safari_zone':
+            if st.count_item('safari_ball') == 0:
+                self.run_script([
+                    ['text', 'You used up all your SAFARI BALLS!'],
+                    ['text', 'The Safari Game is over!'],
+                    ['clear_flag', 'safari_active'],
+                    ['warp', 'fuchsia_safari', 4, 1, 'S']])
 
     def encounters_after_battle(self):
         self.encounters.after_battle()

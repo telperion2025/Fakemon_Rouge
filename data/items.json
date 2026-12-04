@@ -289,6 +289,24 @@
   "ball": 1.5,
   "usable_battle": true
  },
+ "bait": {
+  "name": "Bait",
+  "pocket": "items",
+  "price": 0,
+  "sell": 0,
+  "desc": "Bait to lure wild Fakemon - easier to catch.",
+  "usable_battle": true,
+  "bait": true
+ },
+ "rock": {
+  "name": "Rock",
+  "pocket": "items",
+  "price": 0,
+  "sell": 0,
+  "desc": "A thrown rock angers wild Fakemon - harder to catch.",
+  "usable_battle": true,
+  "rock": true
+ },
  "master_ball": {
   "name": "Master Ball",
   "pocket": "balls",
@@ -467,9 +485,9 @@
  "exp_all": {
   "name": "Exp. All",
   "pocket": "items",
-  "price": 0,
-  "sell": 10,
-  "desc": "Shares EXP with the party.",
+  "price": 9800,
+  "sell": 4900,
+  "desc": "Shares EXP with the whole party.",
   "exp_all": true
  },
  "bicycle": {

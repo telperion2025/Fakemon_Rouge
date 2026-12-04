@@ -109,7 +109,8 @@ Tower (rival battle at the top) → Route 10 → Rock Tunnel → Route 9 → bac
 Cerulean City → back through the tunnel → Route 8 → Celadon City → Celadon Gym
 (Erika, Rainbow Badge) → Route 7 → Saffron City (+Silph Co. lobby, Saffron Gym
 with Sabrina, Marsh Badge) → Route 16 → Route 17 (Cycling Road) → Fuchsia City
-(+Safari Zone lobby, Fuchsia Gym with Koga, Soul Badge) → Route 18 → Cinnabar
+(+Safari Zone with entry fee, 500-step counter, safari-only balls and bait/rock,
+Fuchsia Gym with Koga, Soul Badge) → Route 18 → Cinnabar
 Island (+Mansion lobby, Cinnabar Gym with Blaine, Volcano Badge) → Viridian Gym
 (Giovanni, Earth Badge) → Route 22 → Indigo Plateau → Elite Four + Champion,
 with seamless map-edge connections.

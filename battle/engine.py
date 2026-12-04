@@ -70,6 +70,8 @@ class BattleScene(Scene):
             self.intro_text = '%s %s wants to battle!' % (t['cls'], t['name']) if t['cls'] != 'Rival' else '%s wants to battle!' % t['name']
             self.enemy_sprite_name = t.get('sprite')
         self.ai = TrainerAI(self.enemy_side.trainer_data['ai'] if self.is_trainer else 'basic', self.rng)
+        # Safari Zone battle rules: only SAFARI BALLs, no running
+        self.in_safari = bool(game.state.flags.get('safari_active')) and game.state.map_id == 'safari_zone'
         # ui state
         self.msg = []          # queue of (text, sfx)
         self.cur_text = None
@@ -224,11 +226,35 @@ class BattleScene(Scene):
 
     def _build_bag(self):
         st = self.game.state
+        if self.in_safari:
+            self.bag_items = ['safari_ball'] if st.count_item('safari_ball') > 0 else []
+            return
         self.bag_items = [iid for iid, c in st.bag.items() if self.data.item(iid).get('usable_battle')]
 
     def _use_bag_item(self, item_id):
         st = self.game.state
         item = self.data.item(item_id)
+        if self.in_safari and item_id != 'safari_ball':
+            self._enqueue(["Can't use that in the Safari Zone!", 'bump'])
+            self.phase = 'msg'
+            return
+        if item.get('bait') or item.get('rock'):
+            foe = self.enemy_side.current
+            if self.is_trainer or foe is None:
+                self._enqueue(["It won't have any effect.", 'bump'])
+                self.phase = 'msg'
+                return
+            if item.get('bait'):
+                foe._baited = True
+                self._enqueue(['%s threw some BAIT!' % st.name, None])
+            else:
+                foe._rocked = True
+                self._enqueue(['%s threw a ROCK!' % st.name, None])
+            st.remove_item(item_id)
+            self.game.audio.play_sfx('throw')
+            self.actions['player'] = ('item', item_id)
+            self._enemy_action()
+            return
         if item.get('ball'):
             st.remove_item(item_id)
             self.actions['player'] = ('ball', item_id)
@@ -264,6 +290,10 @@ class BattleScene(Scene):
         self.phase = 'msg'
 
     def _try_run(self):
+        if self.in_safari:
+            self._enqueue(["No! There's no running from a Safari battle!", 'bump'])
+            self.phase = 'msg'
+            return
         if self.is_trainer:
             self._enqueue(['No! There\'s no running from a trainer battle!', 'bump'])
             self.phase = 'msg'
@@ -377,6 +407,8 @@ class BattleScene(Scene):
         item = self.data.item(item_id)
         self._enqueue(['%s threw a %s!' % (self.game.state.name, item['name'].upper()), 'throw'])
         caught, wobbles, msg = self.capture_logic.attempt(target, item_id, self.rng)
+        if self.in_safari and not caught and st.count_item('safari_ball') == 0:
+            self._enqueue(['Out of SAFARI BALLS!', None])
         total = self._anim(10 + wobbles * 8)     # ball flight + wobbles
         self.catch_anim = total
         self._catch_total = max(1, total)
@@ -627,6 +659,11 @@ class BattleScene(Scene):
                 m = self.player_side.mons[i]
                 if not m.fainted:
                     self._award_exp(m, exp)
+            # EXP. ALL item: non-participants get half share too
+            if self.game.state.count_item('exp_all') > 0:
+                for i, m in enumerate(self.player_side.mons):
+                    if not m.fainted and i not in self.player_side.participants:
+                        self._award_exp(m, max(1, exp // 2))
             if self._alive_mons(self.enemy_side):
                 self._enemy_send_next()
             else:
