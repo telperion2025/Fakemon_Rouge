@@ -42,7 +42,7 @@ class ModernStrategy(DamageStrategy):
         rand = rng.uniform(0.85, 1.0)
         burn = 0.5 if (user.status == 'BRN' and cat == 'physical') else 1.0
         dmg = math.floor(base * crit_mult(crit) * rand * stab * eff * burn)
-        return max(1, dmg), eff, crit
+        return max(1, min(dmg, 999)), eff, crit   # 999 cap shared with Gen1Strategy
 
 def crit_mult(crit):
     return 1.5 if crit else 1.0

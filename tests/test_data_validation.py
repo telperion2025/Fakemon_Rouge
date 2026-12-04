@@ -55,6 +55,39 @@ def test_warps_bidirectional_and_valid():
             back = any(w['to'] == m['id'] for w in target.get('warps', []))
             assert back, ('not bidirectional', m['id'], wp['to'])
 
+def test_warps_on_walkable_tiles():
+    """Warp tiles must be walkable: try_step blocks solid tiles before the warp
+    check, so a warp on a solid tile (cave_hole mouth, sign) is unreachable."""
+    tilesets = {}
+    for f in os.listdir(os.path.join(DATA, 'tilesets')):
+        tilesets[f[:-5]] = json.load(open(os.path.join(DATA, 'tilesets', f)))
+    for f in os.listdir(os.path.join(DATA, 'maps')):
+        m = json.load(open(os.path.join(DATA, 'maps', f)))
+        def props_at(x, y):
+            merged = {}
+            for ln, rows in m['layers'].items():
+                ch = rows[y][x]
+                if ch == '.' and ln != 'ground':
+                    continue
+                v = m['legend'][ch]
+                ts, tile = v.split(':', 1) if ':' in v else (m['tileset'], v)
+                merged.update(tilesets[ts].get('props', {}).get(tile, {}))
+            return merged
+        for wp in m.get('warps', []):
+            if wp.get('event'):
+                continue
+            assert not props_at(wp['x'], wp['y']).get('solid'), \
+                ('warp on solid tile is unreachable', m['id'], wp)
+        # warp targets must not land on another warp tile (would bounce back)
+        warp_tiles = {(w['x'], w['y']) for w in m.get('warps', []) if not w.get('event')}
+        for wp in m.get('warps', []):
+            if wp.get('event'):
+                continue
+            target = json.load(open(os.path.join(DATA, 'maps', wp['to'] + '.json')))
+            assert (wp['x2'], wp['y2']) not in \
+                {(w['x'], w['y']) for w in target.get('warps', []) if not w.get('event')}, \
+                ('warp target is itself a warp (bounce loop)', m['id'], wp)
+
 def test_connections_symmetric():
     conns = load('map_connections.json')
     maps = {json.load(open(os.path.join(DATA, 'maps', f)))['id'] for f in os.listdir(os.path.join(DATA, 'maps'))}
