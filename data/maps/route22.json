@@ -1,0 +1,216 @@
+{
+ "id": "route22",
+ "name": "ROUTE 22",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 12,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttt",
+   "t....G.....t",
+   "tG......G..t",
+   "t..G..G....t",
+   "t.......f.Gt",
+   "t.G..f.....t",
+   "t........G.t",
+   "tG..G.....Gt",
+   "t.n....G.n.t",
+   "pppppppppppp",
+   "p..........p",
+   "ttGttttttGtt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [],
+ "npcs": [
+  {
+   "id": "r22a",
+   "sprite": "youngster",
+   "x": 8,
+   "y": 5,
+   "dir": "N",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route22_youngster",
+   "flag": "r22a_done",
+   "dialog": "route22_youngster"
+  },
+  {
+   "id": "gate_guard",
+   "sprite": "guard",
+   "x": 2,
+   "y": 9,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "if_flag",
+     "earth_badge",
+     [
+      [
+       "text",
+       "GUARD: The EARTH BADGE! You may pass to INDIGO PLATEAU!"
+      ],
+      [
+       "set_flag",
+       "r22_gate_open"
+      ],
+      [
+       "move_npc",
+       "gate_guard",
+       2,
+       7,
+       "N"
+      ]
+     ],
+     [
+      [
+       "text",
+       "GUARD: Halt! Only trainers with the EARTH BADGE may pass to INDIGO PLATEAU!"
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 16,
+     "level": 30,
+     "weight": 20
+    },
+    {
+     "species": 19,
+     "level": 30,
+     "weight": 20
+    },
+    {
+     "species": 20,
+     "level": 31,
+     "weight": 10
+    },
+    {
+     "species": 56,
+     "level": 31,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 31,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 32,
+     "weight": 10
+    },
+    {
+     "species": 19,
+     "level": 32,
+     "weight": 5
+    },
+    {
+     "species": 20,
+     "level": 32,
+     "weight": 5
+    },
+    {
+     "species": 56,
+     "level": 33,
+     "weight": 5
+    },
+    {
+     "species": 21,
+     "level": 33,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 10,
+   "y": 1,
+   "item": "full_restore",
+   "count": 1,
+   "flag": "r22_h_fullrestore"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_west",
+   "x": 2,
+   "y": 8,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 22 - VIRIDIAN CITY west"
+    ]
+   ]
+  },
+  {
+   "id": "sign_east",
+   "x": 9,
+   "y": 8,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 22 - INDIGO PLATEAU east! (EAST BADGE gate ahead)"
+    ]
+   ]
+  }
+ ]
+}

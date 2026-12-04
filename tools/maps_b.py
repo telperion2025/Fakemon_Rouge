@@ -358,6 +358,8 @@ def build():
         {'a': 'route17', 'edge_a': 'S', 'b': 'fuchsia_city', 'edge_b': 'N', 'offset': 6},
         {'a': 'route18', 'edge_a': 'W', 'b': 'fuchsia_city', 'edge_b': 'E', 'offset': 0},
         {'a': 'route18', 'edge_a': 'E', 'b': 'cinnabar_island', 'edge_b': 'W', 'offset': 0},
+        {'a': 'route22', 'edge_a': 'W', 'b': 'viridian_city', 'edge_b': 'E', 'offset': 0},
+        {'a': 'route22', 'edge_a': 'E', 'b': 'indigo_plateau', 'edge_b': 'W', 'offset': 0},
     ])
 
 if __name__ == '__main__':

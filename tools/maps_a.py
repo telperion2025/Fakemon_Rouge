@@ -182,6 +182,7 @@ def build():
     border(g, 't')
     g.hline(11, 11, 0, 'p')     # north -> Route 2 (old man gate, 1-wide)
     g.hline(11, 12, 19, 'p')    # south -> Route 1
+    g.vline(23, 9, 10, 'p')     # east -> Route 22 (Indigo Plateau)
     g.vline(11, 0, 19, 'p')
     g.hline(3, 20, 8, 'p')      # street to mart/center/gym
     g.hline(3, 20, 16, 'p')     # street to houses
@@ -197,7 +198,7 @@ def build():
     g.set(9, 2, 'Y')                   # gym sign
     house(g, 3, 12)                    # house door (5,16)
     house(g, 16, 12)                   # house door (18,16)
-    g.set(10, 10, 'n'); g.set(13, 17, 'n')
+    g.set(10, 10, 'n'); g.set(13, 17, 'n'); g.set(22, 8, 'n')
     write(M('viridian_city', 'VIRIDIAN CITY', 'overworld', legend(OW, TOWN),
         g.rows(),
         warps=[
@@ -232,6 +233,7 @@ def build():
         events=[
             {'id': 'sign_city', 'x': 10, 'y': 10, 'trigger': 'interact', 'script': [['text', 'VIRIDIAN CITY - The Eternally Green Paradise']]} ,
             {'id': 'sign_gate', 'x': 13, 'y': 17, 'trigger': 'interact', 'script': [['text', 'ROUTE 2 north - VIRIDIAN FOREST beyond']]} ,
+            {'id': 'sign_east', 'x': 22, 'y': 8, 'trigger': 'interact', 'script': [['text', 'ROUTE 22 east - INDIGO PLATEAU (EAST BADGE needed)!']]} ,
         ],
         scripts={
             'old_man': [

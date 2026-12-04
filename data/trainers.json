@@ -1944,5 +1944,270 @@
   "intro": "GIOVANNI: Hah! You are 7 badges strong... but GROUND types will end you!",
   "win": "This... cannot be!",
   "lose": "You earned the EARTH BADGE!"
+ },
+ "route22_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 960,
+  "party": [
+   {
+    "species": 56,
+    "level": 33,
+    "moves": [
+     "Scratch",
+     "Leer",
+     "Fury Attack"
+    ]
+   },
+   {
+    "species": 16,
+    "level": 33,
+    "moves": [
+     "Gust",
+     "Sand-Attack",
+     "Quick Attack"
+    ]
+   }
+  ],
+  "intro": "INDIGO PLATEAU is east! Only champions pass!",
+  "win": "Blocked!",
+  "lose": "You win!"
+ },
+ "lorelei": {
+  "name": "LORELEI",
+  "cls": "Elite Four",
+  "sprite": "elite_lorelei",
+  "ai": "elite",
+  "prize": 5400,
+  "gym": null,
+  "badge": null,
+  "party": [
+   {
+    "species": 87,
+    "level": 54,
+    "moves": [
+     "Ice Beam",
+     "Blizzard",
+     "Psychic",
+     "Surf"
+    ]
+   },
+   {
+    "species": 124,
+    "level": 56,
+    "moves": [
+     "Blizzard",
+     "Psychic",
+     "Hypnosis"
+    ]
+   },
+   {
+    "species": 91,
+    "level": 56,
+    "moves": [
+     "Ice Beam",
+     "Blizzard",
+     "Surf"
+    ]
+   }
+  ],
+  "intro": "LORELEI: Welcome to the INDIGO PLATEAU! Ice types freeze all!",
+  "win": "How... dare you...",
+  "lose": "You may pass!"
+ },
+ "bruno": {
+  "name": "BRUNO",
+  "cls": "Elite Four",
+  "sprite": "elite_bruno",
+  "ai": "elite",
+  "prize": 5600,
+  "gym": null,
+  "badge": null,
+  "party": [
+   {
+    "species": 68,
+    "level": 54,
+    "moves": [
+     "Karate Chop",
+     "Body Slam",
+     "Earthquake",
+     "Rock Slide"
+    ]
+   },
+   {
+    "species": 95,
+    "level": 56,
+    "moves": [
+     "Tackle",
+     "Rock Slide",
+     "Earthquake",
+     "Bide"
+    ]
+   },
+   {
+    "species": 68,
+    "level": 58,
+    "moves": [
+     "Karate Chop",
+     "Body Slam",
+     "Slash"
+    ]
+   }
+  ],
+  "intro": "BRUNO: My fighting FAKEMON will crush you!",
+  "win": "Impossible...",
+  "lose": "Go on!"
+ },
+ "agatha": {
+  "name": "AGATHA",
+  "cls": "Elite Four",
+  "sprite": "elite_agatha",
+  "ai": "elite",
+  "prize": 5800,
+  "gym": null,
+  "badge": null,
+  "party": [
+   {
+    "species": 94,
+    "level": 54,
+    "moves": [
+     "Night Shade",
+     "Confuse Ray",
+     "Toxic",
+     "Dream Eater"
+    ]
+   },
+   {
+    "species": 93,
+    "level": 56,
+    "moves": [
+     "Hypnosis",
+     "Dream Eater",
+     "Night Shade"
+    ]
+   },
+   {
+    "species": 110,
+    "level": 58,
+    "moves": [
+     "Toxic",
+     "Sludge",
+     "Night Shade"
+    ]
+   }
+  ],
+  "intro": "AGATHA: Ghosts and poison... you cannot escape!",
+  "win": "You... escaped...",
+  "lose": "Onward!"
+ },
+ "lance": {
+  "name": "LANCE",
+  "cls": "Elite Four",
+  "sprite": "elite_lance",
+  "ai": "elite",
+  "prize": 6000,
+  "gym": null,
+  "badge": null,
+  "party": [
+   {
+    "species": 148,
+    "level": 56,
+    "moves": [
+     "Dragon Rage",
+     "Hyper Beam",
+     "Blizzard",
+     "Thunder"
+    ]
+   },
+   {
+    "species": 130,
+    "level": 58,
+    "moves": [
+     "Hydro Pump",
+     "Hyper Beam",
+     "Blizzard",
+     "Dragon Rage"
+    ]
+   },
+   {
+    "species": 149,
+    "level": 60,
+    "moves": [
+     "Hyper Beam",
+     "Dragon Rage",
+     "Agility",
+     "Blizzard"
+    ]
+   }
+  ],
+  "intro": "LANCE: Dragons are the strongest! No one can defeat me!",
+  "win": "The dragon... falls...",
+  "lose": "The CHAMPION awaits!"
+ },
+ "champion": {
+  "name": "RIVAL",
+  "cls": "Champion",
+  "sprite": "rival",
+  "ai": "elite",
+  "prize": 9900,
+  "gym": null,
+  "badge": null,
+  "party": [
+   {
+    "species": 18,
+    "level": 59,
+    "moves": [
+     "Gust",
+     "Sand-Attack",
+     "Quick Attack",
+     "Whirlwind"
+    ]
+   },
+   {
+    "species": 65,
+    "level": 61,
+    "moves": [
+     "Psychic",
+     "Recover",
+     "Confusion",
+     "Disable"
+    ]
+   },
+   {
+    "species": 20,
+    "level": 58,
+    "moves": [
+     "Tackle",
+     "Tail Whip",
+     "Quick Attack",
+     "Hyper Fang"
+    ]
+   },
+   {
+    "species": 59,
+    "level": 60,
+    "moves": [
+     "Fire Blast",
+     "Bite",
+     "Slash",
+     "Agility"
+    ]
+   },
+   {
+    "species": 9,
+    "level": 62,
+    "moves": [
+     "Hydro Pump",
+     "Blizzard",
+     "Surf",
+     "Bite"
+    ]
+   }
+  ],
+  "intro": "RIVAL: {player}! I became CHAMPION before you! Now... the final battle!",
+  "win": "RIVAL: ...Not bad. Not bad at all!",
+  "lose": "RIVAL: Hah! I'm still the best!"
  }
 }

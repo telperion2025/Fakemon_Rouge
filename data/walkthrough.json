@@ -184,12 +184,12 @@
   },
   {
    "id": "elite_four",
-   "name": "Indigo Plateau / Elite Four / Champion",
-   "status": "planned",
-   "maps": [],
-   "flags": [],
-   "items": [],
-   "trainers": [],
+   "name": "Route 22 / Indigo Plateau / Elite Four / Champion",
+   "status": "implemented",
+   "maps": ["route22", "indigo_plateau", "indigo_center", "indigo_house", "elite_four_hall"],
+   "flags": ["r22a_done", "r22_gate_open", "lorelei_defeated", "bruno_defeated", "agatha_defeated", "lance_defeated", "champion_defeated"],
+   "items": ["full_restore"],
+   "trainers": ["route22_youngster", "lorelei", "bruno", "agatha", "lance", "champion"],
    "badge": null
   }
  ]
