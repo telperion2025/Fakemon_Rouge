@@ -43,9 +43,9 @@
    "t..RRRRR.RRRRRR.RRRRR..t",
    "t..RRRRR.HOHHOH.RRRRR..t",
    "t..HHOHH.HHddHH.HHOHH..t",
-   "t..HHdHHppppppppHHdHH..t",
-   "t..........pp..........t",
-   "t.........npp.n........t",
+   "t..HHdHHppppppppHHdHH.nt",
+   "t..........pp..........p",
+   "t.........npp.n........p",
    "t..........pp.......n..t",
    "t.fDDDDD...pp..DDDDDDDDt",
    "t..RRRRR...pp..RRRRRRRRt",
@@ -259,6 +259,18 @@
     [
      "text",
      "SAFARI ZONE - Catch rare FAKEMON in the wild!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_east",
+   "x": 22,
+   "y": 8,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 18 east - sea route to CINNABAR ISLAND!"
     ]
    ]
   }

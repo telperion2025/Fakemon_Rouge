@@ -1,0 +1,173 @@
+{
+ "id": "cinnabar_gym",
+ "name": "CINNABAR GYM",
+ "tileset": "interior",
+ "width": 14,
+ "height": 10,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs",
+  "k": "overworld:pokeball"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWWWWWW",
+   "WL,,,,,,,,,,LW",
+   "W,cccccccccc,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "WWWWWWccWWWWWW"
+  ],
+  "objects": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".k............",
+   ".............."
+  ],
+  "overlay": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ]
+ },
+ "warps": [
+  {
+   "x": 6,
+   "y": 9,
+   "to": "cinnabar_island",
+   "x2": 11,
+   "y2": 8,
+   "dir": "N"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "to": "cinnabar_island",
+   "x2": 12,
+   "y2": 8,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "cgym_a",
+   "sprite": "psychic",
+   "x": 2,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "cinnabar_gym_trainer_a",
+   "flag": "cgym_a_done",
+   "dialog": "cinnabar_gym_trainer_a"
+  },
+  {
+   "id": "cgym_b",
+   "sprite": "psychic",
+   "x": 11,
+   "y": 5,
+   "dir": "W",
+   "type": "sight",
+   "sight": 3,
+   "battle": "cinnabar_gym_trainer_b",
+   "flag": "cgym_b_done",
+   "dialog": "cinnabar_gym_trainer_b"
+  },
+  {
+   "id": "blaine",
+   "sprite": "gym_leader_blaine",
+   "x": 6,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "blaine",
+   "flag": "blaine_done",
+   "script": [
+    [
+     "text",
+     "BLAINE: Hah! Fire types are the hottest! My GYM is a furnace!"
+    ],
+    [
+     "battle",
+     "blaine",
+     "blaine_defeated"
+    ],
+    [
+     "give_badge",
+     "volcano"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "give_item",
+     "tm38",
+     1
+    ],
+    [
+     "set_flag",
+     "blaine_defeated"
+    ],
+    [
+     "text",
+     "BLAINE: Take TM38! You earned the VOLCANO BADGE!"
+    ]
+   ]
+  },
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 10,
+   "y": 8,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "GYM GUIDE: Fire is weak to WATER, GROUND, and ROCK!"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "x": 1,
+   "y": 8,
+   "item": "tm38",
+   "count": 1,
+   "flag": "gym_tm38",
+   "cond_flag": "blaine_defeated"
+  }
+ ],
+ "events": []
+}

@@ -175,7 +175,19 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 - [ ] FUCHSIA GYM: 2 ninja sightline trainers, then **KOGA** → **SOUL BADGE**
       + TM06 (Toxic); exit warp back to Fuchsia
 
-## 17. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
+## 17. Route 18 → Cinnabar Island → Cinnabar Gym — [ ] — Auto: `test_full_playthrough` — Frames: f2217–f2743
+
+- [ ] Fuchsia east seam into ROUTE 18 sea route (2 swimmer sightline trainers,
+      grass, signs, hidden Max Potion); Route 18 east seam into CINNABAR ISLAND
+- [ ] Cinnabar Island: mart, center, house, POKEMON MANSION lobby (ruins are a
+      later leg), signs, hidden Full Restore
+- [ ] CINNABAR GYM: 2 super-nerd sightline trainers, then **BLAINE** →
+      **VOLCANO BADGE** + TM38 (Fire Blast); exit warp back to Cinnabar
+- [ ] Also flips `saffron_gym` (Sabrina/Marsh) to implemented in
+      `data/walkthrough.json` — the gym was already built and fought in section
+      15 — so the volcano badge keeps the `badges_order` prefix invariant
+
+## 18. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
 
 - [ ] Every menu: text stays inside the 160×144 screen (regression-tested)
 - [ ] B always closes a menu; D-pad auto-repeats, A/B/START fire once per tap
@@ -190,9 +202,9 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 
 | Milestone | Test | Status |
 |-----------|------|--------|
-| Full scripted run house→Fuchsia Gym (Soul Badge) | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
+| Full scripted run house→Cinnabar Gym (Volcano Badge) | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
 | Walkthrough encoded as data | `tests/test_data_validation.py::test_walkthrough_data` (`data/walkthrough.json`) | passing |
-| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 2216 frames + log |
+| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 2743 frames + log |
 | Text always on screen | `test_review_fixes.py::test_no_text_outside_buffer` | passing |
 | No blank map cells / item balls on ground | `test_review_fixes.py::test_no_blank_map_cells` | passing |
 | Whiteout respawn at home/last center | `test_review_fixes.py::test_whiteout_respawn_at_home`, `test_heal_records_last_center` | passing |
@@ -206,10 +218,10 @@ python3 tools/capture_walkthrough.py docs/screenshots/walkthrough 10
 
 ## Known limits of this slice (see README "Playable slice")
 
-- Playable content ends at Fuchsia Gym (scripted run: 6 badges incl. Marsh and
-  Soul; data-encoded implemented prefix now includes Fuchsia/Soul, with
-  `saffron_gym`/Marsh still ordered after it per `badges_order`); the remaining
-  Kanto areas are planned stubs in `data/walkthrough.json` — same JSON schema,
-  engine already supports them
+- Playable content ends at Cinnabar Gym (scripted run: 7 badges through Volcano;
+  data-encoded implemented prefix includes Saffron Gym/Marsh and
+  Cinnabar/Volcano in `badges_order` sequence); the remaining areas (Viridian
+  Gym/Earth, Elite Four) are planned stubs in `data/walkthrough.json` — same
+  JSON schema, engine already supports them
 - No EXP-All, no trades, HM field use limited to Surf gating (water),
   no battle animations beyond the HP-bar flash, map-name toast is fixed 2 s

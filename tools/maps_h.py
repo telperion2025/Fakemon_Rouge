@@ -78,6 +78,7 @@ def build():
     g = G(24, 20)
     border(g, 't')
     g.hline(11, 12, 0, 'p')    # north -> Route 17
+    g.vline(23, 9, 10, 'p')    # east -> Route 18 (sea route to Cinnabar)
     g.vline(11, 0, 19, 'p'); g.vline(12, 0, 19, 'p')
     g.hline(3, 20, 8, 'p'); g.hline(3, 20, 16, 'p')
     for (x, y) in [(1,2),(5,2),(18,2),(22,3),(2,12),(6,13),(2,18),(8,18),(22,18)]:
@@ -91,7 +92,7 @@ def build():
     # SAFARI ZONE building x15-22 y12-16, doors (18,16),(19,16)
     g.rect(15, 12, 8, 1, 'D'); g.rect(15, 13, 8, 2, 'R'); g.rect(15, 15, 8, 1, 'H')
     g.set(16, 15, 'O'); g.set(21, 15, 'O'); g.rect(15, 16, 8, 1, 'H'); g.set(18, 16, 'd'); g.set(19, 16, 'd')
-    g.set(10, 10, 'n'); g.set(13, 17, 'n'); g.set(14, 10, 'n'); g.set(20, 11, 'n')
+    g.set(10, 10, 'n'); g.set(13, 17, 'n'); g.set(14, 10, 'n'); g.set(20, 11, 'n'); g.set(22, 8, 'n')
     write(M('fuchsia_city', 'FUCHSIA CITY', 'overworld', legend(OW, TOWN), g.rows(),
         warps=[
             {'x': 5, 'y': 8, 'to': 'fuchsia_mart', 'x2': 4, 'y2': 7, 'dir': 'S'},
@@ -117,6 +118,7 @@ def build():
             {'id': 'sign_north', 'x': 13, 'y': 17, 'trigger': 'interact', 'script': [['text', 'ROUTE 17 north - CYCLING ROAD to CELADON CITY!']]} ,
             {'id': 'sign_gym', 'x': 14, 'y': 10, 'trigger': 'interact', 'script': [["text", "FUCHSIA GYM (north) - KOGA's poison types!"]]} ,
             {'id': 'sign_safari', 'x': 20, 'y': 11, 'trigger': 'interact', 'script': [['text', 'SAFARI ZONE - Catch rare FAKEMON in the wild!']]} ,
+            {'id': 'sign_east', 'x': 22, 'y': 8, 'trigger': 'interact', 'script': [['text', 'ROUTE 18 east - sea route to CINNABAR ISLAND!']]} ,
         ]))
 
     simple_interior('fuchsia_center', 'FAKEMON CENTER', 'fuchsia_city', 18, 9, [

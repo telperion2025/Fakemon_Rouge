@@ -304,6 +304,22 @@ TRAINERS = {
    'party':[mon(109,37,['Tackle','Smog','Toxic']), mon(109,37,['Tackle','Sludge','Toxic']),
             mon(110,39,['Tackle','Smog','Sludge','Toxic'])],
    'intro':'KOGA: Fwahaha! Poison-type FAKEMON are the deadliest!','win':'You are strong... too strong!','lose':'You earned the SOUL BADGE!'},
+ 'route18_swimmer_a': {'name':'SWIMMER','cls':'Swimmer','sprite':'fisher','ai':'basic','prize':480,
+   'party':[mon(72,16,['Water Gun','Tackle']), mon(98,17,['Tackle','Water Gun'])],
+   'intro':'The sea route to CINNABAR is beautiful!','win':'Washed up...','lose':'You win!'},
+ 'route18_swimmer_b': {'name':'SWIMMER','cls':'Swimmer','sprite':'fisher','ai':'basic','prize':510,
+   'party':[mon(73,18,['Water Gun','Wrap']), mon(72,17,['Supersonic','Water Gun'])],
+   'intro':'I swam all the way from FUCHSIA!','win':'Sunk!','lose':'Dry victory!'},
+ 'cinnabar_gym_trainer_a': {'name':'SUPER NERD','cls':'Super Nerd','sprite':'psychic','ai':'basic','prize':1140,
+   'party':[mon(77,38,['Ember','Agility']), mon(58,38,['Ember','Bite'])],
+   'intro':'BLAINE is a fire fanatic!','win':'Singed...','lose':'Burned!'},
+ 'cinnabar_gym_trainer_b': {'name':'SUPER NERD','cls':'Super Nerd','sprite':'psychic','ai':'basic','prize':1200,
+   'party':[mon(58,39,['Ember','Bite','Agility']), mon(126,40,['Ember','Fire Blast','Tackle'])],
+   'intro':'Fire types rule this gym!','win':'Melted!','lose':'Blazing!'},
+ 'blaine': {'name':'BLAINE','cls':'Gym Leader','sprite':'gym_leader_blaine','ai':'elite','prize':4300,'gym':'cinnabar','badge':'volcano',
+   'party':[mon(58,42,['Ember','Bite','Agility','Fire Blast']), mon(77,40,['Ember','Fire Spin','Agility']),
+            mon(78,42,['Ember','Fire Blast','Agility','Stomp'])],
+   'intro':'BLAINE: Hah! Fire types are the hottest! My GYM is a furnace!','win':'You... put me out!','lose':'You earned the VOLCANO BADGE!'},
 }
 W('trainers.json', TRAINERS)
 

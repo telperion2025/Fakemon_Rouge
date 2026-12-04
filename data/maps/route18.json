@@ -1,0 +1,191 @@
+{
+ "id": "route18",
+ "name": "ROUTE 18",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 12,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttt",
+   "t....G.....t",
+   "tG......G..t",
+   "t..G..G....t",
+   "t.......f.Gt",
+   "t.G..f.....t",
+   "t........G.t",
+   "tG..G.....Gt",
+   "t.n....G.n.t",
+   "pppppppppppp",
+   "pppppppppppp",
+   "tttttttttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [],
+ "npcs": [
+  {
+   "id": "r18a",
+   "sprite": "fisher",
+   "x": 3,
+   "y": 4,
+   "dir": "S",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route18_swimmer_a",
+   "flag": "r18a_done",
+   "dialog": "route18_swimmer_a"
+  },
+  {
+   "id": "r18b",
+   "sprite": "fisher",
+   "x": 8,
+   "y": 5,
+   "dir": "N",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route18_swimmer_b",
+   "flag": "r18b_done",
+   "dialog": "route18_swimmer_b"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 20,
+   "slots": [
+    {
+     "species": 72,
+     "level": 30,
+     "weight": 20
+    },
+    {
+     "species": 98,
+     "level": 30,
+     "weight": 20
+    },
+    {
+     "species": 16,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 72,
+     "level": 31,
+     "weight": 10
+    },
+    {
+     "species": 98,
+     "level": 31,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 21,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 73,
+     "level": 32,
+     "weight": 5
+    },
+    {
+     "species": 90,
+     "level": 32,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 10,
+   "y": 1,
+   "item": "max_potion",
+   "count": 1,
+   "flag": "r18_h_maxpotion"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_west",
+   "x": 2,
+   "y": 8,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 18 - FUCHSIA CITY west"
+    ]
+   ]
+  },
+  {
+   "id": "sign_east",
+   "x": 9,
+   "y": 8,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 18 - CINNABAR ISLAND east!"
+    ]
+   ]
+  }
+ ]
+}
