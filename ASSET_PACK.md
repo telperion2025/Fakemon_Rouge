@@ -1,11 +1,15 @@
 # FakeMon Rouge — Asset Pack v1 (tiles, characters, full dex fallback set)
 
-All assets are drawn programmatically as original pixel art in the classic 4-shade
-Game Boy style, per the design document §9.1 pipeline: indexed PNGs, fixed
-palette, `gfx/` naming contract. Nothing is extracted from any ROM or
+All assets are drawn programmatically as original pixel art in a classic handheld
+style, per the design document §9.1 pipeline: indexed PNGs with per-asset
+**16-color palettes** (Commodore Amiga 1200-grade), `gfx/` naming contract.
+Slots 1–4 of every asset palette keep the classic 4-shade GB ramp
+(#f8f8d8 / #a8b820 / #506820 / #102010); slots 5–16 are per-tileset materials,
+per-species type-hue shade ramps, and per-character skin/cloth/hair/hat colors
+(see `tools/gfxlib.py`). Nothing is extracted from any ROM or
 copyrighted source; every pixel is computed by the included generator scripts.
 
-## Palette (fixed, index 0 = transparent)
+## Palette (index 0 = transparent; slots 1–4 fixed GB shades)
 
 | idx | hex |
 |-----|-----|
@@ -13,6 +17,7 @@ copyrighted source; every pixel is computed by the included generator scripts.
 | 2 (mid) | #a8b820 |
 | 3 (dark) | #506820 |
 | 4 (outline) | #102010 |
+| 5–16 | per-asset material colors (see `PALETTES` in `tools/gen_tiles.py`, `ramp_palette`/`char_pal` in `tools/gfxlib.py`) |
 
 ## Contents
 
@@ -24,8 +29,9 @@ gfx/
                         boulder, rock wall, cave hole, sign, fence, pokeball
     town        9 tiles  walls, brick, roofs, ridge, window, door, mart/pokemon
                         center/gym signs
-    interior   14 tiles  floors (wood/tile/carpet), wall, bookshelf, table,
-                        PC, TV, bed, plant, mart shelf, counter, stairs, door mat
+    interior   15 tiles  floors (wood/tile/carpet), wall, bookshelf, table,
+                        PC, TV, bed, plant, mart shelf, counter, stairs, door mat,
+                        mansion_floor (burnt ruin floor; encounter zone 'mansion')
     cave        6 tiles  floor x2, wall, rubble, water, ledge
   overworld/
     {character}.png                 sheet: rows = N/E/S/W, cols = stand/walk1/walk2
@@ -57,7 +63,7 @@ biped, bird, serpent, fish, blob, ghost, crab, star, plus feature tokens such as
 hand-pixelled 1:1 recreation is pure data work: drop the new PNGs at
 `gfx/battle/{front,back}/{dex:03d}.png`; no code change needed. The validation
 script (`validate_and_sheets.py`) re-checks the full contract:
-every species front+back present, 8-bit indexed, <=5-colour palette, 56x56.
+every species front+back present, 8-bit indexed, <=16-colour palette, 56x56.
 
 ## Regenerating
 

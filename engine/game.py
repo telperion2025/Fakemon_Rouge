@@ -26,6 +26,7 @@ class GameState:
         self.money = 3000
         self.badges = []
         self.flags = {}
+        self.vars = {}           # persistent numeric/string vars (script ops, safari steps)
         self.pokedex_seen = set()
         self.pokedex_caught = set()
         self.options = {'text_speed': 1, 'battle_anim': True, 'sound': True,
@@ -94,6 +95,7 @@ class GameState:
             'party': [p.to_dict() for p in self.party],
             'pc': [[p.to_dict() if p else None for p in box] for box in self.pc],
             'bag': self.bag, 'money': self.money, 'badges': self.badges, 'flags': self.flags,
+            'vars': self.vars,
             'pokedex_seen': sorted(self.pokedex_seen), 'pokedex_caught': sorted(self.pokedex_caught),
             'options': self.options, 'last_center': self.last_center,
             'play_time': self.play_time, 'repel_steps': self.repel_steps,
@@ -107,6 +109,7 @@ class GameState:
         self.party = [Pokemon.from_dict(p) for p in d['party']]
         self.pc = [[Pokemon.from_dict(p) if p else None for p in box] for box in d['pc']]
         self.bag = d['bag']; self.money = d['money']; self.badges = d['badges']; self.flags = d['flags']
+        self.vars = d.get('vars', {})
         self.pokedex_seen = set(d['pokedex_seen']); self.pokedex_caught = set(d['pokedex_caught'])
         self.options = d['options']; self.last_center = d['last_center']
         self.play_time = d.get('play_time', 0.0); self.repel_steps = d.get('repel_steps', 0)

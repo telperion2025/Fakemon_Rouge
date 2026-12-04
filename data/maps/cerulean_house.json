@@ -18,7 +18,8 @@
   "L": "interior:plant",
   "K": "interior:counter",
   "S": "interior:mart_shelf",
-  "U": "interior:stairs"
+  "U": "interior:stairs",
+  "x": "interior:mansion_floor"
  },
  "layers": {
   "ground": [
@@ -85,6 +86,28 @@
     [
      "text",
      "I traded my MACHOP... it evolved! ...in my dreams."
+    ]
+   ]
+  },
+  {
+   "id": "trader",
+   "sprite": "gentleman",
+   "x": 2,
+   "y": 3,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "TRADER: I always wanted an ABRA! Trade you my ABRA for your MACHOP!"
+    ],
+    [
+     "trade",
+     "trade_machop_abra"
+    ],
+    [
+     "text",
+     "TRADER: Come back anytime!"
     ]
    ]
   }

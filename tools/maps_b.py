@@ -168,8 +168,9 @@ def build():
     for (x, y) in [(3,3),(6,4),(15,3),(19,4),(5,9),(9,14),(16,10),(21,14),(7,18),(12,18),(17,20),(3,14),(20,18),(11,4),(14,20)]:
         g.set(x, y, 'o')
     g.set(2, 21, 'k'); g.set(21, 3, 'k'); g.set(11, 2, 'k'); g.set(19, 19, 'k')  # item balls: potion, TM12, TM01, moon stone
+    g.set(20, 3, 'b')   # boulder guarding the TM12 ball at (21,3) - HM04 Strength
     g.set(11, 15, 'n'); g.set(12, 15, 'n')  # fossil guy area sign? use events
-    write(M('mt_moon', 'MT. MOON', 'cave', legend(CAVE, {'k': 'overworld:pokeball', 'n': 'overworld:sign', 'c': 'overworld:cave_hole'}), g.rows(),
+    write(M('mt_moon', 'MT. MOON', 'cave', legend(CAVE, {'k': 'overworld:pokeball', 'n': 'overworld:sign', 'c': 'overworld:cave_hole', 'b': 'overworld:boulder'}), g.rows(),
         # edge warps sit one tile in from the 'c' mouth visuals: cave_hole is
         # solid, so a warp ON it could never be stepped onto (latent bug)
         warps=[{'x': 1, 'y': 11, 'to': 'route3', 'x2': 28, 'y2': 4, 'dir': 'W'},
@@ -283,7 +284,11 @@ def build():
         extra=lambda g: (g.set(1, 1, 'S'), g.set(8, 1, 'S'), g.set(1, 4, 'S'), g.set(8, 4, 'S')))
     simple_interior('cerulean_house', 'CERULEAN HOUSE', 'cerulean_city', 5, 17, [
         {'id': 'man', 'sprite': 'fisher', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',
-         'script': [['text', 'I traded my MACHOP... it evolved! ...in my dreams.']]}],
+         'script': [['text', 'I traded my MACHOP... it evolved! ...in my dreams.']]},
+        {'id': 'trader', 'sprite': 'gentleman', 'x': 2, 'y': 3, 'dir': 'E', 'type': 'static',
+         'script': [['text', 'TRADER: I always wanted an ABRA! Trade you my ABRA for your MACHOP!'],
+                    ['trade', 'trade_machop_abra'],
+                    ['text', 'TRADER: Come back anytime!']]}],
         extra=lambda g: (g.rect(1, 1, 3, 2, 'E'), g.set(7, 1, 'V'), g.rect(2, 4, 6, 2, 'T')))
     simple_interior('cerulean_house2', 'CERULEAN HOUSE', 'cerulean_city', 18, 17, [
         {'id': 'rocket_guy', 'sprite': 'rocker', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',

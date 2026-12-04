@@ -1,0 +1,163 @@
+{
+ "id": "mansion_f3",
+ "name": "POKEMON MANSION TOP",
+ "tileset": "interior",
+ "width": 10,
+ "height": 9,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs",
+  "x": "interior:mansion_floor",
+  "k": "overworld:pokeball"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWW",
+   "WxxxxxxxxW",
+   "WxxxxxxxxW",
+   "WxxccccxxW",
+   "WxxxxxxxxW",
+   "WxxxxxxxxW",
+   "WxxxxxxxxW",
+   "Wx.......W",
+   "WWWWUUWWWW"
+  ],
+  "objects": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".k........",
+   ".........."
+  ],
+  "overlay": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ]
+ },
+ "warps": [
+  {
+   "x": 4,
+   "y": 8,
+   "to": "mansion_f2",
+   "x2": 4,
+   "y2": 2,
+   "dir": "S"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "to": "mansion_f2",
+   "x2": 5,
+   "y2": 2,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "scientist3",
+   "sprite": "psychic",
+   "x": 8,
+   "y": 2,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "SCIENTIST: The top floor... MEWTWO was created here!"
+    ],
+    [
+     "battle",
+     "mansion_scientist_b",
+     "mansion_scientist_b_done"
+    ],
+    [
+     "text",
+     "SCIENTIST: It waits in the ashes..."
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "x": 1,
+   "y": 7,
+   "item": "max_revive",
+   "count": 1,
+   "flag": "mansion_maxrevive"
+  }
+ ],
+ "events": [
+  {
+   "id": "diary",
+   "x": 4,
+   "y": 3,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "A burned diary: '...it grew too strong. It waits in the ashes above.'"
+    ]
+   ]
+  }
+ ],
+ "encounters": {
+  "mansion": {
+   "rate": 40,
+   "slots": [
+    {
+     "species": 89,
+     "level": 38,
+     "weight": 25
+    },
+    {
+     "species": 110,
+     "level": 38,
+     "weight": 25
+    },
+    {
+     "species": 126,
+     "level": 39,
+     "weight": 15
+    },
+    {
+     "species": 88,
+     "level": 38,
+     "weight": 10
+    },
+    {
+     "species": 109,
+     "level": 38,
+     "weight": 10
+    },
+    {
+     "species": 150,
+     "level": 70,
+     "weight": 15
+    }
+   ]
+  }
+ }
+}

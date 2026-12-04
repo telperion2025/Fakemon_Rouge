@@ -1,6 +1,7 @@
 """Maps part H: the Fuchsia City leg of the walkthrough (GameFAQs 64175 order:
 Celadon -> Route 16 -> Route 17 (Cycling Road) -> Fuchsia City -> Fuchsia Gym,
-Soul Badge; Safari Zone lobby included, zone itself is a later leg).
+Soul Badge; plus the SAFARI ZONE gate lobby and the zone itself (entry fee,
+500-step counter, safari-only balls, bait/rock).
 
 Connections for this leg are owned by maps_b.py (it writes
 data/map_connections.json): route16.N<->celadon_city.S (offset 6),
@@ -131,14 +132,112 @@ def build():
          'script': [['text', '{mart:greeting}'], ['mart', ['potion', 'super_potion', 'hyper_potion', 'full_restore', 'poke_ball', 'great_ball', 'ultra_ball', 'antidote', 'parlyz_heal', 'burn_heal', 'awakening', 'full_heal', 'repel', 'super_repel', 'escape_rope', 'revive', 'safari_ball']]]}],
         extra=lambda g: (g.set(1, 1, 'S'), g.set(8, 1, 'S'), g.set(1, 4, 'S'), g.set(8, 4, 'S')))
     simple_interior('fuchsia_house', 'FUCHSIA HOUSE', 'fuchsia_city', 5, 17, [
+        {'id': 'trader', 'sprite': 'officer', 'x': 2, 'y': 3, 'dir': 'E', 'type': 'static',
+         'script': [['text', 'SWIMMER: My SEEL for your SLOWPOKE! Water for... slow. Deal!'],
+                    ['trade', 'trade_slowpoke_seel'],
+                    ['text', 'SWIMMER: Splash!']]},
         {'id': 'man', 'sprite': 'fisher', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',
-         'script': [["text", "MAN: KOGA used to be a ninja! Now he runs the FUCHSIA GYM!"]]}],
+         'script': [["if_not_flag", "got_hm03",
+                     [["text", "MAN: KOGA used to be a ninja! Now he runs the FUCHSIA GYM!"],
+                      ["give_item", "hm03", 1], ["set_flag", "got_hm03"],
+                      ["give_item", "hm04", 1], ["set_flag", "got_hm04"],
+                      ["text", "MAN: HM03 SURF and HM04 STRENGTH - the sea and the boulders obey now!"]],
+                     [["text", "MAN: KOGA used to be a ninja! Now he runs the FUCHSIA GYM!"]]]]}],
         extra=lambda g: (g.rect(1, 1, 3, 2, 'E'), g.set(7, 1, 'V'), g.rect(2, 4, 6, 2, 'T')))
-    # SAFARI ZONE lobby (the zone itself is a later leg)
-    simple_interior('fuchsia_safari', 'SAFARI ZONE', 'fuchsia_city', 18, 17, [
-        {'id': 'warden', 'sprite': 'fisher', 'x': 4, 'y': 1, 'dir': 'S', 'type': 'static',
-         'script': [["text", "WARDEN: Welcome to the SAFARI ZONE! ...The zone itself opens someday! Come back later!"]]}],
-        extra=lambda g: (g.set(1, 1, 'S'), g.set(8, 4, 'L')))
+    # SAFARI ZONE gate lobby: pay the warden, then the north gate (event-gated)
+    # warps into the zone itself
+    WARDEN_SCRIPT = [
+        ['if_flag', 'safari_active',
+         [["text", "WARDEN: You already paid! Head north through the gate!"]],
+         [
+             ['text', 'WARDEN: Welcome to the SAFARI ZONE! ¥500 buys 500 steps and 30 SAFARI BALLS!'],
+             ['menu', ['YES - ¥500', 'NO'], 'choice'],
+             ['if_var_eq', 'choice', 0,
+              [
+                  ['if_money', 500,
+                   [
+                       ['take_money', 500],
+                       ['give_item', 'safari_ball', 30],
+                       ['set_state_var', 'safari_steps', 500],
+                       ['set_flag', 'safari_active'],
+                       ['sound', 'item'],
+                       ['text', 'WARDEN: Head north through the gate. Good luck out there!'],
+                   ],
+                   [
+                       ['text', "WARDEN: You don't have enough money! Come back when you do!"],
+                   ]],
+              ],
+              [
+                  ['text', "WARDEN: Come back when you're ready!"],
+              ]],
+         ]],
+    ]
+    GATE_SCRIPT = [
+        ['if_flag', 'safari_active',
+         [['warp', 'safari_zone', 11, 16, 'N']],
+         [['text', 'WARDEN: You must pay the ¥500 entry fee at the counter first!']]],
+    ]
+    g = G(10, 9, '.')
+    border(g, 'W', 'NESW')
+    g.set(4, 8, 'm'); g.set(5, 8, 'm')          # south exit -> fuchsia_city
+    g.set(4, 0, 'm'); g.set(5, 0, 'm')          # north gate -> safari_zone (event-gated)
+    g.rect(1, 2, 3, 1, 'K')                     # counter (leaves x>=4 open for the gate path)
+    g.set(1, 1, 'S'); g.set(8, 4, 'L')
+    write(M('fuchsia_safari', 'SAFARI ZONE', 'interior', legend(INT), g.rows(),
+        warps=[{'x': 4, 'y': 8, 'to': 'fuchsia_city', 'x2': 18, 'y2': 17, 'dir': 'N'},
+               {'x': 5, 'y': 8, 'to': 'fuchsia_city', 'x2': 19, 'y2': 17, 'dir': 'N'},
+               {'x': 4, 'y': 0, 'to': 'safari_zone', 'x2': 11, 'y2': 16, 'dir': 'N', 'event': 'gate'},
+               {'x': 5, 'y': 0, 'to': 'safari_zone', 'x2': 12, 'y2': 16, 'dir': 'N', 'event': 'gate'}],
+        npcs=[{'id': 'warden', 'sprite': 'fisher', 'x': 4, 'y': 1, 'dir': 'S', 'type': 'static',
+               'script': WARDEN_SCRIPT}],
+        events=[],
+        scripts={'gate': GATE_SCRIPT}))
+
+    # ---------------- SAFARI ZONE 24x20 (the actual zone) ----------------
+    g = G(24, 20, '.')
+    border(g, 't', 'NESW')
+    g.rect(3, 3, 8, 5, 'G')                    # tall grass patches (encounters)
+    g.rect(14, 3, 7, 4, 'F')
+    g.rect(4, 11, 6, 5, 'F')
+    g.rect(15, 10, 6, 6, 'G')
+    g.rect(11, 5, 4, 3, 'w')                   # pond (needs SURF to cross)
+    g.rect(11, 1, 2, 18, 'p')                  # main path x=11,12 (south gate at y=18)
+    g.rect(1, 8, 22, 1, 'p')                   # east-west paths
+    g.rect(1, 14, 22, 1, 'p')
+    g.rect(8, 17, 3, 1, 'X'); g.rect(13, 17, 3, 1, 'X')   # gate fence posts
+    g.set(10, 2, 'n'); g.set(13, 9, 'n'); g.set(10, 15, 'n')
+    g.set(2, 18, 'b'); g.set(21, 18, 'b')
+    write(M('safari_zone', 'SAFARI ZONE', 'overworld', legend(OW), g.rows(),
+        warps=[{'x': 11, 'y': 18, 'to': 'fuchsia_safari', 'x2': 4, 'y2': 1, 'dir': 'S'},
+               {'x': 12, 'y': 18, 'to': 'fuchsia_safari', 'x2': 5, 'y2': 1, 'dir': 'S'}],
+        npcs=[{'id': 'ranger', 'sprite': 'officer', 'x': 16, 'y': 12, 'dir': 'W', 'type': 'look',
+               'script': [["text", "RANGER: Throw BAIT to calm them down, or a ROCK to anger them!"]]}],
+        encounters={'grass': {'rate': 40, 'slots': [
+            {'species': 29, 'level': 24, 'weight': 20},   # Nidoran F
+            {'species': 32, 'level': 24, 'weight': 20},   # Nidoran M
+            {'species': 46, 'level': 25, 'weight': 10},   # Paras
+            {'species': 102, 'level': 26, 'weight': 10},  # Exeggcute
+            {'species': 111, 'level': 28, 'weight': 10},  # Rhyhorn
+            {'species': 128, 'level': 28, 'weight': 6},   # Tauros
+            {'species': 115, 'level': 30, 'weight': 6},   # Kangaskhan
+            {'species': 113, 'level': 30, 'weight': 6},   # Chansey
+            {'species': 123, 'level': 30, 'weight': 6},   # Scyther
+            {'species': 127, 'level': 30, 'weight': 6},   # Pinsir
+        ]}},
+        hidden=[
+            {'x': 3, 'y': 3, 'item': 'safari_ball', 'count': 5, 'flag': 'sz_ball1'},
+            {'x': 20, 'y': 4, 'item': 'bait', 'count': 2, 'flag': 'sz_bait'},
+            {'x': 5, 'y': 15, 'item': 'rock', 'count': 2, 'flag': 'sz_rock'},
+            {'x': 18, 'y': 15, 'item': 'full_restore', 'count': 1, 'flag': 'sz_fullrestore'},
+        ],
+        events=[
+            {'id': 'sign_welcome', 'x': 10, 'y': 2, 'trigger': 'interact',
+             'script': [["text", "SAFARI ZONE - 500 steps, 30 SAFARI BALLS per entry. Catch rare FAKEMON!"]]} ,
+            {'id': 'sign_pond', 'x': 13, 'y': 9, 'trigger': 'interact',
+             'script': [["text", "A quiet pond. Something might be surfacing..."]]} ,
+            {'id': 'sign_tips', 'x': 10, 'y': 15, 'trigger': 'interact',
+             'script': [["text", "TIPS: BAIT raises the catch rate. You can't run from battles here!"]]} ,
+        ]))
 
     # ---------------- FUCHSIA GYM 14x10 ----------------
     g = G(14, 10, ',')

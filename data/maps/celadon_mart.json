@@ -18,7 +18,8 @@
   "L": "interior:plant",
   "K": "interior:counter",
   "S": "interior:mart_shelf",
-  "U": "interior:stairs"
+  "U": "interior:stairs",
+  "x": "interior:mansion_floor"
  },
  "layers": {
   "ground": [
@@ -115,7 +116,8 @@
       "x_accuracy",
       "guard_spec",
       "dire_hit",
-      "poke_doll"
+      "poke_doll",
+      "exp_all"
      ]
     ]
    ]
