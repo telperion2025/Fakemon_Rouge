@@ -1,0 +1,266 @@
+{
+ "id": "cinnabar_island",
+ "name": "CINNABAR ISLAND",
+ "tileset": "overworld",
+ "width": 24,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball",
+  "W": "town:wall",
+  "H": "town:house_wall",
+  "R": "town:roof",
+  "D": "town:roof_ridge",
+  "O": "town:window",
+  "d": "town:door",
+  "M": "town:mart_sign",
+  "C": "town:center_sign",
+  "Y": "town:gym_sign"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttppttttttttttt",
+   "t..........pp..........t",
+   "tf...f...Y.pp.....f....t",
+   "t........DDDDDD.......ft",
+   "t..DDMDD.RRRRRR.DDCDD..t",
+   "t..RRRRR.RRRRRR.RRRRR..t",
+   "t..RRRRR.HOHHOH.RRRRR..t",
+   "t..HHOHH.HHddHH.HHOHH..t",
+   "t..HHdHHppppppppHHdHH..t",
+   "p..........pp..........t",
+   "p.........npp.n........t",
+   "t..........pp.......n..t",
+   "t.fDDDDD...pp..DDDDDDDDt",
+   "t..RRRRR...pp..RRRRRRRRt",
+   "t..RRRRR...pp..RRRRRRRRt",
+   "t..HHOHH...pp..HOHHHHOHt",
+   "t..HHdHHpppppppHHHddHHHt",
+   "t..........ppn.........t",
+   "t.f.....f..pp.........ft",
+   "tttttttttttppttttttttttt"
+  ],
+  "objects": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ],
+  "overlay": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ]
+ },
+ "warps": [
+  {
+   "x": 5,
+   "y": 8,
+   "to": "cinnabar_mart",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "to": "cinnabar_center",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "to": "cinnabar_gym",
+   "x2": 6,
+   "y2": 8,
+   "dir": "S"
+  },
+  {
+   "x": 12,
+   "y": 7,
+   "to": "cinnabar_gym",
+   "x2": 7,
+   "y2": 8,
+   "dir": "S"
+  },
+  {
+   "x": 5,
+   "y": 16,
+   "to": "cinnabar_house",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 18,
+   "y": 16,
+   "to": "cinnabar_mansion",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 19,
+   "y": 16,
+   "to": "cinnabar_mansion",
+   "x2": 5,
+   "y2": 7,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "girl",
+   "sprite": "girl_twin",
+   "x": 9,
+   "y": 12,
+   "dir": "E",
+   "type": "wander"
+  },
+  {
+   "id": "scientist",
+   "sprite": "psychic",
+   "x": 8,
+   "y": 13,
+   "dir": "N",
+   "type": "look",
+   "script": [
+    [
+     "text",
+     "SCIENTIST: The POKEMON MANSION burned down years ago... but something still lurks inside!"
+    ]
+   ]
+  },
+  {
+   "id": "youngster",
+   "sprite": "youngster",
+   "x": 20,
+   "y": 18,
+   "dir": "W",
+   "type": "look",
+   "script": [
+    [
+     "text",
+     "CINNABAR GYM is north - BLAINE's fire types are scorching!"
+    ]
+   ]
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 0,
+   "slots": []
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 1,
+   "y": 18,
+   "item": "full_restore",
+   "count": 1,
+   "flag": "cin_h_fullrestore"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_island",
+   "x": 10,
+   "y": 10,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "CINNABAR ISLAND - A Volcanic Island!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_west",
+   "x": 13,
+   "y": 17,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 18 west - FUCHSIA CITY!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_gym",
+   "x": 14,
+   "y": 10,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "CINNABAR GYM (north) - BLAINE's fire types!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_mansion",
+   "x": 20,
+   "y": 11,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "POKEMON MANSION - burned ruins. Do not enter!"
+    ]
+   ]
+  }
+ ]
+}

@@ -145,5 +145,19 @@
   "b": "fuchsia_city",
   "edge_b": "N",
   "offset": 6
+ },
+ {
+  "a": "route18",
+  "edge_a": "W",
+  "b": "fuchsia_city",
+  "edge_b": "E",
+  "offset": 0
+ },
+ {
+  "a": "route18",
+  "edge_a": "E",
+  "b": "cinnabar_island",
+  "edge_b": "W",
+  "offset": 0
  }
 ]

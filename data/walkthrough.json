@@ -155,7 +155,7 @@
   {
    "id": "saffron_gym",
    "name": "Saffron Gym (Sabrina) + Silph Co. tower",
-   "status": "planned",
+   "status": "implemented",
    "maps": ["saffron_gym"],
    "flags": ["sgym_a_done", "sgym_b_done", "sabrina_defeated"],
    "items": ["tm46"],
@@ -164,12 +164,12 @@
   },
   {
    "id": "cinnabar",
-   "name": "Cinnabar Island + Gym + Mansion",
-   "status": "planned",
-   "maps": [],
-   "flags": [],
-   "items": [],
-   "trainers": [],
+   "name": "Route 18 / Cinnabar Island + Gym + Mansion lobby",
+   "status": "implemented",
+   "maps": ["route18", "cinnabar_island", "cinnabar_mart", "cinnabar_center", "cinnabar_gym", "cinnabar_house", "cinnabar_mansion"],
+   "flags": ["r18a_done", "r18b_done", "cgym_a_done", "cgym_b_done", "blaine_defeated"],
+   "items": ["tm38", "max_potion", "full_restore"],
+   "trainers": ["route18_swimmer_a", "route18_swimmer_b", "cinnabar_gym_trainer_a", "cinnabar_gym_trainer_b", "blaine"],
    "badge": "volcano"
   },
   {
