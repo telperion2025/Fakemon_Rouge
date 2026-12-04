@@ -133,8 +133,8 @@ def build():
         g.set(x, y, 'f')
     g.set(28, 3, 'n')
     write(M('route3', 'ROUTE 3', 'overworld', legend(OW), g.rows(),
-        warps=[{'x': 29, 'y': 4, 'to': 'mt_moon', 'x2': 1, 'y2': 11, 'dir': 'E'},
-               {'x': 29, 'y': 5, 'to': 'mt_moon', 'x2': 1, 'y2': 12, 'dir': 'E'}],
+        warps=[{'x': 29, 'y': 4, 'to': 'mt_moon', 'x2': 2, 'y2': 11, 'dir': 'E'},
+               {'x': 29, 'y': 5, 'to': 'mt_moon', 'x2': 2, 'y2': 12, 'dir': 'E'}],
         encounters={'grass': {'rate': 25, 'slots': [
             {'species': 16, 'level': 6, 'weight': 20}, {'species': 27, 'level': 6, 'weight': 20},
             {'species': 39, 'level': 7, 'weight': 10}, {'species': 21, 'level': 7, 'weight': 10},
@@ -170,10 +170,12 @@ def build():
     g.set(2, 21, 'k'); g.set(21, 3, 'k'); g.set(11, 2, 'k'); g.set(19, 19, 'k')  # item balls: potion, TM12, TM01, moon stone
     g.set(11, 15, 'n'); g.set(12, 15, 'n')  # fossil guy area sign? use events
     write(M('mt_moon', 'MT. MOON', 'cave', legend(CAVE, {'k': 'overworld:pokeball', 'n': 'overworld:sign', 'c': 'overworld:cave_hole'}), g.rows(),
-        warps=[{'x': 0, 'y': 11, 'to': 'route3', 'x2': 28, 'y2': 4, 'dir': 'W'},
-               {'x': 0, 'y': 12, 'to': 'route3', 'x2': 28, 'y2': 5, 'dir': 'W'},
-               {'x': 23, 'y': 8, 'to': 'route4', 'x2': 5, 'y2': 1, 'dir': 'S'},
-               {'x': 23, 'y': 9, 'to': 'route4', 'x2': 6, 'y2': 1, 'dir': 'S'}],
+        # edge warps sit one tile in from the 'c' mouth visuals: cave_hole is
+        # solid, so a warp ON it could never be stepped onto (latent bug)
+        warps=[{'x': 1, 'y': 11, 'to': 'route3', 'x2': 28, 'y2': 4, 'dir': 'W'},
+               {'x': 1, 'y': 12, 'to': 'route3', 'x2': 28, 'y2': 5, 'dir': 'W'},
+               {'x': 22, 'y': 8, 'to': 'route4', 'x2': 5, 'y2': 1, 'dir': 'S'},
+               {'x': 22, 'y': 9, 'to': 'route4', 'x2': 6, 'y2': 1, 'dir': 'S'}],
         encounters={'cave': {'rate': 30, 'slots': [
             {'species': 41, 'level': 8, 'weight': 20}, {'species': 74, 'level': 8, 'weight': 20},
             {'species': 46, 'level': 9, 'weight': 10}, {'species': 35, 'level': 9, 'weight': 10},
@@ -210,8 +212,8 @@ def build():
         g.set(x, y, 'f')
     g.set(2, 12, 'k')  # great ball
     write(M('route4', 'ROUTE 4', 'overworld', legend(OW), g.rows(),
-        warps=[{'x': 5, 'y': 0, 'to': 'mt_moon', 'x2': 22, 'y2': 8, 'dir': 'E'},
-               {'x': 6, 'y': 0, 'to': 'mt_moon', 'x2': 22, 'y2': 9, 'dir': 'E'}],
+        warps=[{'x': 5, 'y': 0, 'to': 'mt_moon', 'x2': 21, 'y2': 8, 'dir': 'E'},
+               {'x': 6, 'y': 0, 'to': 'mt_moon', 'x2': 21, 'y2': 9, 'dir': 'E'}],
         encounters={'grass': {'rate': 25, 'slots': [
             {'species': 23, 'level': 8, 'weight': 20}, {'species': 27, 'level': 8, 'weight': 20},
             {'species': 16, 'level': 10, 'weight': 10}, {'species': 21, 'level': 10, 'weight': 10},

@@ -22,8 +22,11 @@ class TitleScene(Scene):
                 self.game.scenes.push(NameScene(self.game))
             else:
                 data = save_mod.load_game(save_mod.SAVE_FILE)
-                if data:
-                    self.game.state.deserialize(data['state'])
+                if data and isinstance(data.get('state'), dict):
+                    try:
+                        self.game.state.deserialize(data['state'])
+                    except (KeyError, TypeError, ValueError):
+                        return  # malformed state dict: stay on the title screen
                     from battle.pokemon import Pokemon
                     Pokemon._nostalgia = self.game.state.options.get('nostalgia', False)
                     self.game.audio.play_music('pallet')

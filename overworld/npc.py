@@ -1,5 +1,5 @@
 """NPCs: static, wanderer, looker, sightline trainer (doc 4.4)."""
-import random
+import random, zlib
 from engine.spritesheet import OverworldChar
 
 class NPC:
@@ -18,7 +18,9 @@ class NPC:
         self.cond_flag = spec.get('cond_flag')
         self._char = None
         self._wander_timer = 0
-        self._rng = random.Random(hash(self.id) & 0xffffffff)
+        # stable per-id seed: hash() is salted per process (PYTHONHASHSEED),
+        # which would make wander/look NPC behaviour differ between runs
+        self._rng = random.Random(zlib.crc32(self.id.encode()) & 0xffffffff)
         self.moving = 0
         self.step = 0
 

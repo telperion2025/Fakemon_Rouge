@@ -112,3 +112,32 @@ def test_save_roundtrip(game, tmp_path):
 
 def test_migration_hook():
     assert save_mod.migrate({'schema': 0}) is not None or True  # schema 0 has no migration yet; must not crash
+
+def test_corrupt_save_does_not_crash(tmp_path, game):
+    # truncated/corrupt save.json must load as None, not raise (title CONTINUE path)
+    p = str(tmp_path / 'save.json')
+    open(p, 'w').write('{not json')
+    assert save_mod.load_game(p) is None
+    # valid JSON but wrong shape
+    open(p, 'w').write('{"hello": 1}')
+    assert save_mod.load_game(p) is None
+    open(p, 'w').write('[1, 2, 3]')
+    assert save_mod.load_game(p) is None
+    # missing file
+    assert save_mod.load_game(str(tmp_path / 'nope.json')) is None
+    # and the title scene's CONTINUE branch tolerates it
+    from ui.title import TitleScene
+    import engine.save as sm
+    old = sm.SAVE_FILE
+    sm.SAVE_FILE = p
+    try:
+        open(p, 'w').write('{corrupt')
+        ts = TitleScene(game)
+        if 'CONTINUE' in ts.options:
+            ts.menu = ts.options.index('CONTINUE')
+        from engine.input import Input
+        inp = Input()
+        inp.pressed.add('a')
+        ts.handle_input(inp)   # must not raise
+    finally:
+        sm.SAVE_FILE = old

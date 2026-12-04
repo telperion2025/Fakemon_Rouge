@@ -330,7 +330,8 @@ def build():
         g.set(x, y, 'G')
     for (x, y) in [(4,2),(7,5),(4,12),(7,18),(3,21)]:
         g.set(x, y, 'f')
-    g.set(0, 10, 'n'); g.set(0, 13, 'n')   # forest gate signs
+    g.vline(0, 10, 13, 'p')   # forest gate: warp tiles must be on walkable path (signs are solid), with a walkable approach
+    g.set(1, 10, 'n'); g.set(1, 13, 'n')   # forest gate signs
     write(M('route2', 'ROUTE 2', 'overworld', legend(OW),
         g.rows(),
         warps=[
@@ -345,8 +346,8 @@ def build():
             {'species': 19, 'level': 5, 'weight': 5}, {'species': 10, 'level': 6, 'weight': 5}]}},
         hidden=[{'x': 3, 'y': 18, 'item': 'hp_up', 'count': 1, 'flag': 'route2_h_hpup'}],
         events=[
-            {'id': 'sign_forest_s', 'x': 0, 'y': 10, 'trigger': 'interact', 'script': [['text', 'VIRIDIAN FOREST - beware of bug FAKEMON!']]} ,
-            {'id': 'sign_forest_n', 'x': 0, 'y': 13, 'trigger': 'interact', 'script': [['text', 'VIRIDIAN FOREST north exit']]} ,
+            {'id': 'sign_forest_s', 'x': 1, 'y': 10, 'trigger': 'interact', 'script': [['text', 'VIRIDIAN FOREST - beware of bug FAKEMON!']]} ,
+            {'id': 'sign_forest_n', 'x': 1, 'y': 13, 'trigger': 'interact', 'script': [['text', 'VIRIDIAN FOREST north exit']]} ,
         ]))
 
     # ---------------- VIRIDIAN FOREST 18x18 ----------------

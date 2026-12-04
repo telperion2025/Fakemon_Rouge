@@ -36,10 +36,10 @@
    "t....p.....t",
    "tG...p..G..t",
    "t.G..p...G.t",
-   "n..G.p.....t",
-   "t....p....Gt",
-   "t...fp.....t",
-   "n....p.....t",
+   "pn.G.p.....t",
+   "p....p....Gt",
+   "p...fp.....t",
+   "pn...p.....t",
    "tG...p..G..t",
    "t.G..p...G.t",
    "t..G.p.....t",
@@ -191,7 +191,7 @@
  "events": [
   {
    "id": "sign_forest_s",
-   "x": 0,
+   "x": 1,
    "y": 10,
    "trigger": "interact",
    "script": [
@@ -203,7 +203,7 @@
   },
   {
    "id": "sign_forest_n",
-   "x": 0,
+   "x": 1,
    "y": 13,
    "trigger": "interact",
    "script": [
