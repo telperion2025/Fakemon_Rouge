@@ -400,6 +400,40 @@ def test_full_playthrough(game):
     walk(g, 'down', 7)           # exit warp (6,9) -> saffron_city (11,8)
     assert g.state.map_id == 'saffron_city', g.state.map_id
 
+    # Backtrack to Celadon, then south: Route 16 -> Route 17 -> Fuchsia City
+    g.start_overworld('celadon_city', 11, 8, 'S')
+    walk(g, 'down', 11)          # (11,8) -> (11,19)
+    walk(g, 'down', 1)           # south seam -> route16 (5,0)
+    assert g.state.map_id == 'route16', g.state.map_id
+    assert (g.state.x, g.state.y) == (5, 0), (g.state.x, g.state.y)
+    walk(g, 'down', 19)          # -> (5,19)
+    walk(g, 'down', 1)           # south seam -> route17 (5,0)
+    assert g.state.map_id == 'route17', g.state.map_id
+    assert (g.state.x, g.state.y) == (5, 0), (g.state.x, g.state.y)
+    walk(g, 'down', 19)          # -> (5,19)
+    walk(g, 'down', 1)           # south seam -> fuchsia_city (11,0)
+    assert g.state.map_id == 'fuchsia_city', g.state.map_id
+    assert (g.state.x, g.state.y) == (11, 0), (g.state.x, g.state.y)
+
+    # Fuchsia Gym: Koga -> Soul Badge + TM06
+    set_level(g.state.party[0], 65)
+    g.state.heal_party()
+    walk(g, 'down', 1)           # (11,0) -> (11,1) (gym roof + sign block the direct line)
+    walk(g, 'left', 3)           # -> (8,1)
+    walk(g, 'down', 7)           # -> (8,8) (west of the gym)
+    walk(g, 'right', 3)          # -> (11,8)
+    walk(g, 'up', 1)             # gym door (11,7) -> fuchsia_gym (6,8)
+    assert g.state.map_id == 'fuchsia_gym', g.state.map_id
+    walk(g, 'up', 6)             # -> (6,2)
+    press(g, UP)                 # face koga at (6,1)
+    press(g, A)
+    assert drive(g), 'koga sequence completed'
+    assert 'soul' in g.state.badges, g.state.badges
+    assert g.state.flags.get('koga_defeated')
+    assert g.state.has_item('tm06')
+    walk(g, 'down', 7)           # exit warp (6,9) -> fuchsia_city (11,8)
+    assert g.state.map_id == 'fuchsia_city', g.state.map_id
+
     print('PLAYTHROUGH OK: starter=%s badges=%s caught=%d flags=%d' % (
         g.state.party[0].name, g.state.badges, len(g.state.pokedex_caught), len(g.state.flags)))
 

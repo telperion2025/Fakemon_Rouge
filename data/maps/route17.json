@@ -1,0 +1,215 @@
+{
+ "id": "route17",
+ "name": "ROUTE 17 CYCLING ROAD",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttppttttt",
+   "t.n..pp....t",
+   "t....pp.G..t",
+   "tG...pp....t",
+   "t....pp...Gt",
+   "t..G.pp....t",
+   "t....pp....t",
+   "t....pp....t",
+   "t.G.fpp....t",
+   "t....pp..G.t",
+   "t....pp....t",
+   "tG...pp....t",
+   "t....ppf...t",
+   "t....pp...Gt",
+   "t.f..pp....t",
+   "t..G.pp....t",
+   "t....pp.G..t",
+   "tG...pp....t",
+   "t....pp..nGt",
+   "tttttppttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [],
+ "npcs": [
+  {
+   "id": "r17a",
+   "sprite": "rocker",
+   "x": 2,
+   "y": 6,
+   "dir": "E",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route17_biker_a",
+   "flag": "r17a_done",
+   "dialog": "route17_biker_a"
+  },
+  {
+   "id": "r17b",
+   "sprite": "rocker",
+   "x": 8,
+   "y": 14,
+   "dir": "W",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route17_biker_b",
+   "flag": "r17b_done",
+   "dialog": "route17_biker_b"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 20,
+   "slots": [
+    {
+     "species": 16,
+     "level": 29,
+     "weight": 20
+    },
+    {
+     "species": 19,
+     "level": 29,
+     "weight": 20
+    },
+    {
+     "species": 20,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 19,
+     "level": 30,
+     "weight": 10
+    },
+    {
+     "species": 20,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 21,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 96,
+     "level": 31,
+     "weight": 5
+    },
+    {
+     "species": 43,
+     "level": 31,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 10,
+   "y": 2,
+   "item": "max_ether",
+   "count": 1,
+   "flag": "r17_h_maxether"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_north",
+   "x": 2,
+   "y": 1,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 17 CYCLING ROAD - ROUTE 16 north"
+    ]
+   ]
+  },
+  {
+   "id": "sign_south",
+   "x": 9,
+   "y": 18,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 17 - FUCHSIA CITY south! (Cycling Road slopes down!)"
+    ]
+   ]
+  }
+ ]
+}

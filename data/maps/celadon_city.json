@@ -53,7 +53,7 @@
    "t..HHOHH...pp...HHOHH..t",
    "t..HHdHHppppppppHHdHH..t",
    "t..........ppn.........t",
-   "t.f.....f..pp..f......ft",
+   "t.f.....f..pp.nf......ft",
    "tttttttttttppttttttttttt"
   ],
   "objects": [
@@ -251,6 +251,18 @@
     [
      "text",
      "ROUTE 7 east - SAFFRON CITY!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_south",
+   "x": 14,
+   "y": 18,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 16 south - CYCLING ROAD (ROUTE 17) to FUCHSIA CITY!"
     ]
    ]
   }

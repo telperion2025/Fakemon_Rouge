@@ -1471,5 +1471,218 @@
   "intro": "SABRINA: I already know what you are going to do...",
   "win": "...I was wrong. You are strong.",
   "lose": "You earned the MARSH BADGE!"
+ },
+ "route16_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 930,
+  "party": [
+   {
+    "species": 16,
+    "level": 31,
+    "moves": [
+     "Gust",
+     "Sand-Attack",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 21,
+    "level": 31,
+    "moves": [
+     "Peck",
+     "Sand-Attack"
+    ]
+   }
+  ],
+  "intro": "CELADON is north of here!",
+  "win": "Blown away!",
+  "lose": "You win!"
+ },
+ "route16_lass": {
+  "name": "LASS",
+  "cls": "Lass",
+  "sprite": "lass",
+  "ai": "basic",
+  "prize": 930,
+  "party": [
+   {
+    "species": 43,
+    "level": 31,
+    "moves": [
+     "Absorb",
+     "Poison Sting"
+    ]
+   },
+   {
+    "species": 96,
+    "level": 32,
+    "moves": [
+     "Hypnosis",
+     "Confusion"
+    ]
+   }
+  ],
+  "intro": "I am walking to FUCHSIA CITY!",
+  "win": "I'll train more!",
+  "lose": "You're strong!"
+ },
+ "route17_biker_a": {
+  "name": "BIKER",
+  "cls": "Biker",
+  "sprite": "rocker",
+  "ai": "basic",
+  "prize": 960,
+  "party": [
+   {
+    "species": 20,
+    "level": 32,
+    "moves": [
+     "Tackle",
+     "Bite"
+    ]
+   },
+   {
+    "species": 19,
+    "level": 32,
+    "moves": [
+     "Tackle",
+     "Tail Whip",
+     "Quick Attack"
+    ]
+   }
+  ],
+  "intro": "Nice ride, kid! ...On foot?",
+  "win": "Burned out!",
+  "lose": "Vroom vroom!"
+ },
+ "route17_biker_b": {
+  "name": "BIKER",
+  "cls": "Biker",
+  "sprite": "rocker",
+  "ai": "basic",
+  "prize": 930,
+  "party": [
+   {
+    "species": 21,
+    "level": 31,
+    "moves": [
+     "Peck",
+     "Sand-Attack"
+    ]
+   },
+   {
+    "species": 20,
+    "level": 32,
+    "moves": [
+     "Tackle",
+     "Bite",
+     "Wrap"
+    ]
+   }
+  ],
+  "intro": "The CYCLING ROAD is mine!",
+  "win": "Flat tire...",
+  "lose": "You win!"
+ },
+ "fuchsia_gym_trainer_a": {
+  "name": "NINJA",
+  "cls": "Ninja",
+  "sprite": "rocker",
+  "ai": "basic",
+  "prize": 900,
+  "party": [
+   {
+    "species": 109,
+    "level": 30,
+    "moves": [
+     "Tackle",
+     "Smog"
+    ]
+   },
+   {
+    "species": 13,
+    "level": 30,
+    "moves": [
+     "Poison Sting",
+     "String Shot"
+    ]
+   }
+  ],
+  "intro": "Poison is my specialty!",
+  "win": "Antidote... needed...",
+  "lose": "Toxic victory!"
+ },
+ "fuchsia_gym_trainer_b": {
+  "name": "NINJA",
+  "cls": "Ninja",
+  "sprite": "rocker",
+  "ai": "basic",
+  "prize": 990,
+  "party": [
+   {
+    "species": 109,
+    "level": 31,
+    "moves": [
+     "Smog",
+     "Toxic"
+    ]
+   },
+   {
+    "species": 110,
+    "level": 33,
+    "moves": [
+     "Smog",
+     "Sludge"
+    ]
+   }
+  ],
+  "intro": "KOFFING smells sweet...",
+  "win": "Gassed...",
+  "lose": "Sludged!"
+ },
+ "koga": {
+  "name": "KOGA",
+  "cls": "Gym Leader",
+  "sprite": "gym_leader_koga",
+  "ai": "elite",
+  "prize": 3600,
+  "gym": "fuchsia",
+  "badge": "soul",
+  "party": [
+   {
+    "species": 109,
+    "level": 37,
+    "moves": [
+     "Tackle",
+     "Smog",
+     "Toxic"
+    ]
+   },
+   {
+    "species": 109,
+    "level": 37,
+    "moves": [
+     "Tackle",
+     "Sludge",
+     "Toxic"
+    ]
+   },
+   {
+    "species": 110,
+    "level": 39,
+    "moves": [
+     "Tackle",
+     "Smog",
+     "Sludge",
+     "Toxic"
+    ]
+   }
+  ],
+  "intro": "KOGA: Fwahaha! Poison-type FAKEMON are the deadliest!",
+  "win": "You are strong... too strong!",
+  "lose": "You earned the SOUL BADGE!"
  }
 }

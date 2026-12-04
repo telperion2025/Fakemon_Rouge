@@ -1,0 +1,215 @@
+{
+ "id": "route16",
+ "name": "ROUTE 16",
+ "tileset": "overworld",
+ "width": 12,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttppttttt",
+   "t.n..pp....t",
+   "t...fpp....t",
+   "tG...pp.G..t",
+   "t..G.pp....t",
+   "t....pp...Gt",
+   "t....ppf...t",
+   "t.G..pp....t",
+   "t....pp..G.t",
+   "t....pp....t",
+   "tG...pp....t",
+   "t....pp...Gt",
+   "t.f..pp....t",
+   "t..G.pp....t",
+   "t....pp..f.t",
+   "t....pp.G..t",
+   "tG...pp...Gt",
+   "t....pp....t",
+   "t.G..pp.n..t",
+   "tttttppttttt"
+  ],
+  "objects": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ],
+  "overlay": [
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............",
+   "............"
+  ]
+ },
+ "warps": [],
+ "npcs": [
+  {
+   "id": "r16a",
+   "sprite": "youngster",
+   "x": 2,
+   "y": 8,
+   "dir": "E",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route16_youngster",
+   "flag": "r16a_done",
+   "dialog": "route16_youngster"
+  },
+  {
+   "id": "r16b",
+   "sprite": "lass",
+   "x": 9,
+   "y": 12,
+   "dir": "W",
+   "type": "sight",
+   "sight": 2,
+   "battle": "route16_lass",
+   "flag": "r16b_done",
+   "dialog": "route16_lass"
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 25,
+   "slots": [
+    {
+     "species": 16,
+     "level": 30,
+     "weight": 20
+    },
+    {
+     "species": 21,
+     "level": 30,
+     "weight": 20
+    },
+    {
+     "species": 96,
+     "level": 31,
+     "weight": 10
+    },
+    {
+     "species": 43,
+     "level": 31,
+     "weight": 10
+    },
+    {
+     "species": 16,
+     "level": 31,
+     "weight": 10
+    },
+    {
+     "species": 21,
+     "level": 31,
+     "weight": 10
+    },
+    {
+     "species": 96,
+     "level": 32,
+     "weight": 5
+    },
+    {
+     "species": 43,
+     "level": 32,
+     "weight": 5
+    },
+    {
+     "species": 114,
+     "level": 32,
+     "weight": 5
+    },
+    {
+     "species": 102,
+     "level": 32,
+     "weight": 5
+    }
+   ]
+  }
+ },
+ "items": [],
+ "hidden": [
+  {
+   "x": 10,
+   "y": 18,
+   "item": "great_ball",
+   "count": 1,
+   "flag": "r16_h_greatball"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_north",
+   "x": 2,
+   "y": 1,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 16 - CELADON CITY north"
+    ]
+   ]
+  },
+  {
+   "id": "sign_south",
+   "x": 8,
+   "y": 18,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 17 south - CYCLING ROAD to FUCHSIA CITY!"
+    ]
+   ]
+  }
+ ]
+}

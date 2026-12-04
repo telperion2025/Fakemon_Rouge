@@ -164,7 +164,18 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
       gym stays a planned `saffron_gym` area after Fuchsia so implemented badges
       keep following `badges_order`); exit warp back to Saffron
 
-## 16. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
+## 16. Route 16 → Route 17 (Cycling Road) → Fuchsia City → Fuchsia Gym — [ ] — Auto: `test_full_playthrough` — Frames: f2056–f2216
+
+- [ ] Celadon south seam into ROUTE 16 (2 sightline trainers, grass, hidden
+      Great Ball); Route 16 south seam into ROUTE 17 CYCLING ROAD (2 biker
+      sightline trainers, grass, hidden Max Ether); Route 17 south seam into
+      FUCHSIA CITY
+- [ ] Fuchsia City: mart, center, house, SAFARI ZONE lobby (zone itself is a
+      later leg), signs, hidden Safari Balls
+- [ ] FUCHSIA GYM: 2 ninja sightline trainers, then **KOGA** → **SOUL BADGE**
+      + TM06 (Toxic); exit warp back to Fuchsia
+
+## 17. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
 
 - [ ] Every menu: text stays inside the 160×144 screen (regression-tested)
 - [ ] B always closes a menu; D-pad auto-repeats, A/B/START fire once per tap
@@ -179,9 +190,9 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 
 | Milestone | Test | Status |
 |-----------|------|--------|
-| Full scripted run house→Saffron Gym (Marsh Badge) | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
+| Full scripted run house→Fuchsia Gym (Soul Badge) | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
 | Walkthrough encoded as data | `tests/test_data_validation.py::test_walkthrough_data` (`data/walkthrough.json`) | passing |
-| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 2055 frames + log |
+| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 2216 frames + log |
 | Text always on screen | `test_review_fixes.py::test_no_text_outside_buffer` | passing |
 | No blank map cells / item balls on ground | `test_review_fixes.py::test_no_blank_map_cells` | passing |
 | Whiteout respawn at home/last center | `test_review_fixes.py::test_whiteout_respawn_at_home`, `test_heal_records_last_center` | passing |
@@ -195,10 +206,10 @@ python3 tools/capture_walkthrough.py docs/screenshots/walkthrough 10
 
 ## Known limits of this slice (see README "Playable slice")
 
-- Playable content ends at Saffron Gym (scripted run: 5 badges incl. Marsh;
-  data-encoded implemented prefix ends at Celadon/Rainbow, with
-  `saffron_gym`/Marsh ordered after Fuchsia/Soul per `badges_order`); the
-  remaining Kanto areas are planned stubs in `data/walkthrough.json` — same
-  JSON schema, engine already supports them
+- Playable content ends at Fuchsia Gym (scripted run: 6 badges incl. Marsh and
+  Soul; data-encoded implemented prefix now includes Fuchsia/Soul, with
+  `saffron_gym`/Marsh still ordered after it per `badges_order`); the remaining
+  Kanto areas are planned stubs in `data/walkthrough.json` — same JSON schema,
+  engine already supports them
 - No EXP-All, no trades, HM field use limited to Surf gating (water),
   no battle animations beyond the HP-bar flash, map-name toast is fixed 2 s
