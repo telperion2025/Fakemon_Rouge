@@ -35,8 +35,7 @@ class MenuScene(Scene):
     def render(self, ren):
         w = max(len(o) for o in self.options) * 6 + 12
         h = len(self.options) * 10 + (12 if self.title else 6)
-        ren.rect(self.x, self.y, w, h, 0)
-        ren.rect(self.x, self.y, w, h, 3, fill=False)
+        ren.box(self.x, self.y, w, h)
         yy = self.y + 4
         if self.title:
             ren.draw_text(self.x + 6, yy, self.title, 3)
