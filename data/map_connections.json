@@ -124,5 +124,26 @@
   "b": "saffron_city",
   "edge_b": "W",
   "offset": 0
+ },
+ {
+  "a": "route16",
+  "edge_a": "N",
+  "b": "celadon_city",
+  "edge_b": "S",
+  "offset": 6
+ },
+ {
+  "a": "route16",
+  "edge_a": "S",
+  "b": "route17",
+  "edge_b": "N",
+  "offset": 0
+ },
+ {
+  "a": "route17",
+  "edge_a": "S",
+  "b": "fuchsia_city",
+  "edge_b": "N",
+  "offset": 6
  }
 ]

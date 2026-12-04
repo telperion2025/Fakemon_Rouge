@@ -144,12 +144,12 @@
   },
   {
    "id": "fuchsia",
-   "name": "Fuchsia City + Gym + Safari Zone",
-   "status": "planned",
-   "maps": [],
-   "flags": [],
-   "items": [],
-   "trainers": [],
+   "name": "Route 16-17 / Fuchsia City + Gym + Safari Zone lobby",
+   "status": "implemented",
+   "maps": ["route16", "route17", "fuchsia_city", "fuchsia_mart", "fuchsia_center", "fuchsia_gym", "fuchsia_house", "fuchsia_safari"],
+   "flags": ["r16a_done", "r16b_done", "r17a_done", "r17b_done", "fgym_a_done", "fgym_b_done", "koga_defeated"],
+   "items": ["tm06", "great_ball", "max_ether", "safari_ball"],
+   "trainers": ["route16_youngster", "route16_lass", "route17_biker_a", "route17_biker_b", "fuchsia_gym_trainer_a", "fuchsia_gym_trainer_b", "koga"],
    "badge": "soul"
   },
   {
