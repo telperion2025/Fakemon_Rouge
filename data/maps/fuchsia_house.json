@@ -75,6 +75,28 @@
  ],
  "npcs": [
   {
+   "id": "trader",
+   "sprite": "officer",
+   "x": 2,
+   "y": 3,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "SWIMMER: My SEEL for your SLOWPOKE! Water for... slow. Deal!"
+    ],
+    [
+     "trade",
+     "trade_slowpoke_seel"
+    ],
+    [
+     "text",
+     "SWIMMER: Splash!"
+    ]
+   ]
+  },
+  {
    "id": "man",
    "sprite": "fisher",
    "x": 6,
@@ -83,8 +105,42 @@
    "type": "static",
    "script": [
     [
-     "text",
-     "MAN: KOGA used to be a ninja! Now he runs the FUCHSIA GYM!"
+     "if_not_flag",
+     "got_hm03",
+     [
+      [
+       "text",
+       "MAN: KOGA used to be a ninja! Now he runs the FUCHSIA GYM!"
+      ],
+      [
+       "give_item",
+       "hm03",
+       1
+      ],
+      [
+       "set_flag",
+       "got_hm03"
+      ],
+      [
+       "give_item",
+       "hm04",
+       1
+      ],
+      [
+       "set_flag",
+       "got_hm04"
+      ],
+      [
+       "text",
+       "MAN: HM03 SURF and HM04 STRENGTH - the sea and the boulders obey now!"
+      ]
+     ],
+     [
+      [
+       "text",
+       "MAN: KOGA used to be a ninja! Now he runs the FUCHSIA GYM!"
+      ]
+     ]
     ]
    ]
   }

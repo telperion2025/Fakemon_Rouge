@@ -22,9 +22,9 @@
  },
  "layers": {
   "ground": [
-   "WWWWWWWWWW",
+   "WWWWmmWWWW",
    "WS.......W",
-   "W.KKKKKK.W",
+   "WKKK.....W",
    "W........W",
    "W.......LW",
    "W........W",
@@ -68,9 +68,27 @@
    "x": 5,
    "y": 8,
    "to": "fuchsia_city",
-   "x2": 18,
+   "x2": 19,
    "y2": 17,
    "dir": "N"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "to": "safari_zone",
+   "x2": 11,
+   "y2": 16,
+   "dir": "N",
+   "event": "gate"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "to": "safari_zone",
+   "x2": 12,
+   "y2": 16,
+   "dir": "N",
+   "event": "gate"
   }
  ],
  "npcs": [
@@ -83,11 +101,105 @@
    "type": "static",
    "script": [
     [
-     "text",
-     "WARDEN: Welcome to the SAFARI ZONE! ...The zone itself opens someday! Come back later!"
+     "if_flag",
+     "safari_active",
+     [
+      [
+       "text",
+       "WARDEN: You already paid! Head north through the gate!"
+      ]
+     ],
+     [
+      [
+       "text",
+       "WARDEN: Welcome to the SAFARI ZONE! \u00a5500 buys 500 steps and 30 SAFARI BALLS!"
+      ],
+      [
+       "menu",
+       [
+        "YES - \u00a5500",
+        "NO"
+       ],
+       "choice"
+      ],
+      [
+       "if_var_eq",
+       "choice",
+       0,
+       [
+        [
+         "if_money",
+         500,
+         [
+          [
+           "take_money",
+           500
+          ],
+          [
+           "give_item",
+           "safari_ball",
+           30
+          ],
+          [
+           "set_state_var",
+           "safari_steps",
+           500
+          ],
+          [
+           "set_flag",
+           "safari_active"
+          ],
+          [
+           "sound",
+           "item"
+          ],
+          [
+           "text",
+           "WARDEN: Head north through the gate. Good luck out there!"
+          ]
+         ],
+         [
+          [
+           "text",
+           "WARDEN: You don't have enough money! Come back when you do!"
+          ]
+         ]
+        ]
+       ],
+       [
+        [
+         "text",
+         "WARDEN: Come back when you're ready!"
+        ]
+       ]
+      ]
+     ]
     ]
    ]
   }
  ],
- "events": []
+ "events": [],
+ "scripts": {
+  "gate": [
+   [
+    "if_flag",
+    "safari_active",
+    [
+     [
+      "warp",
+      "safari_zone",
+      11,
+      16,
+      "N"
+     ]
+    ],
+    [
+     [
+      "text",
+      "WARDEN: You must pay the \u00a5500 entry fee at the counter first!"
+     ]
+    ]
+   ]
+  ]
+ }
 }

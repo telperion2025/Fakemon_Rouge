@@ -238,7 +238,8 @@ def build():
         scripts={
             'old_man': [
                 ['if_flag', 'pokedex_received',
-                 [['text', 'Ah, {player}! The north path is open! ROUTE 2 and VIRIDIAN FOREST await!'], ['set_flag', 'old_man_moved'], ['move_npc', 'old_man', 10, 1, 'W']],
+                 [['text', 'Ah, {player}! The north path is open! ROUTE 2 and VIRIDIAN FOREST await!'], ['set_flag', 'old_man_moved'], ['move_npc', 'old_man', 10, 1, 'W'],
+                  ['if_not_flag', 'got_hm05', [['give_item', 'hm05', 1], ['set_flag', 'got_hm05'], ['text', 'AIDE: Take HM05 FLASH - it lights up dark caves!']], []]],
                  [['text', 'Hold it there, kid! You can\'t go north until you help OAK! Deliver his PARCEL from the MART, get your FAKEDEX!']]],
             ],
             'gym_door': [

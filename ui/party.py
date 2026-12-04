@@ -3,8 +3,9 @@ from engine.scene import Scene
 from engine.renderer import VW, VH
 
 def hp_color(mon):
+    """Palette slots 6/7/8 = green / yellow / red (Amiga-grade UI palette)."""
     frac = mon.hp / mon.max_hp()
-    return 1 if frac > 0.5625 else (2 if frac > 0.207 else 3)
+    return 6 if frac > 0.5625 else (7 if frac > 0.207 else 8)
 
 class PartyScene(Scene):
     def __init__(self, game, battle=False, on_pick=None):
@@ -92,8 +93,7 @@ class PartyScene(Scene):
             if m.status:
                 ren.draw_text(12, y + 10, m.status, 3)
         if self.mode == 'actions':
-            ren.rect(VW - 70, 96, 62, 40, 0)
-            ren.rect(VW - 70, 96, 62, 40, 3, fill=False)
+            ren.box(VW - 70, 96, 62, 40)
             for i, o in enumerate(['SUMMARY', 'SWITCH', 'CANCEL']):
                 ren.draw_text(VW - 62, 102 + i * 11, o, 3)
             ren.draw_text(VW - 66, 102 + getattr(self, 'act_idx', 0) * 11, '▶', 3)

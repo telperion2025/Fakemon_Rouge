@@ -189,6 +189,7 @@ def test_walkthrough_data():
         maps[m['id']] = m
     trainers = load('trainers.json')
     items = load('items.json')
+    trades = load('trades.json')
     badges = load('badges.json')
     assert w['badges_order'] == [b['id'] for b in badges]
     areas = w['areas']
@@ -214,7 +215,7 @@ def test_walkthrough_data():
                     seen.add(b); stack.append(b)
     got_badges = []
     for a in areas:
-        for key, valid in (('maps', maps), ('trainers', trainers), ('items', items)):
+        for key, valid in (('maps', maps), ('trainers', trainers), ('items', items), ('trades', trades)):
             for ref in a.get(key, []):
                 assert ref in valid, (a['id'], key, ref)
         if a.get('badge'):
@@ -226,3 +227,21 @@ def test_walkthrough_data():
                 got_badges.append(a['badge'])
     assert got_badges == w['badges_order'][:len(got_badges)], \
         'implemented badges must follow the canonical badge order'
+
+
+def test_trades_data():
+    """data/trades.json: species exist in the dex, the map exists, and the map's
+    npcs contain the trader npc_id the trade points at."""
+    trades = load('trades.json')
+    dex = load('pokedex.json')
+    maps = {}
+    mdir = os.path.join(DATA, 'maps')
+    for f in os.listdir(mdir):
+        m = json.load(open(os.path.join(mdir, f)))
+        maps[m['id']] = m
+    for tid, t in trades.items():
+        assert str(t['want_species']) in dex, (tid, 'want')
+        assert str(t['offer_species']) in dex, (tid, 'offer')
+        m = maps[t['map']]
+        assert any(n['id'] == t['npc_id'] for n in m['npcs']), (tid, 'npc not on map')
+        assert t['level'] > 0

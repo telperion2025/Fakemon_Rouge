@@ -50,6 +50,8 @@ ITEMS = {
  'great_ball': item('Great Ball', 'balls', 600, 300, 'A better ball.', ball=1.5, usable_battle=True),
  'ultra_ball': item('Ultra Ball', 'balls', 1200, 600, 'An even better ball.', ball=2.0, usable_battle=True),
  'safari_ball': item('Safari Ball', 'balls', 0, 0, 'A ball for the Safari Zone.', ball=1.5, usable_battle=True),
+ 'bait': item('Bait', 'items', 0, 0, 'Bait to lure wild Fakemon - easier to catch.', usable_battle=True, bait=True),
+ 'rock': item('Rock', 'items', 0, 0, 'A thrown rock angers wild Fakemon - harder to catch.', usable_battle=True, rock=True),
  'master_ball': item('Master Ball', 'balls', 0, 10, 'Never fails.', ball=255, usable_battle=True),
  # D.3 battle items
  'x_accuracy': item('X Accuracy', 'items', 950, 475, 'Moves always hit this turn.', battle_acc=True, usable_battle=True),
@@ -71,7 +73,7 @@ ITEMS = {
  'thunderstone': item('Thunderstone', 'items', 2100, 1050, 'Evolves certain Fakemon.', stone='thunderstone', usable_field=True),
  'water_stone': item('Water Stone', 'items', 2100, 1050, 'Evolves certain Fakemon.', stone='waterstone', usable_field=True),
  'leaf_stone': item('Leaf Stone', 'items', 2100, 1050, 'Evolves certain Fakemon.', stone='leafstone', usable_field=True),
- 'exp_all': item('Exp. All', 'items', 0, 10, 'Shares EXP with the party.', exp_all=True),
+ 'exp_all': item('Exp. All', 'items', 9800, 4900, 'Shares EXP with the whole party.', exp_all=True),
  # D.5 key items
  'bicycle': item('Bicycle', 'key', 0, 0, 'Travel fast; access Cycling Road.', bicycle=True),
  'bike_voucher': item('Bike Voucher', 'key', 0, 0, 'Trade for a Bicycle.'),
@@ -113,6 +115,24 @@ for tm, mv in TM_MOVES.items():
                              f'Teaches {mv}.', tm=tm, move=mv,
                              hm=tm.startswith('HM'), usable_field=tm.startswith('HM'))
 W('items.json', ITEMS)
+
+# ---------------- in-game trades (doc 6.7 spirit: NPC swaps) ----------------
+# want_species = dex you must give; offer_species = dex you receive
+TRADES = {
+ 'trade_machop_abra':      {'map': 'cerulean_house', 'npc_id': 'trader', 'npc': 'TRADER',
+                            'want_species': 66, 'offer_species': 63, 'level': 20,
+                            'text': 'TRADER: I always wanted an ABRA! Trade you my ABRA for your MACHOP!'},
+ 'trade_spearow_farfetchd': {'map': 'vermilion_house', 'npc_id': 'trader', 'npc': 'SAILOR',
+                            'want_species': 21, 'offer_species': 83, 'level': 20,
+                            'text': 'SAILOR: A bird for a bird! My FARFETCH\'D for your SPEAROW!'},
+ 'trade_poliwhirl_jynx':   {'map': 'celadon_house', 'npc_id': 'trader', 'npc': 'GAMBLER',
+                            'want_species': 61, 'offer_species': 124, 'level': 30,
+                            'text': 'GAMBLER: My JYNX for your POLIWHIRL - a fair trade, no? Yes?'},
+ 'trade_slowpoke_seel':    {'map': 'fuchsia_house', 'npc_id': 'trader', 'npc': 'SWIMMER',
+                            'want_species': 79, 'offer_species': 86, 'level': 25,
+                            'text': 'SWIMMER: My SEEL for your SLOWPOKE! Water for... slow. Deal!'},
+}
+W('trades.json', TRADES)
 
 # ---------------- badges (Appendix C.2; HM gates per the doc's own table) ----------------
 BADGES = [

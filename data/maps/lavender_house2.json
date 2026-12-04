@@ -83,8 +83,33 @@
    "type": "static",
    "script": [
     [
-     "text",
-     "MR. FUJI: The tower holds the spirits of fallen FAKEMON. One day, the SILPH SCOPE will let us see them..."
+     "if_not_flag",
+     "got_hm02",
+     [
+      [
+       "text",
+       "MR. FUJI: The tower holds the spirits of fallen FAKEMON..."
+      ],
+      [
+       "give_item",
+       "hm02",
+       1
+      ],
+      [
+       "set_flag",
+       "got_hm02"
+      ],
+      [
+       "text",
+       "MR. FUJI: Take HM02 FLY - it whisks you back to any town you've visited!"
+      ]
+     ],
+     [
+      [
+       "text",
+       "MR. FUJI: The tower holds the spirits of fallen FAKEMON. One day, the SILPH SCOPE will let us see them..."
+      ]
+     ]
     ]
    ]
   }

@@ -87,6 +87,28 @@
      "OLD MAN: VERMILION GYM is run by LT. SURGE! ELECTRIC types! Use WATER or GROUND moves!"
     ]
    ]
+  },
+  {
+   "id": "trader",
+   "sprite": "fisher",
+   "x": 2,
+   "y": 3,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "SAILOR: A bird for a bird! My FARFETCH'D for your SPEAROW!"
+    ],
+    [
+     "trade",
+     "trade_spearow_farfetchd"
+    ],
+    [
+     "text",
+     "SAILOR: Fair winds!"
+    ]
+   ]
   }
  ],
  "events": []

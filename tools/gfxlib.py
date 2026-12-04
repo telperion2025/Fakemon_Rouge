@@ -1,5 +1,5 @@
 """Minimal indexed/RGBA PNG writer + pixel canvas helpers (stdlib only)."""
-import zlib, struct
+import zlib, struct, colorsys
 
 def save_png(path, width, height, pixels):
     """pixels: list of rows, each row list of (r,g,b,a) tuples."""
@@ -100,3 +100,43 @@ def to_ascii(c):
             line += '.' if v < 0 else chars[v % len(chars)]
         out.append(line)
     return '\n'.join(out)
+
+
+# ---------------------------------------------------------------------------
+# Amiga-1200-grade color helpers: 16-color palettes with real shade ramps.
+# ---------------------------------------------------------------------------
+def mix_rgb(a, b, t):
+    """Linear mix of two RGB tuples, t=0 -> a, t=1 -> b."""
+    return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(3))
+
+def shade_rgb(rgb, f, sat=None):
+    """Scale HLS lightness of an RGB tuple by factor f (sat optionally scaled)."""
+    r, g, b = (v / 255 for v in rgb)
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    l = max(0.0, min(1.0, l * f))
+    if sat is not None:
+        s = max(0.0, min(1.0, s * sat))
+    return tuple(int(round(c * 255)) for c in colorsys.hls_to_rgb(h, l, s))
+
+def ramp_palette(base, dark=0.16, shadow=0.45, mid=0.72, light=0.92):
+    """6-slot shade ramp for one base hue, RGBA tuples.
+    Slots: 0=light 1=mid 2=shadow 3=outline 4=specular(white) 5=mid-dark.
+    Roles 0..3 match the classic GB L,LG,DG,DK order so existing painters work."""
+    def C(f):
+        r, g, b = (v / 255 for v in base)
+        h, l, s = colorsys.rgb_to_hls(r, g, b)
+        l = max(0.0, min(1.0, l * f))
+        return tuple(int(round(c * 255)) for c in colorsys.hls_to_rgb(h, l, s)) + (255,)
+    white = (255, 255, 255, 255)
+    return [C(light), C(mid), C(shadow), C(dark), white, C((mid + shadow) / 2)]
+
+def char_pal(skin, cloth, hair, hat=None, accent=(0xf8, 0xd0, 0x38), pants=None):
+    """8-slot palette for overworld/battle characters.
+    Slots: 0=skin 1=cloth 2=pants/cloth-dark 3=hair 4=hat 5=dark(shoes/outline)
+    6=white 7=accent (badge). Roles 0..3 keep the old L,LG,DG,DK meaning."""
+    cloth2 = tuple(pants) if pants else shade_rgb(cloth, 0.55)
+    dark = shade_rgb(hair, 0.55)
+    return [
+        tuple(skin) + (255,), tuple(cloth) + (255,), cloth2 + (255,), tuple(hair) + (255,),
+        (tuple(hat) if hat else dark) + (255,), dark + (255,), (255, 255, 255, 255), tuple(accent) + (255,),
+    ]

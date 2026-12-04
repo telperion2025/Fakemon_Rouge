@@ -103,7 +103,11 @@ def build():
         extra=lambda g: (g.rect(1, 1, 3, 2, 'E'), g.set(7, 1, 'V'), g.rect(2, 4, 6, 2, 'T')))
     simple_interior('lavender_house2', "MR. FUJI'S HOUSE", 'lavender_town', 18, 17, [
         {'id': 'fuji', 'sprite': 'oak', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',
-         'script': [["text", "MR. FUJI: The tower holds the spirits of fallen FAKEMON. One day, the SILPH SCOPE will let us see them..."]]}],
+         'script': [["if_not_flag", "got_hm02",
+                     [["text", "MR. FUJI: The tower holds the spirits of fallen FAKEMON..."],
+                      ["give_item", "hm02", 1], ["set_flag", "got_hm02"],
+                      ["text", "MR. FUJI: Take HM02 FLY - it whisks you back to any town you've visited!"]],
+                     [["text", "MR. FUJI: The tower holds the spirits of fallen FAKEMON. One day, the SILPH SCOPE will let us see them..."]]]]}],
         extra=lambda g: (g.rect(1, 1, 3, 2, 'E'), g.set(7, 1, 'V'), g.rect(2, 4, 6, 2, 'T')))
 
     # ---------------- POKEMON TOWER 10x18 (entered from Lavender Town) ----------------

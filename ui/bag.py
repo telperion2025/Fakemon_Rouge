@@ -65,6 +65,15 @@ class BagScene(Scene):
         item = self.game.data.item(iid)
         from ui.dialogue import DialogueScene
         from ui.party import PartyScene
+        if item.get('hm'):
+            # HMs: if usable in the field right now (badge + a party mon knows the
+            # move), do the field effect; otherwise fall through and teach the move
+            from overworld.scene import OverworldScene
+            ow = self.game.scenes.top()
+            if isinstance(ow, OverworldScene) and ow.hm_field_possible(iid):
+                self.game.scenes.pop()
+                ow.use_hm(iid)
+                return
         if item.get('heal_hp') or item.get('cure') or item.get('revive') or item.get('stone') or item.get('rare_candy') or item.get('vitamin') or item.get('tm'):
             def pick(i):
                 mon = st.party[i]
