@@ -240,7 +240,7 @@ def build():
                  [['text', 'Hold it there, kid! You can\'t go north until you help OAK! Deliver his PARCEL from the MART, get your FAKEDEX!']]],
             ],
             'gym_door': [
-                ['if_flag', 'earth_badge',
+                ['if_flag', 'blaine_defeated',
                  [['warp', 'viridian_gym_lobby', 5, 7, 'S']],
                  [['text', 'The GYM door is locked... A sign reads: "VIRIDIAN GYM - closed until 7 BADGES are earned!"']]],
             ],
@@ -301,18 +301,21 @@ def build():
                    'script': [['text', npc[2]]]}],
             events=[]))
 
-    # ---------------- viridian_gym_lobby 12x9 ----------------
+    # ---------------- viridian_gym_lobby 12x9 (north door -> viridian_gym) ----------------
     g = G(12, 9, ',')
     border(g, 'W', 'NESW')
     g.set(5, 8, 'c'); g.set(6, 8, 'c')
-    g.rect(4, 2, 4, 1, 'K')
+    g.set(5, 0, 'c'); g.set(6, 0, 'c')   # north door to the real gym (walkable carpet)
+    g.rect(1, 2, 4, 1, 'K')
     g.set(1, 1, 'S'); g.set(10, 1, 'S')
     write(M('viridian_gym_lobby', 'VIRIDIAN GYM', 'interior', legend(INT),
         g.rows(),
         warps=[{'x': 5, 'y': 8, 'to': 'viridian_city', 'x2': 11, 'y2': 8, 'dir': 'N'},
-               {'x': 6, 'y': 8, 'to': 'viridian_city', 'x2': 12, 'y2': 8, 'dir': 'N'}],
-        npcs=[{'id': 'guide', 'sprite': 'gym_guide', 'x': 5, 'y': 1, 'dir': 'S', 'type': 'static',
-               'script': [['text', 'GYM GUIDE: Yo! Champ in the making! The LEADER is out on a journey... come back with 7 BADGES!']]}],
+               {'x': 6, 'y': 8, 'to': 'viridian_city', 'x2': 12, 'y2': 8, 'dir': 'N'},
+               {'x': 5, 'y': 0, 'to': 'viridian_gym', 'x2': 6, 'y2': 8, 'dir': 'S'},
+               {'x': 6, 'y': 0, 'to': 'viridian_gym', 'x2': 7, 'y2': 8, 'dir': 'S'}],
+        npcs=[{'id': 'guide', 'sprite': 'gym_guide', 'x': 7, 'y': 1, 'dir': 'S', 'type': 'static',
+               'script': [['text', 'GYM GUIDE: GIOVANNI waits through the north door! Earn 7 BADGES to enter!']]}],
         events=[]))
 
     # ---------------- ROUTE 2 12x24 ----------------

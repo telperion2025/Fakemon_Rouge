@@ -461,6 +461,29 @@ def test_full_playthrough(game):
     walk(g, 'down', 7)           # exit warp (6,9) -> cinnabar_island (11,8)
     assert g.state.map_id == 'cinnabar_island', g.state.map_id
 
+    # Viridian Gym: city door gate opens with 7 badges (volcano), lobby north
+    # door leads to the gym; Giovanni -> Earth Badge + TM26
+    set_level(g.state.party[0], 75)
+    g.state.heal_party()
+    g.start_overworld('viridian_city', 11, 8, 'S')
+    walk(g, 'up', 1)             # door (11,7) -> gate event -> viridian_gym_lobby (5,7)
+    assert g.state.map_id == 'viridian_gym_lobby', g.state.map_id
+    assert (g.state.x, g.state.y) == (5, 7), (g.state.x, g.state.y)
+    walk(g, 'up', 7)             # -> (5,0) north door warp -> viridian_gym (6,8)
+    assert g.state.map_id == 'viridian_gym', g.state.map_id
+    assert (g.state.x, g.state.y) == (6, 8), (g.state.x, g.state.y)
+    walk(g, 'up', 6)             # -> (6,2)
+    press(g, UP)                 # face giovanni at (6,1)
+    press(g, A)
+    assert drive(g), 'giovanni sequence completed'
+    assert 'earth' in g.state.badges, g.state.badges
+    assert g.state.flags.get('giovanni_defeated')
+    assert g.state.has_item('tm26')
+    walk(g, 'down', 7)           # exit warp (6,9) -> viridian_gym_lobby (5,7)
+    assert g.state.map_id == 'viridian_gym_lobby', g.state.map_id
+    walk(g, 'down', 1)           # -> (5,8) warp -> viridian_city (11,8)
+    assert g.state.map_id == 'viridian_city', g.state.map_id
+
     print('PLAYTHROUGH OK: starter=%s badges=%s caught=%d flags=%d' % (
         g.state.party[0].name, g.state.badges, len(g.state.pokedex_caught), len(g.state.flags)))
 

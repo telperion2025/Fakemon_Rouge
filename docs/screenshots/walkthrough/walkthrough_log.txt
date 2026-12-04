@@ -2741,4 +2741,388 @@ f2740 tick=27400 scene=OverworldScene map=cinnabar_gym pos=6,6
 f2741 tick=27410 scene=OverworldScene map=cinnabar_gym pos=6,7
 f2742 tick=27420 scene=OverworldScene map=cinnabar_gym pos=6,7
 f2743 tick=27430 scene=OverworldScene map=cinnabar_gym pos=6,8
-DONE ticks=27439 frames=2743 badges=['boulder', 'cascade', 'thunder', 'rainbow', 'marsh', 'soul', 'volcano'] caught=2
+f2744 tick=27440 scene=OverworldScene map=viridian_city pos=11,8
+f2745 tick=27450 scene=OverworldScene map=viridian_city pos=11,8
+f2746 tick=27460 scene=OverworldScene map=viridian_gym_lobby pos=5,7
+f2747 tick=27470 scene=OverworldScene map=viridian_gym_lobby pos=5,7
+f2748 tick=27480 scene=OverworldScene map=viridian_gym_lobby pos=5,6
+f2749 tick=27490 scene=OverworldScene map=viridian_gym_lobby pos=5,6
+f2750 tick=27500 scene=OverworldScene map=viridian_gym_lobby pos=5,5
+f2751 tick=27510 scene=OverworldScene map=viridian_gym_lobby pos=5,4
+f2752 tick=27520 scene=OverworldScene map=viridian_gym_lobby pos=5,4
+f2753 tick=27530 scene=OverworldScene map=viridian_gym_lobby pos=5,3
+f2754 tick=27540 scene=OverworldScene map=viridian_gym_lobby pos=5,3
+f2755 tick=27550 scene=OverworldScene map=viridian_gym_lobby pos=5,2
+f2756 tick=27560 scene=OverworldScene map=viridian_gym_lobby pos=5,1
+f2757 tick=27570 scene=OverworldScene map=viridian_gym_lobby pos=5,1
+f2758 tick=27580 scene=OverworldScene map=viridian_gym pos=6,8
+f2759 tick=27590 scene=OverworldScene map=viridian_gym pos=6,8
+f2760 tick=27600 scene=OverworldScene map=viridian_gym pos=6,7
+f2761 tick=27610 scene=OverworldScene map=viridian_gym pos=6,7
+f2762 tick=27620 scene=OverworldScene map=viridian_gym pos=6,6
+f2763 tick=27630 scene=OverworldScene map=viridian_gym pos=6,5
+f2764 tick=27640 scene=OverworldScene map=viridian_gym pos=6,5
+f2765 tick=27650 scene=OverworldScene map=viridian_gym pos=6,4
+f2766 tick=27660 scene=OverworldScene map=viridian_gym pos=6,4
+f2767 tick=27670 scene=OverworldScene map=viridian_gym pos=6,3
+f2768 tick=27680 scene=OverworldScene map=viridian_gym pos=6,2
+f2769 tick=27690 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2770 tick=27700 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2771 tick=27710 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2772 tick=27720 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2773 tick=27730 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2774 tick=27740 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2775 tick=27750 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2776 tick=27760 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2777 tick=27770 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2778 tick=27780 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2779 tick=27790 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2780 tick=27800 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2781 tick=27810 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2782 tick=27820 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2783 tick=27830 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2784 tick=27840 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2785 tick=27850 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2786 tick=27860 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2787 tick=27870 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2788 tick=27880 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2789 tick=27890 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2790 tick=27900 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2791 tick=27910 scene=BattleScene map=viridian_gym pos=6,2 phase=fight
+f2792 tick=27920 scene=BattleScene map=viridian_gym pos=6,2 phase=menu
+f2793 tick=27930 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2794 tick=27940 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2795 tick=27950 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2796 tick=27960 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2797 tick=27970 scene=BattleScene map=viridian_gym pos=6,2 phase=fight
+f2798 tick=27980 scene=BattleScene map=viridian_gym pos=6,2 phase=menu
+f2799 tick=27990 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2800 tick=28000 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2801 tick=28010 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2802 tick=28020 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2803 tick=28030 scene=BattleScene map=viridian_gym pos=6,2 phase=fight
+f2804 tick=28040 scene=BattleScene map=viridian_gym pos=6,2 phase=menu
+f2805 tick=28050 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2806 tick=28060 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2807 tick=28070 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2808 tick=28080 scene=BattleScene map=viridian_gym pos=6,2 phase=menu
+f2809 tick=28090 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2810 tick=28100 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2811 tick=28110 scene=BattleScene map=viridian_gym pos=6,2 phase=fight
+f2812 tick=28120 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2813 tick=28130 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2814 tick=28140 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2815 tick=28150 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2816 tick=28160 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2817 tick=28170 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2818 tick=28180 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2819 tick=28190 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2820 tick=28200 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2821 tick=28210 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2822 tick=28220 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2823 tick=28230 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2824 tick=28240 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2825 tick=28250 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2826 tick=28260 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2827 tick=28270 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2828 tick=28280 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2829 tick=28290 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2830 tick=28300 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2831 tick=28310 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2832 tick=28320 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2833 tick=28330 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2834 tick=28340 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2835 tick=28350 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2836 tick=28360 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2837 tick=28370 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2838 tick=28380 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2839 tick=28390 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2840 tick=28400 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2841 tick=28410 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2842 tick=28420 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2843 tick=28430 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2844 tick=28440 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2845 tick=28450 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2846 tick=28460 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2847 tick=28470 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2848 tick=28480 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2849 tick=28490 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2850 tick=28500 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2851 tick=28510 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2852 tick=28520 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2853 tick=28530 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2854 tick=28540 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2855 tick=28550 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2856 tick=28560 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2857 tick=28570 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2858 tick=28580 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2859 tick=28590 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2860 tick=28600 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2861 tick=28610 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2862 tick=28620 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2863 tick=28630 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2864 tick=28640 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2865 tick=28650 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2866 tick=28660 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2867 tick=28670 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2868 tick=28680 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2869 tick=28690 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2870 tick=28700 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2871 tick=28710 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2872 tick=28720 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2873 tick=28730 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2874 tick=28740 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2875 tick=28750 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2876 tick=28760 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2877 tick=28770 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2878 tick=28780 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2879 tick=28790 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2880 tick=28800 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2881 tick=28810 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2882 tick=28820 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2883 tick=28830 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2884 tick=28840 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2885 tick=28850 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2886 tick=28860 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2887 tick=28870 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2888 tick=28880 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2889 tick=28890 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2890 tick=28900 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2891 tick=28910 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2892 tick=28920 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2893 tick=28930 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2894 tick=28940 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2895 tick=28950 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2896 tick=28960 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2897 tick=28970 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2898 tick=28980 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2899 tick=28990 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2900 tick=29000 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2901 tick=29010 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2902 tick=29020 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2903 tick=29030 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2904 tick=29040 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2905 tick=29050 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2906 tick=29060 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2907 tick=29070 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2908 tick=29080 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2909 tick=29090 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2910 tick=29100 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2911 tick=29110 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2912 tick=29120 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2913 tick=29130 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2914 tick=29140 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2915 tick=29150 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2916 tick=29160 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2917 tick=29170 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2918 tick=29180 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2919 tick=29190 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2920 tick=29200 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2921 tick=29210 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2922 tick=29220 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2923 tick=29230 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2924 tick=29240 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2925 tick=29250 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2926 tick=29260 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2927 tick=29270 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2928 tick=29280 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2929 tick=29290 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2930 tick=29300 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2931 tick=29310 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2932 tick=29320 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2933 tick=29330 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2934 tick=29340 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2935 tick=29350 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2936 tick=29360 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2937 tick=29370 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2938 tick=29380 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2939 tick=29390 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2940 tick=29400 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2941 tick=29410 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2942 tick=29420 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2943 tick=29430 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2944 tick=29440 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2945 tick=29450 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2946 tick=29460 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2947 tick=29470 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2948 tick=29480 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2949 tick=29490 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2950 tick=29500 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2951 tick=29510 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2952 tick=29520 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2953 tick=29530 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2954 tick=29540 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2955 tick=29550 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2956 tick=29560 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2957 tick=29570 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2958 tick=29580 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2959 tick=29590 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2960 tick=29600 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2961 tick=29610 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2962 tick=29620 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2963 tick=29630 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2964 tick=29640 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2965 tick=29650 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2966 tick=29660 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2967 tick=29670 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2968 tick=29680 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2969 tick=29690 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2970 tick=29700 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2971 tick=29710 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2972 tick=29720 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2973 tick=29730 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2974 tick=29740 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2975 tick=29750 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2976 tick=29760 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2977 tick=29770 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2978 tick=29780 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2979 tick=29790 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2980 tick=29800 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2981 tick=29810 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2982 tick=29820 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2983 tick=29830 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2984 tick=29840 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2985 tick=29850 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2986 tick=29860 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2987 tick=29870 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2988 tick=29880 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2989 tick=29890 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2990 tick=29900 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2991 tick=29910 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2992 tick=29920 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2993 tick=29930 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2994 tick=29940 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2995 tick=29950 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2996 tick=29960 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f2997 tick=29970 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2998 tick=29980 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f2999 tick=29990 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3000 tick=30000 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3001 tick=30010 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3002 tick=30020 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3003 tick=30030 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3004 tick=30040 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3005 tick=30050 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3006 tick=30060 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3007 tick=30070 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3008 tick=30080 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3009 tick=30090 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3010 tick=30100 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3011 tick=30110 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3012 tick=30120 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3013 tick=30130 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3014 tick=30140 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3015 tick=30150 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3016 tick=30160 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3017 tick=30170 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3018 tick=30180 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3019 tick=30190 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3020 tick=30200 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3021 tick=30210 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3022 tick=30220 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3023 tick=30230 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3024 tick=30240 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3025 tick=30250 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3026 tick=30260 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3027 tick=30270 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3028 tick=30280 scene=BattleScene map=viridian_gym pos=6,2 phase=menu
+f3029 tick=30290 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3030 tick=30300 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3031 tick=30310 scene=BattleScene map=viridian_gym pos=6,2 phase=fight
+f3032 tick=30320 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3033 tick=30330 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3034 tick=30340 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3035 tick=30350 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3036 tick=30360 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3037 tick=30370 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3038 tick=30380 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3039 tick=30390 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3040 tick=30400 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3041 tick=30410 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3042 tick=30420 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3043 tick=30430 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3044 tick=30440 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3045 tick=30450 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3046 tick=30460 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3047 tick=30470 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3048 tick=30480 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3049 tick=30490 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3050 tick=30500 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3051 tick=30510 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3052 tick=30520 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3053 tick=30530 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3054 tick=30540 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3055 tick=30550 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3056 tick=30560 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3057 tick=30570 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3058 tick=30580 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3059 tick=30590 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3060 tick=30600 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3061 tick=30610 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3062 tick=30620 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3063 tick=30630 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3064 tick=30640 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3065 tick=30650 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3066 tick=30660 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3067 tick=30670 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3068 tick=30680 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3069 tick=30690 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3070 tick=30700 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3071 tick=30710 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3072 tick=30720 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3073 tick=30730 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3074 tick=30740 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3075 tick=30750 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3076 tick=30760 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3077 tick=30770 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3078 tick=30780 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3079 tick=30790 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3080 tick=30800 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3081 tick=30810 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3082 tick=30820 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3083 tick=30830 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3084 tick=30840 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3085 tick=30850 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3086 tick=30860 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3087 tick=30870 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3088 tick=30880 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3089 tick=30890 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3090 tick=30900 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3091 tick=30910 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3092 tick=30920 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3093 tick=30930 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3094 tick=30940 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3095 tick=30950 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3096 tick=30960 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3097 tick=30970 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3098 tick=30980 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3099 tick=30990 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3100 tick=31000 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3101 tick=31010 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3102 tick=31020 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3103 tick=31030 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3104 tick=31040 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3105 tick=31050 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3106 tick=31060 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3107 tick=31070 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3108 tick=31080 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3109 tick=31090 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3110 tick=31100 scene=BattleScene map=viridian_gym pos=6,2 phase=pokemon
+f3111 tick=31110 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3112 tick=31120 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3113 tick=31130 scene=BattleScene map=viridian_gym pos=6,2 phase=msg
+f3114 tick=31140 scene=OverworldScene map=viridian_gym pos=6,2
+f3115 tick=31150 scene=OverworldScene map=viridian_gym pos=6,2
+f3116 tick=31160 scene=OverworldScene map=viridian_gym pos=6,3
+f3117 tick=31170 scene=OverworldScene map=viridian_gym pos=6,3
+f3118 tick=31180 scene=OverworldScene map=viridian_gym pos=6,4
+f3119 tick=31190 scene=OverworldScene map=viridian_gym pos=6,4
+f3120 tick=31200 scene=OverworldScene map=viridian_gym pos=6,5
+f3121 tick=31210 scene=OverworldScene map=viridian_gym pos=6,6
+f3122 tick=31220 scene=OverworldScene map=viridian_gym pos=6,6
+f3123 tick=31230 scene=OverworldScene map=viridian_gym pos=6,7
+f3124 tick=31240 scene=OverworldScene map=viridian_gym pos=6,7
+f3125 tick=31250 scene=OverworldScene map=viridian_gym pos=6,8
+f3126 tick=31260 scene=OverworldScene map=viridian_gym_lobby pos=5,7
+f3127 tick=31270 scene=OverworldScene map=viridian_gym_lobby pos=5,7
+DONE ticks=31278 frames=3127 badges=['boulder', 'cascade', 'thunder', 'rainbow', 'marsh', 'soul', 'volcano', 'earth'] caught=2

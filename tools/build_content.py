@@ -320,6 +320,16 @@ TRAINERS = {
    'party':[mon(58,42,['Ember','Bite','Agility','Fire Blast']), mon(77,40,['Ember','Fire Spin','Agility']),
             mon(78,42,['Ember','Fire Blast','Agility','Stomp'])],
    'intro':'BLAINE: Hah! Fire types are the hottest! My GYM is a furnace!','win':'You... put me out!','lose':'You earned the VOLCANO BADGE!'},
+ 'viridian_gym_trainer_a': {'name':'COOLTRAINER','cls':'Cooltrainer','sprite':'gentleman','ai':'basic','prize':1320,
+   'party':[mon(27,40,['Sand-Attack','Slash']), mon(95,42,['Tackle','Rock Slide','Harden'])],
+   'intro':'Ground types crush everything!','win':'Unearthed...','lose':'Solid win!'},
+ 'viridian_gym_trainer_b': {'name':'COOLTRAINER','cls':'Cooltrainer','sprite':'gentleman','ai':'basic','prize':1430,
+   'party':[mon(28,43,['Dig','Slash','Sand-Attack']), mon(74,43,['Tackle','Rock Throw','Harden'])],
+   'intro':'Diglett digs deep!','win':'Buried!','lose':'You win!'},
+ 'giovanni': {'name':'GIOVANNI','cls':'Gym Leader','sprite':'gym_leader_giovanni','ai':'elite','prize':4900,'gym':'viridian','badge':'earth',
+   'party':[mon(51,45,['Earthquake','Dig','Sand-Attack','Slash']), mon(105,48,['Tackle','Rock Slide','Bide','Earthquake']),
+            mon(31,50,['Earthquake','Body Slam','Dig','Tackle'])],
+   'intro':'GIOVANNI: Hah! You are 7 badges strong... but GROUND types will end you!','win':'This... cannot be!','lose':'You earned the EARTH BADGE!'},
 }
 W('trainers.json', TRAINERS)
 

@@ -72,7 +72,11 @@ class ScriptRunner:
                 self.game.audio.play_sfx('caught')
             elif name == 'warp':
                 self.scene.warp_to(op[1], op[2], op[3], op[4] if len(op) > 4 else 'S')
-                return  # map change rebuilds the scene; runner is dropped
+                # load_map keeps the same scene object, so the runner is NOT
+                # dropped: mark it done or handle_input blocks movement forever
+                # (latent bug in the viridian gym door gate, now reachable)
+                self.done = True
+                return
             elif name == 'battle':
                 self._block_battle(op[1], op[2] if len(op) > 2 else None, dynamic=False)
                 return

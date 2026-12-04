@@ -1,0 +1,177 @@
+{
+ "id": "viridian_gym",
+ "name": "VIRIDIAN GYM",
+ "tileset": "interior",
+ "width": 14,
+ "height": 10,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs",
+  "k": "overworld:pokeball"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWWWWWW",
+   "WBBB,,,,,,BBBW",
+   "W,cccccccccc,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "WWWWWWccWWWWWW"
+  ],
+  "objects": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".k............",
+   ".............."
+  ],
+  "overlay": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ]
+ },
+ "warps": [
+  {
+   "x": 6,
+   "y": 9,
+   "to": "viridian_gym_lobby",
+   "x2": 5,
+   "y2": 7,
+   "dir": "N"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "to": "viridian_gym_lobby",
+   "x2": 6,
+   "y2": 7,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "vgym_a",
+   "sprite": "gentleman",
+   "x": 2,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "viridian_gym_trainer_a",
+   "flag": "vgym_a_done",
+   "dialog": "viridian_gym_trainer_a"
+  },
+  {
+   "id": "vgym_b",
+   "sprite": "gentleman",
+   "x": 11,
+   "y": 5,
+   "dir": "W",
+   "type": "sight",
+   "sight": 3,
+   "battle": "viridian_gym_trainer_b",
+   "flag": "vgym_b_done",
+   "dialog": "viridian_gym_trainer_b"
+  },
+  {
+   "id": "giovanni",
+   "sprite": "gym_leader_giovanni",
+   "x": 6,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "giovanni",
+   "flag": "giovanni_done",
+   "script": [
+    [
+     "text",
+     "GIOVANNI: Hah! You are 7 badges strong... but GROUND types will end you!"
+    ],
+    [
+     "battle",
+     "giovanni",
+     "giovanni_defeated"
+    ],
+    [
+     "give_badge",
+     "earth"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "give_item",
+     "tm26",
+     1
+    ],
+    [
+     "set_flag",
+     "giovanni_defeated"
+    ],
+    [
+     "set_flag",
+     "earth_badge"
+    ],
+    [
+     "text",
+     "GIOVANNI: Take TM26! You earned the EARTH BADGE!"
+    ]
+   ]
+  },
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 10,
+   "y": 8,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "GYM GUIDE: Ground is weak to WATER, GRASS, and ICE!"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "x": 1,
+   "y": 8,
+   "item": "tm26",
+   "count": 1,
+   "flag": "gym_tm26",
+   "cond_flag": "giovanni_defeated"
+  }
+ ],
+ "events": []
+}
