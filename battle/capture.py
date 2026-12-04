@@ -13,6 +13,10 @@ class CaptureLogic:
     def attempt(self, mon, ball_item, rng=None):
         rng = rng or random.Random()
         ball_rate = BALL_RATES.get(ball_item, 1.0)
+        if getattr(mon, '_baited', False):   # Safari Zone bait: easier to catch
+            ball_rate *= 1.5
+        if getattr(mon, '_rocked', False):   # thrown rock: angrier, harder to catch
+            ball_rate *= 0.5
         if ball_rate >= 255:
             return True, 3, 'gotcha'
         if self.nostalgia:

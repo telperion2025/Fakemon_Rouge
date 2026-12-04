@@ -434,6 +434,47 @@ def test_full_playthrough(game):
     walk(g, 'down', 7)           # exit warp (6,9) -> fuchsia_city (11,8)
     assert g.state.map_id == 'fuchsia_city', g.state.map_id
 
+    # Safari Zone: pay the warden (¥500 -> 500 steps + 30 safari balls), walk
+    # through the north gate into the zone, fight a wild mon, then burn the
+    # step counter -> Safari Game over -> warped back to the lobby
+    g.state.money = max(g.state.money, 600)
+    g.state.heal_party()
+    g.start_overworld('fuchsia_city', 18, 15, 'S')
+    walk(g, 'down', 1)           # safari door (18,16) -> fuchsia_safari (4,7)
+    assert g.state.map_id == 'fuchsia_safari', g.state.map_id
+    walk(g, 'up', 5)             # -> (4,2)
+    press(g, UP)                 # face the warden at (4,1)
+    press(g, A)                  # warden script: menu YES (idx 0)
+    assert drive(g), 'safari gate sequence completed'
+    assert g.state.flags.get('safari_active'), 'paid entry flag set'
+    assert g.state.vars.get('safari_steps') == 500
+    assert g.state.count_item('safari_ball') >= 30
+    walk(g, 'right', 1)          # -> (5,2)
+    walk(g, 'up', 2)             # (5,0) gate warp event -> safari_zone (12,16)
+    assert g.state.map_id == 'safari_zone', g.state.map_id
+    # walk onto the tall grass until a wild battle triggers, then fight it out
+    walk(g, 'up', 2)             # (12,16) -> (12,14) path crossing
+    walk(g, 'left', 3)           # -> (9,14), next to the grass patch (4,11)-(9,15)
+    battled = False
+    for _ in range(60):
+        walk(g, 'down', 1)       # -> (9,15) tall grass
+        walk(g, 'up', 1)         # -> (9,14) path
+        if isinstance(g.scenes.top(), BattleScene):
+            battled = True
+            break
+    assert battled, 'safari wild battle triggered'
+    assert drive(g), 'safari battle completed'
+    assert g.state.map_id == 'safari_zone'
+    # burn the remaining steps (3-step encounter grace after a battle, so the
+    # next two steps cannot trigger another battle)
+    g.state.vars['safari_steps'] = 2
+    walk(g, 'up', 1)
+    walk(g, 'down', 1)           # steps hit 0 -> Safari Game over
+    assert drive(g), 'safari game-over sequence completed'
+    assert g.state.map_id == 'fuchsia_safari', g.state.map_id
+    assert not g.state.flags.get('safari_active'), 'safari flag cleared at game over'
+    g.start_overworld('fuchsia_city', 11, 8, 'S')
+
     # Fuchsia east seam into Route 18, then east seam into Cinnabar Island
     walk(g, 'down', 1)           # (11,8) -> (11,9)
     walk(g, 'right', 12)         # -> (23,9)

@@ -83,11 +83,11 @@ def validate(root):
             for e in expect:
                 if not os.path.exists(os.path.join(p, e)):
                     problems.append('missing frame ' + name + '/' + e)
-    # pixel-level checks: valid indexed PNG with <=5 colours, correct size
+    # pixel-level checks: valid indexed PNG with <=16 colours (+transparent), correct size
     for f in ['assets/gfx/battle/front/025.png', 'assets/gfx/battle/back/151.png', 'assets/gfx/tilesets/overworld.png']:
         w, h, depth, ctype, plte, trns, rows = load_indexed(os.path.join(root, f))
         if depth != 8 or ctype != 3: problems.append(f + ' not 8-bit indexed')
-        if len(plte) > 5: problems.append(f + ' palette too big')
+        if len(plte) > 17: problems.append(f + ' palette too big')   # 16 colours + transparent idx 0
         if w != 56 and 'battle' in f: problems.append(f + ' wrong size')
     return problems
 

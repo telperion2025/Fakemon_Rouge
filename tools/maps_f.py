@@ -95,7 +95,7 @@ def build():
          'script': [["text", "It's the FAKEMON STORAGE SYSTEM!"], ['pc']]}], floor=',')
     simple_interior('celadon_mart', 'CELADON DEPARTMENT STORE', 'celadon_city', 18, 9, [
         {'id': 'clerk', 'sprite': 'mart_clerk', 'x': 4, 'y': 1, 'dir': 'S', 'type': 'static',
-         'script': [['text', '{mart:greeting}'], ['mart', ['potion', 'super_potion', 'hyper_potion', 'full_restore', 'poke_ball', 'great_ball', 'ultra_ball', 'antidote', 'parlyz_heal', 'burn_heal', 'ice_heal', 'awakening', 'full_heal', 'repel', 'super_repel', 'max_repel', 'escape_rope', 'revive', 'max_revive', 'x_attack', 'x_defend', 'x_speed', 'x_special', 'x_accuracy', 'guard_spec', 'dire_hit', 'poke_doll']]]}],
+         'script': [['text', '{mart:greeting}'], ['mart', ['potion', 'super_potion', 'hyper_potion', 'full_restore', 'poke_ball', 'great_ball', 'ultra_ball', 'antidote', 'parlyz_heal', 'burn_heal', 'ice_heal', 'awakening', 'full_heal', 'repel', 'super_repel', 'max_repel', 'escape_rope', 'revive', 'max_revive', 'x_attack', 'x_defend', 'x_speed', 'x_special', 'x_accuracy', 'guard_spec', 'dire_hit', 'poke_doll', 'exp_all']]]}],
         extra=lambda g: (g.set(1, 1, 'S'), g.set(8, 1, 'S'), g.set(1, 4, 'S'), g.set(8, 4, 'S')))
     simple_interior('celadon_house', 'CELADON HOUSE', 'celadon_city', 5, 17, [
         {'id': 'woman', 'sprite': 'lass', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',
