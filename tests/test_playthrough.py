@@ -24,6 +24,26 @@ def set_level(mon, level):
         mon.moves.append({'name': mon.data.move_name(mv), 'pp': m['pp'], 'max_pp': m['pp']})
     mon.hp = mon.max_hp()
 
+def find_tile(g, map_id, tile_name):
+    """Find (x, y, face_dir) of a walkable tile next to a tile with the given name."""
+    ow = g.scenes.top()
+    m = ow.world.get_map(map_id)
+    dirs = {'N': (0, -1), 'S': (0, 1), 'W': (-1, 0), 'E': (1, 0)}
+    for y in range(m.mdef['height']):
+        for x in range(m.mdef['width']):
+            for ln in m.layers:
+                t = m.tile_at(ln, x, y)
+                if t and t[1] == tile_name:
+                    for d, (dx, dy) in dirs.items():
+                        nx, ny = x + dx, y + dy
+                        if 0 <= nx < m.mdef['width'] and 0 <= ny < m.mdef['height']:
+                            pr = m.props_at(nx, ny)
+                            if not pr.get('solid') and not pr.get('water') and not m.warp_at(nx, ny) \
+                                    and not any(n.x == nx and n.y == ny for n in ow.npcs.values()):
+                                return nx, ny, {'N': 'S', 'S': 'N', 'W': 'E', 'E': 'W'}[d]
+    return None
+
+
 def drive(g, max_ticks=30000):
     """Advance dialogue/menus/battles until the overworld is idle again."""
     n = 0
@@ -167,6 +187,15 @@ def test_full_playthrough(game):
     assert g.state.flags.get('pokedex_received'), sorted(g.state.flags.keys())
     assert g.state.has_item('town_map')
 
+    # Viridian City: talk to the old man by the north gate -> HM05 Flash
+    g.start_overworld('viridian_city', 11, 2, 'N')
+    om = g.scenes.top().npcs['old_man']
+    g.start_overworld('viridian_city', om.x, om.y + 1, 'N')   # stand below him, facing him
+    press(g, UP)
+    press(g, A)
+    assert drive(g), 'old man sequence completed'
+    assert g.state.has_item('hm05') and g.state.flags.get('got_hm05'), 'HM05 Flash received'
+
     # Pewter gym: beat Brock -> Boulder Badge + TM34
     set_level(g.state.party[0], 40)
     g.start_overworld('pewter_gym', 6, 8, 'S')
@@ -246,6 +275,17 @@ def test_full_playthrough(game):
     walk(g, 'down', 7)           # gangway (6,9) -> vermilion_city (22,5)
     assert g.state.map_id == 'vermilion_city', g.state.map_id
 
+    # HM01 Cut: cut a border tree in Vermilion City (Cascade Badge + HM01 + Cut known)
+    g.state.party[0].moves.append({'name': 'Cut', 'pp': 30, 'max_pp': 30})
+    spot = find_tile(g, 'vermilion_city', 'tree')
+    assert spot, 'vermilion_city has a cuttable tree'
+    g.start_overworld('vermilion_city', spot[0], spot[1], spot[2])
+    ow = g.scenes.top()
+    assert ow.hm_field_possible('hm01')
+    ow.use_hm('hm01')
+    assert drive(g)
+    assert any(f.startswith('cut|vermilion_city|') for f in g.state.flags), 'tree cut in vermilion'
+
     # Vermilion Gym: Lt. Surge -> Thunder Badge + TM24
     set_level(g.state.party[0], 45)
     g.start_overworld('vermilion_city', 11, 8, 'S')
@@ -293,6 +333,25 @@ def test_full_playthrough(game):
     walk(g, 'down', 15)          # (4,2) -> exit warp (4,17) -> lavender_town (11,8)
     assert g.state.map_id == 'lavender_town', g.state.map_id
 
+    # Mr. Fuji's house: HM02 Fly, then FLY back to a visited town
+    g.start_overworld('lavender_town', 18, 15, 'S')
+    walk(g, 'down', 1)           # door (18,16) -> lavender_house2 (4,7)
+    assert g.state.map_id == 'lavender_house2', g.state.map_id
+    walk(g, 'right', 4)          # -> (8,7)
+    walk(g, 'up', 4)             # -> (8,3)
+    walk(g, 'left', 1)           # -> (7,3)
+    press(g, LEFT)               # face fuji at (6,3)
+    press(g, A)
+    assert drive(g), 'fuji sequence completed'
+    assert g.state.has_item('hm02') and g.state.flags.get('got_hm02'), 'HM02 Fly received'
+    g.state.party[0].moves.append({'name': 'Fly', 'pp': 15, 'max_pp': 15})
+    ow = g.scenes.top()
+    assert ow.hm_field_possible('hm02')
+    ow.use_hm('hm02')
+    assert drive(g), 'fly menu chosen'
+    assert g.state.map_id in ow.fly_spots, g.state.map_id   # landed in a visited town
+    g.start_overworld('lavender_town', 11, 8, 'S')   # resume the Route 10 leg
+
     # Lavender south seam into Route 10 (lavender_town.S <-> route10.N)
     walk(g, 'down', 11)          # (11,8) -> (11,19)
     walk(g, 'down', 1)           # across the seam
@@ -303,6 +362,14 @@ def test_full_playthrough(game):
     walk(g, 'down', 17)          # (5,0) -> (5,17) warp -> rock_tunnel (2,5)
     assert g.state.map_id == 'rock_tunnel', g.state.map_id
     assert (g.state.x, g.state.y) == (2, 5), (g.state.x, g.state.y)
+
+    # HM05 Flash: light up Rock Tunnel (Boulder Badge from Pewter + HM05 + Flash known)
+    g.state.party[0].moves.append({'name': 'Flash', 'pp': 20, 'max_pp': 20})
+    ow = g.scenes.top()
+    assert ow.hm_field_possible('hm05')
+    ow.use_hm('hm05')
+    assert drive(g)
+    assert g.state.flags.get('flashed|rock_tunnel'), 'Rock Tunnel lit by Flash'
 
     # Rock Tunnel: fight the hiker guarding the corridor, then exit east
     g.state.heal_party()
@@ -433,6 +500,47 @@ def test_full_playthrough(game):
     assert g.state.has_item('tm06')
     walk(g, 'down', 7)           # exit warp (6,9) -> fuchsia_city (11,8)
     assert g.state.map_id == 'fuchsia_city', g.state.map_id
+
+    # Safari Zone: pay the warden (¥500 -> 500 steps + 30 safari balls), walk
+    # through the north gate into the zone, fight a wild mon, then burn the
+    # step counter -> Safari Game over -> warped back to the lobby
+    g.state.money = max(g.state.money, 600)
+    g.state.heal_party()
+    g.start_overworld('fuchsia_city', 18, 15, 'S')
+    walk(g, 'down', 1)           # safari door (18,16) -> fuchsia_safari (4,7)
+    assert g.state.map_id == 'fuchsia_safari', g.state.map_id
+    walk(g, 'up', 5)             # -> (4,2)
+    press(g, UP)                 # face the warden at (4,1)
+    press(g, A)                  # warden script: menu YES (idx 0)
+    assert drive(g), 'safari gate sequence completed'
+    assert g.state.flags.get('safari_active'), 'paid entry flag set'
+    assert g.state.vars.get('safari_steps') == 500
+    assert g.state.count_item('safari_ball') >= 30
+    walk(g, 'right', 1)          # -> (5,2)
+    walk(g, 'up', 2)             # (5,0) gate warp event -> safari_zone (12,16)
+    assert g.state.map_id == 'safari_zone', g.state.map_id
+    # walk onto the tall grass until a wild battle triggers, then fight it out
+    walk(g, 'up', 2)             # (12,16) -> (12,14) path crossing
+    walk(g, 'left', 3)           # -> (9,14), next to the grass patch (4,11)-(9,15)
+    battled = False
+    for _ in range(60):
+        walk(g, 'down', 1)       # -> (9,15) tall grass
+        walk(g, 'up', 1)         # -> (9,14) path
+        if isinstance(g.scenes.top(), BattleScene):
+            battled = True
+            break
+    assert battled, 'safari wild battle triggered'
+    assert drive(g), 'safari battle completed'
+    assert g.state.map_id == 'safari_zone'
+    # burn the remaining steps (3-step encounter grace after a battle, so the
+    # next two steps cannot trigger another battle)
+    g.state.vars['safari_steps'] = 2
+    walk(g, 'up', 1)
+    walk(g, 'down', 1)           # steps hit 0 -> Safari Game over
+    assert drive(g), 'safari game-over sequence completed'
+    assert g.state.map_id == 'fuchsia_safari', g.state.map_id
+    assert not g.state.flags.get('safari_active'), 'safari flag cleared at game over'
+    g.start_overworld('fuchsia_city', 11, 8, 'S')
 
     # Fuchsia east seam into Route 18, then east seam into Cinnabar Island
     walk(g, 'down', 1)           # (11,8) -> (11,9)

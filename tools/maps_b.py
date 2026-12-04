@@ -168,8 +168,9 @@ def build():
     for (x, y) in [(3,3),(6,4),(15,3),(19,4),(5,9),(9,14),(16,10),(21,14),(7,18),(12,18),(17,20),(3,14),(20,18),(11,4),(14,20)]:
         g.set(x, y, 'o')
     g.set(2, 21, 'k'); g.set(21, 3, 'k'); g.set(11, 2, 'k'); g.set(19, 19, 'k')  # item balls: potion, TM12, TM01, moon stone
+    g.set(20, 3, 'b')   # boulder guarding the TM12 ball at (21,3) - HM04 Strength
     g.set(11, 15, 'n'); g.set(12, 15, 'n')  # fossil guy area sign? use events
-    write(M('mt_moon', 'MT. MOON', 'cave', legend(CAVE, {'k': 'overworld:pokeball', 'n': 'overworld:sign', 'c': 'overworld:cave_hole'}), g.rows(),
+    write(M('mt_moon', 'MT. MOON', 'cave', legend(CAVE, {'k': 'overworld:pokeball', 'n': 'overworld:sign', 'c': 'overworld:cave_hole', 'b': 'overworld:boulder'}), g.rows(),
         # edge warps sit one tile in from the 'c' mouth visuals: cave_hole is
         # solid, so a warp ON it could never be stepped onto (latent bug)
         warps=[{'x': 1, 'y': 11, 'to': 'route3', 'x2': 28, 'y2': 4, 'dir': 'W'},

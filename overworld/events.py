@@ -1,6 +1,7 @@
 """Stack-based event script interpreter (doc 4.4). Ops:
 text, menu, give_item, take_item, give_mon, set_flag, clear_flag, if_flag,
-if_not_flag, set_var, warp, battle, battle_dynamic, move_npc, heal, sound,
+if_not_flag, set_var, set_state_var, add_state_var, if_var_eq, if_money,
+take_money, warp, battle, battle_dynamic, move_npc, heal, sound,
 music, give_badge, mart, pc, choice_starter, autosave, end."""
 from battle.pokemon import Pokemon
 
@@ -54,13 +55,27 @@ class ScriptRunner:
                 st.flags.pop(op[1], None)
             elif name == 'set_var':
                 self.vars[op[1]] = op[2]
+            elif name == 'set_state_var':
+                st.vars[op[1]] = op[2]
+            elif name == 'add_state_var':
+                st.vars[op[1]] = st.vars.get(op[1], 0) + op[2]
+            elif name == 'if_var_eq':
+                var = self.vars.get(op[1], st.vars.get(op[1]))
+                branch = op[3] if var == op[2] else op[4]
+                self.queue = list(branch) + self.queue
+            elif name == 'if_money':
+                branch = op[2] if st.money >= op[1] else op[3]
+                self.queue = list(branch) + self.queue
+            elif name == 'take_money':
+                st.money = max(0, st.money - op[1])
             elif name == 'give_item':
                 ok = st.add_item(op[1], op[2] if len(op) > 2 else 1)
                 self.vars['bag_full'] = not ok
                 if ok:
                     self.game.audio.play_sfx('item')
             elif name == 'take_item':
-                st.remove_item(op[1], op[2] if len(op) > 2 else 1)
+                n = op[2] if len(op) > 2 else 1
+                st.remove_item(op[1], min(n, st.count_item(op[1])))   # clamp: "take all" works
             elif name == 'give_mon':
                 dex, level = op[1], op[2]
                 mon = Pokemon(dex, level, ot=st.name, trainer_id=st.flags.get('_pid', 0))

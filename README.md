@@ -4,8 +4,9 @@ A spiritual recreation of Pokémon Red (Gen 1) in Python/pygame, built data-driv
 per the design spec: all 151 species, 235 moves, 125 items, trainers, badges and
 maps live in JSON under `data/`; the engine only interprets them.
 
-All art and audio are **original, procedurally generated** (Game Boy 4-shade style,
-indexed PNGs + WAV chiptune). Nothing is extracted from any ROM or copyrighted
+All art and audio are **original, procedurally generated** (16-color palette,
+Amiga-1200-grade indexed PNGs + WAV chiptune; classic 4-shade GB ramp kept as
+palette slots 1–4). Nothing is extracted from any ROM or copyrighted
 source — see `ASSET_PACK.md` and the generators in `tools/`.
 
 ## Requirements
@@ -108,7 +109,8 @@ Tower (rival battle at the top) → Route 10 → Rock Tunnel → Route 9 → bac
 Cerulean City → back through the tunnel → Route 8 → Celadon City → Celadon Gym
 (Erika, Rainbow Badge) → Route 7 → Saffron City (+Silph Co. lobby, Saffron Gym
 with Sabrina, Marsh Badge) → Route 16 → Route 17 (Cycling Road) → Fuchsia City
-(+Safari Zone lobby, Fuchsia Gym with Koga, Soul Badge) → Route 18 → Cinnabar
+(+Safari Zone with entry fee, 500-step counter, safari-only balls and bait/rock,
+Fuchsia Gym with Koga, Soul Badge) → Route 18 → Cinnabar
 Island (+Mansion lobby, Cinnabar Gym with Blaine, Volcano Badge) → Viridian Gym
 (Giovanni, Earth Badge) → Route 22 → Indigo Plateau → Elite Four + Champion,
 with seamless map-edge connections.
