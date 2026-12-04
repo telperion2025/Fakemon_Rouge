@@ -196,7 +196,7 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
       **EARTH BADGE** + TM26 (Earthquake), `earth_badge` flag set; exit back
       through lobby to the city
 
-## 19. Route 22 → Indigo Plateau → Elite Four → Champion — [ ] — Auto: `test_full_playthrough` — Frames: f3128–f3428
+## 19. Route 22 → Indigo Plateau → Elite Four → Champion — [ ] — Auto: `test_full_playthrough` — Frames: f3128–f3328
 
 - [ ] Viridian east seam into ROUTE 22; gate guard blocks the 1-wide corridor
       until the EARTH BADGE flag is set (steps aside via `move_npc`); 1 sightline
@@ -222,12 +222,13 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 
 | Milestone | Test | Status |
 |-----------|------|--------|
-| Full scripted run house→Champion (all 8 badges, Safari + HM legs) | `tests/test_playthrough.py::test_full_playthrough` | passing (84/84 suite) |
+| Full scripted run house→Champion (all 8 badges, Safari + HM legs) | `tests/test_playthrough.py::test_full_playthrough` | passing (88/88 suite) |
 | HM field use (Cut/Strength/Flash/Fly/Surf) | `tests/test_hm_field.py` | passing |
+| In-game trades (data/trades.json, 'trade' op) | `tests/test_trades.py` + `test_trades_data` | passing |
 | Safari Zone + EXP. ALL (fee/steps/balls, battle rules, bait/rock) | `tests/test_safari_expall.py` | passing |
 | Battle animations (slide/lunge/flash/faint/ball/HP tick) | `tests/test_battle_anim.py` | passing |
 | Walkthrough encoded as data | `tests/test_data_validation.py::test_walkthrough_data` (`data/walkthrough.json`) | passing |
-| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 3428 frames + log |
+| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 3328 frames + log |
 | Text always on screen | `test_review_fixes.py::test_no_text_outside_buffer` | passing |
 | No blank map cells / item balls on ground | `test_review_fixes.py::test_no_blank_map_cells` | passing |
 | Whiteout respawn at home/last center | `test_review_fixes.py::test_whiteout_respawn_at_home`, `test_heal_records_last_center` | passing |
@@ -243,10 +244,13 @@ python3 tools/capture_walkthrough.py docs/screenshots/walkthrough 10
 
 - The scripted run now completes the whole walkthrough: all 8 gym badges plus
   the Elite Four and Champion; **every area in `data/walkthrough.json` is
-  implemented**. Remaining known limits: no trades, Silph tower/Pokemon
+  implemented**. Remaining known limits: Silph tower/Pokemon
   Mansion are lobbies only, map-name toast is fixed 2 s
-- No trades, Silph tower/Pokemon Mansion are lobbies only,
-  map-name toast is fixed 2 s
+- Silph tower/Pokemon Mansion are lobbies only, map-name toast is fixed 2 s
+- In-game trades (`data/trades.json` + the 'trade' script op): trader NPCs in
+  Cerulean/Vermilion/Celadon/Fuchsia houses swap a wanted species for their
+  offer mon (new OT, traded flag, pokedex updated). Covered by
+  `tests/test_trades.py` + the scripted playthrough (Machop->Abra in Cerulean)
 - HM field use (`OverworldScene.use_hm`, badge-gated via badges.json 'hm' links,
   requires a party mon knowing the move): HM01 CUT fells trees to stumps,
   HM04 STRENGTH moves boulders aside, HM05 FLASH lights dark cave maps

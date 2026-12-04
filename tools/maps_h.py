@@ -132,6 +132,10 @@ def build():
          'script': [['text', '{mart:greeting}'], ['mart', ['potion', 'super_potion', 'hyper_potion', 'full_restore', 'poke_ball', 'great_ball', 'ultra_ball', 'antidote', 'parlyz_heal', 'burn_heal', 'awakening', 'full_heal', 'repel', 'super_repel', 'escape_rope', 'revive', 'safari_ball']]]}],
         extra=lambda g: (g.set(1, 1, 'S'), g.set(8, 1, 'S'), g.set(1, 4, 'S'), g.set(8, 4, 'S')))
     simple_interior('fuchsia_house', 'FUCHSIA HOUSE', 'fuchsia_city', 5, 17, [
+        {'id': 'trader', 'sprite': 'officer', 'x': 2, 'y': 3, 'dir': 'E', 'type': 'static',
+         'script': [['text', 'SWIMMER: My SEEL for your SLOWPOKE! Water for... slow. Deal!'],
+                    ['trade', 'trade_slowpoke_seel'],
+                    ['text', 'SWIMMER: Splash!']]},
         {'id': 'man', 'sprite': 'fisher', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',
          'script': [["if_not_flag", "got_hm03",
                      [["text", "MAN: KOGA used to be a ninja! Now he runs the FUCHSIA GYM!"],

@@ -116,6 +116,24 @@ for tm, mv in TM_MOVES.items():
                              hm=tm.startswith('HM'), usable_field=tm.startswith('HM'))
 W('items.json', ITEMS)
 
+# ---------------- in-game trades (doc 6.7 spirit: NPC swaps) ----------------
+# want_species = dex you must give; offer_species = dex you receive
+TRADES = {
+ 'trade_machop_abra':      {'map': 'cerulean_house', 'npc_id': 'trader', 'npc': 'TRADER',
+                            'want_species': 66, 'offer_species': 63, 'level': 20,
+                            'text': 'TRADER: I always wanted an ABRA! Trade you my ABRA for your MACHOP!'},
+ 'trade_spearow_farfetchd': {'map': 'vermilion_house', 'npc_id': 'trader', 'npc': 'SAILOR',
+                            'want_species': 21, 'offer_species': 83, 'level': 20,
+                            'text': 'SAILOR: A bird for a bird! My FARFETCH\'D for your SPEAROW!'},
+ 'trade_poliwhirl_jynx':   {'map': 'celadon_house', 'npc_id': 'trader', 'npc': 'GAMBLER',
+                            'want_species': 61, 'offer_species': 124, 'level': 30,
+                            'text': 'GAMBLER: My JYNX for your POLIWHIRL - a fair trade, no? Yes?'},
+ 'trade_slowpoke_seel':    {'map': 'fuchsia_house', 'npc_id': 'trader', 'npc': 'SWIMMER',
+                            'want_species': 79, 'offer_species': 86, 'level': 25,
+                            'text': 'SWIMMER: My SEEL for your SLOWPOKE! Water for... slow. Deal!'},
+}
+W('trades.json', TRADES)
+
 # ---------------- badges (Appendix C.2; HM gates per the doc's own table) ----------------
 BADGES = [
  {'id':'boulder','name':'Boulder Badge','leader':'Brock','gym':'Pewter Gym','type':'Rock','stat_boost':'atk','obedience':None,'hm':'HM05'},

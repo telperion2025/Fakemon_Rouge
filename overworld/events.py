@@ -2,7 +2,7 @@
 text, menu, give_item, take_item, give_mon, set_flag, clear_flag, if_flag,
 if_not_flag, set_var, set_state_var, add_state_var, if_var_eq, if_money,
 take_money, warp, battle, battle_dynamic, move_npc, heal, sound,
-music, give_badge, mart, pc, choice_starter, autosave, end."""
+music, give_badge, mart, pc, choice_starter, autosave, trade, end."""
 from battle.pokemon import Pokemon
 
 class ScriptRunner:
@@ -119,6 +119,9 @@ class ScriptRunner:
             elif name == 'pc':
                 self._block_pc()
                 return
+            elif name == 'trade':
+                self._block_trade(op[1])
+                return
             elif name == 'choice_starter':
                 self._choice_starter(op[1])
                 return
@@ -146,6 +149,47 @@ class ScriptRunner:
             self.vars[var] = i
             self.resume()
         self.game.scenes.push(MenuScene(self.game, options, on_choice=on_choice))
+
+    def _block_trade(self, trade_id):
+        """NPC trade (data/trades.json): pick a party mon; if its species matches
+        the trade's want_species it is swapped for the offer mon (new OT)."""
+        from ui.party import PartyScene
+        from ui.dialogue import DialogueScene
+        st = self.game.state
+        tr = self.game.data.trade(trade_id)
+        want = tr['want_species']; offer = tr['offer_species']
+        want_name = self.game.data.species(want)['name'].upper()
+        offer_name = self.game.data.species(offer)['name'].upper()
+        self.waiting = True
+        def pick(i):
+            # PartyScene pops itself before calling on_pick - do not pop again
+            mon = st.party[i] if 0 <= i < len(st.party) else None
+            if mon is None or mon.dex != want:
+                self.game.scenes.push(DialogueScene(self.game,
+                    ['%s: I only trade for a %s!' % (tr['npc'], want_name)],
+                    on_done=self.resume, speed=st.options['text_speed']))
+                return
+            st.party.pop(i)
+            new = Pokemon(offer, tr['level'], ot=tr['npc'], trainer_id=st.flags.get('_pid', 0),
+                          rng=getattr(self.game, 'rng', None))
+            new.traded = True
+            where = st.add_mon(new)
+            st.pokedex_seen.add(offer)
+            st.pokedex_caught.add(offer)
+            st.pokedex_seen.add(mon.dex)
+            self.game.audio.play_sfx('caught')
+            self.vars['mon'] = new.name
+            self.vars['got_where'] = where
+            self.game.scenes.push(DialogueScene(self.game,
+                ['%s: Thanks! Here, take my %s!' % (tr['npc'], offer_name),
+                 'Traded %s for %s!' % (want_name, offer_name)],
+                on_done=self.resume, speed=st.options['text_speed']))
+        if not st.party:
+            self.game.scenes.push(DialogueScene(self.game,
+                ['%s: Come back when you have a FAKEMON!' % tr['npc']],
+                on_done=self.resume, speed=st.options['text_speed']))
+            return
+        self.game.scenes.push(PartyScene(self.game, on_pick=pick))
 
     def _block_battle(self, trainer_id, win_flag, dynamic):
         st = self.game.state

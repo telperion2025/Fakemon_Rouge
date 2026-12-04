@@ -160,7 +160,10 @@
     "misty",
     "rival3"
    ],
-   "badge": "cascade"
+   "badge": "cascade",
+   "trades": [
+    "trade_machop_abra"
+   ]
   },
   {
    "id": "route5_underground_route6",
@@ -214,7 +217,10 @@
     "ss_anne_sailor",
     "ss_anne_youngster"
    ],
-   "badge": null
+   "badge": null,
+   "trades": [
+    "trade_spearow_farfetchd"
+   ]
   },
   {
    "id": "vermilion_gym",
@@ -364,7 +370,10 @@
     "celadon_gym_trainer_b",
     "erika"
    ],
-   "badge": "rainbow"
+   "badge": "rainbow",
+   "trades": [
+    "trade_poliwhirl_jynx"
+   ]
   },
   {
    "id": "saffron_city",
@@ -440,7 +449,10 @@
     "fuchsia_gym_trainer_b",
     "koga"
    ],
-   "badge": "soul"
+   "badge": "soul",
+   "trades": [
+    "trade_slowpoke_seel"
+   ]
   },
   {
    "id": "saffron_gym",

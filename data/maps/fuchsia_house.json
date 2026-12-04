@@ -75,6 +75,28 @@
  ],
  "npcs": [
   {
+   "id": "trader",
+   "sprite": "officer",
+   "x": 2,
+   "y": 3,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "SWIMMER: My SEEL for your SLOWPOKE! Water for... slow. Deal!"
+    ],
+    [
+     "trade",
+     "trade_slowpoke_seel"
+    ],
+    [
+     "text",
+     "SWIMMER: Splash!"
+    ]
+   ]
+  },
+  {
    "id": "man",
    "sprite": "fisher",
    "x": 6,

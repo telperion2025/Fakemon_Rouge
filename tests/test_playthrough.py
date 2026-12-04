@@ -219,6 +219,42 @@ def test_full_playthrough(game):
     walk(g, 'down', 7)           # exit warp (6,9) -> cerulean_city (11,8)
     assert g.state.map_id == 'cerulean_city', g.state.map_id
 
+    # In-game trade in Cerulean: give a MACHOP for an ABRA
+    g.state.party.append(Pokemon(66, 20, ot='TESTER', rng=random.Random(9)))
+    g.start_overworld('cerulean_city', 5, 15, 'S')
+    walk(g, 'down', 1)           # door (5,16) -> cerulean_house (4,7)
+    assert g.state.map_id == 'cerulean_house', g.state.map_id
+    walk(g, 'left', 3)           # -> (1,7)
+    walk(g, 'up', 4)             # -> (1,3)
+    press(g, RIGHT)              # face the trader at (2,3)
+    press(g, A)
+    from ui.party import PartyScene
+    from ui.dialogue import DialogueScene as _DS
+    n = 0
+    while not isinstance(g.scenes.top(), PartyScene) and n < 3000:
+        if isinstance(g.scenes.top(), _DS):
+            press(g, A)
+        else:
+            g.tick()
+        n += 1
+    assert isinstance(g.scenes.top(), PartyScene), 'trade picker opened'
+    ps = g.scenes.top()
+    machop_idx = [i for i, m in enumerate(g.state.party) if m.dex == 66][0]
+    for _ in range(machop_idx):
+        press(g, DOWN)           # cursor -> the MACHOP
+    assert ps.idx == machop_idx
+    press(g, A)
+    assert drive(g), 'trade completed'
+    dexes = [m.dex for m in g.state.party]
+    assert 66 not in dexes and 63 in dexes, dexes
+    abra = [m for m in g.state.party if m.dex == 63][0]
+    assert abra.ot == 'TRADER' and abra.level == 20
+    walk(g, 'down', 4)           # (1,3) -> (1,7)
+    walk(g, 'right', 3)          # -> (4,7)
+    walk(g, 'down', 1)           # exit warp (4,8) -> cerulean_city (5,17)
+    assert g.state.map_id == 'cerulean_city', g.state.map_id
+    g.start_overworld('cerulean_city', 11, 8, 'S')
+
     # cross the south seam into Route 5 (connection cerulean.S <-> route5.N)
     walk(g, 'down', 11)          # (11,8) -> (11,19)
     walk(g, 'down', 1)           # across the seam

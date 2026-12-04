@@ -18,6 +18,7 @@ class DataStore:
         self.items = json.load(open(os.path.join(root, 'items.json')))
         self.badges = json.load(open(os.path.join(root, 'badges.json')))
         self.trainers = json.load(open(os.path.join(root, 'trainers.json')))
+        self.trades = json.load(open(os.path.join(root, 'trades.json')))
         self.walkthrough = json.load(open(os.path.join(root, 'walkthrough.json')))
         self.text = json.load(open(os.path.join(root, 'text', 'en.json')))
         self.tilesets = {}
@@ -51,6 +52,9 @@ class DataStore:
 
     def trainer(self, tid):
         return self.trainers[tid]
+
+    def trade(self, tid):
+        return self.trades[tid]
 
     def gfx(self, *parts):
         return os.path.join(ASSETS, 'gfx', *parts)

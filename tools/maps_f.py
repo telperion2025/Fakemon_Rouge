@@ -99,7 +99,11 @@ def build():
         extra=lambda g: (g.set(1, 1, 'S'), g.set(8, 1, 'S'), g.set(1, 4, 'S'), g.set(8, 4, 'S')))
     simple_interior('celadon_house', 'CELADON HOUSE', 'celadon_city', 5, 17, [
         {'id': 'woman', 'sprite': 'lass', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',
-         'script': [["text", "WOMAN: My EEVEE... sorry, my FAKEMON loves the big city!"]]}],
+         'script': [["text", "WOMAN: My EEVEE... sorry, my FAKEMON loves the big city!"]]},
+        {'id': 'trader', 'sprite': 'gentleman', 'x': 2, 'y': 3, 'dir': 'E', 'type': 'static',
+         'script': [['text', 'GAMBLER: My JYNX for your POLIWHIRL - a fair trade, no? Yes?'],
+                    ['trade', 'trade_poliwhirl_jynx'],
+                    ['text', 'GAMBLER: Pleasure doing business!']]}],
         extra=lambda g: (g.rect(1, 1, 3, 2, 'E'), g.set(7, 1, 'V'), g.rect(2, 4, 6, 2, 'T')))
     simple_interior('celadon_house2', 'CELADON GAME CORNER', 'celadon_city', 18, 17, [
         {'id': 'clerk2', 'sprite': 'mart_clerk', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',

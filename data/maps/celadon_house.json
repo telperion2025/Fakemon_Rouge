@@ -87,6 +87,28 @@
      "WOMAN: My EEVEE... sorry, my FAKEMON loves the big city!"
     ]
    ]
+  },
+  {
+   "id": "trader",
+   "sprite": "gentleman",
+   "x": 2,
+   "y": 3,
+   "dir": "E",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "GAMBLER: My JYNX for your POLIWHIRL - a fair trade, no? Yes?"
+    ],
+    [
+     "trade",
+     "trade_poliwhirl_jynx"
+    ],
+    [
+     "text",
+     "GAMBLER: Pleasure doing business!"
+    ]
+   ]
   }
  ],
  "events": []
