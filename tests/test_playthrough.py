@@ -484,8 +484,45 @@ def test_full_playthrough(game):
     walk(g, 'down', 1)           # -> (5,8) warp -> viridian_city (11,8)
     assert g.state.map_id == 'viridian_city', g.state.map_id
 
+    # Route 22 gate (needs earth_badge) -> Indigo Plateau -> Elite Four hall
+    set_level(g.state.party[0], 80)
+    g.state.heal_party()
+    walk(g, 'down', 1)           # (11,8) -> (11,9)
+    walk(g, 'right', 12)         # -> (23,9)
+    walk(g, 'right', 1)          # east seam -> route22 (0,9)
+    assert g.state.map_id == 'route22', g.state.map_id
+    assert (g.state.x, g.state.y) == (0, 9), (g.state.x, g.state.y)
+    walk(g, 'right', 1)          # -> (1,9), in front of the gate guard at (2,9)
+    press(g, RIGHT)
+    press(g, A)
+    assert drive(g), 'route22 gate opened'
+    assert g.state.flags.get('r22_gate_open'), 'earth badge opened the gate'
+    walk(g, 'right', 10)         # -> (11,9)
+    walk(g, 'right', 1)          # east seam -> indigo_plateau (0,9)
+    assert g.state.map_id == 'indigo_plateau', g.state.map_id
+    assert (g.state.x, g.state.y) == (0, 9), (g.state.x, g.state.y)
+    walk(g, 'right', 11)         # -> (11,9)
+    walk(g, 'up', 2)             # hall door (11,7) -> elite_four_hall (6,12)
+    assert g.state.map_id == 'elite_four_hall', g.state.map_id
+    assert (g.state.x, g.state.y) == (6, 12), (g.state.x, g.state.y)
+
+    # Elite Four gauntlet + Champion (each steps aside after losing).
+    # A scripted L100 lead keeps the scripted run deterministic vs elite parties.
+    from battle.pokemon import Pokemon as _P
+    g.state.party.insert(0, _P(150, 100, ot='TESTER', rng=random.Random(7)))
+    for steps, flag in [(1, 'lorelei_defeated'), (2, 'bruno_defeated'), (3, 'agatha_defeated'),
+                        (3, 'lance_defeated'), (2, 'champion_defeated')]:
+        walk(g, 'up', steps)     # stops when the next elite blocks the carpet
+        g.state.heal_party()     # keep the scripted run deterministic vs elite damage
+        press(g, UP)
+        press(g, A)
+        assert drive(g), '%s sequence completed' % flag
+        assert g.state.flags.get(flag), flag
+    walk(g, 'down', 11)          # (6,2) -> exit warp (6,13) -> indigo_plateau (11,8)
+    assert g.state.map_id == 'indigo_plateau', g.state.map_id
+
     print('PLAYTHROUGH OK: starter=%s badges=%s caught=%d flags=%d' % (
-        g.state.party[0].name, g.state.badges, len(g.state.pokedex_caught), len(g.state.flags)))
+        starter.name, g.state.badges, len(g.state.pokedex_caught), len(g.state.flags)))
 
 def cross(g, a_map, edge, b_map):
     g.start_overworld(a_map, 0, 0, 'S')

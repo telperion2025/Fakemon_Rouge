@@ -1,0 +1,219 @@
+{
+ "id": "indigo_plateau",
+ "name": "INDIGO PLATEAU",
+ "tileset": "overworld",
+ "width": 24,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball",
+  "W": "town:wall",
+  "H": "town:house_wall",
+  "R": "town:roof",
+  "D": "town:roof_ridge",
+  "O": "town:window",
+  "d": "town:door",
+  "M": "town:mart_sign",
+  "C": "town:center_sign",
+  "Y": "town:gym_sign"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttppttttttttttt",
+   "t..........pp..........t",
+   "tf...f...n.pp.....f....t",
+   "t........DDDDDD.......ft",
+   "t..DDCDD.RRRRRR.DDDDD..t",
+   "t..RRRRR.RRRRRR.RRRRR..t",
+   "t..RRRRR.HOHHOH.RRRRR..t",
+   "t..HHOHH.HHddHH.HHOHH..t",
+   "t..HHdHHppppppppHHdHH..t",
+   "p..........pp..........t",
+   "p.........npp.n........t",
+   "t..........pp..........t",
+   "t.f........pp....f.....t",
+   "t.....f....pp........f.t",
+   "t..........pp..........t",
+   "t..........pp..........t",
+   "t..pppppppppppppppppp..t",
+   "t..........ppn.........t",
+   "t.f.....f..pp..f......ft",
+   "tttttttttttppttttttttttt"
+  ],
+  "objects": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ],
+  "overlay": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ]
+ },
+ "warps": [
+  {
+   "x": 5,
+   "y": 8,
+   "to": "indigo_center",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "to": "indigo_house",
+   "x2": 4,
+   "y2": 7,
+   "dir": "S"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "to": "elite_four_hall",
+   "x2": 6,
+   "y2": 12,
+   "dir": "S"
+  },
+  {
+   "x": 12,
+   "y": 7,
+   "to": "elite_four_hall",
+   "x2": 7,
+   "y2": 12,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lass",
+   "sprite": "lass",
+   "x": 7,
+   "y": 12,
+   "dir": "E",
+   "type": "wander"
+  },
+  {
+   "id": "youngster",
+   "sprite": "youngster",
+   "x": 20,
+   "y": 18,
+   "dir": "W",
+   "type": "look",
+   "script": [
+    [
+     "text",
+     "Only the Elite Four and the CHAMPION stand between you and glory!"
+    ]
+   ]
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 0,
+   "slots": []
+  }
+ },
+ "items": [],
+ "events": [
+  {
+   "id": "sign_plateau",
+   "x": 9,
+   "y": 2,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "INDIGO PLATEAU - The ultimate destination of FAKEMON trainers!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_hall",
+   "x": 14,
+   "y": 10,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ELITE FOUR (north building) - LORELEI, BRUNO, AGATHA, LANCE, and the CHAMPION!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_west",
+   "x": 13,
+   "y": 17,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "ROUTE 22 west - VIRIDIAN CITY!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_city",
+   "x": 10,
+   "y": 10,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "INDIGO PLATEAU - The highest plateau in KANTO!"
+    ]
+   ]
+  }
+ ]
+}

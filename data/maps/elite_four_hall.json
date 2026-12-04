@@ -1,0 +1,274 @@
+{
+ "id": "elite_four_hall",
+ "name": "ELITE FOUR HALL",
+ "tileset": "interior",
+ "width": 14,
+ "height": 14,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWWWWWW",
+   "WBBB,,,,,,BBBW",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "WWWWWWccWWWWWW"
+  ],
+  "objects": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ],
+  "overlay": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ]
+ },
+ "warps": [
+  {
+   "x": 6,
+   "y": 13,
+   "to": "indigo_plateau",
+   "x2": 11,
+   "y2": 8,
+   "dir": "N"
+  },
+  {
+   "x": 7,
+   "y": 13,
+   "to": "indigo_plateau",
+   "x2": 12,
+   "y2": 8,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "lorelei",
+   "sprite": "elite_lorelei",
+   "x": 6,
+   "y": 11,
+   "dir": "S",
+   "type": "static",
+   "battle": "lorelei",
+   "flag": "lorelei_done",
+   "script": [
+    [
+     "text",
+     "LORELEI: Welcome to the INDIGO PLATEAU! Ice types freeze all!"
+    ],
+    [
+     "battle",
+     "lorelei",
+     "lorelei_defeated"
+    ],
+    [
+     "set_flag",
+     "lorelei_defeated"
+    ],
+    [
+     "move_npc",
+     "lorelei",
+     3,
+     11,
+     "W"
+    ],
+    [
+     "text",
+     "LORELEI: You may pass..."
+    ]
+   ]
+  },
+  {
+   "id": "bruno",
+   "sprite": "elite_bruno",
+   "x": 6,
+   "y": 9,
+   "dir": "S",
+   "type": "static",
+   "battle": "bruno",
+   "flag": "bruno_done",
+   "script": [
+    [
+     "text",
+     "BRUNO: My fighting FAKEMON will crush you!"
+    ],
+    [
+     "battle",
+     "bruno",
+     "bruno_defeated"
+    ],
+    [
+     "set_flag",
+     "bruno_defeated"
+    ],
+    [
+     "move_npc",
+     "bruno",
+     9,
+     9,
+     "E"
+    ],
+    [
+     "text",
+     "BRUNO: Go on!"
+    ]
+   ]
+  },
+  {
+   "id": "agatha",
+   "sprite": "elite_agatha",
+   "x": 6,
+   "y": 6,
+   "dir": "S",
+   "type": "static",
+   "battle": "agatha",
+   "flag": "agatha_done",
+   "script": [
+    [
+     "text",
+     "AGATHA: Ghosts and poison... you cannot escape!"
+    ],
+    [
+     "battle",
+     "agatha",
+     "agatha_defeated"
+    ],
+    [
+     "set_flag",
+     "agatha_defeated"
+    ],
+    [
+     "move_npc",
+     "agatha",
+     3,
+     6,
+     "W"
+    ],
+    [
+     "text",
+     "AGATHA: Onward!"
+    ]
+   ]
+  },
+  {
+   "id": "lance",
+   "sprite": "elite_lance",
+   "x": 6,
+   "y": 3,
+   "dir": "S",
+   "type": "static",
+   "battle": "lance",
+   "flag": "lance_done",
+   "script": [
+    [
+     "text",
+     "LANCE: Dragons are the strongest! No one can defeat me!"
+    ],
+    [
+     "battle",
+     "lance",
+     "lance_defeated"
+    ],
+    [
+     "set_flag",
+     "lance_defeated"
+    ],
+    [
+     "move_npc",
+     "lance",
+     9,
+     3,
+     "E"
+    ],
+    [
+     "text",
+     "LANCE: The CHAMPION awaits!"
+    ]
+   ]
+  },
+  {
+   "id": "champion",
+   "sprite": "rival",
+   "x": 6,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "champion",
+   "flag": "champion_done",
+   "script": [
+    [
+     "text",
+     "RIVAL: {player}! I became CHAMPION before you! Now... the final battle!"
+    ],
+    [
+     "battle",
+     "champion",
+     "champion_defeated"
+    ],
+    [
+     "set_flag",
+     "champion_defeated"
+    ],
+    [
+     "text",
+     "RIVAL: ...Not bad. Not bad at all! You are the new CHAMPION!"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "end"
+    ]
+   ]
+  }
+ ],
+ "events": []
+}
