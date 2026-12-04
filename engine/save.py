@@ -31,9 +31,16 @@ def save_game(path, state):
 def load_game(path):
     if not os.path.exists(path):
         return None
-    with open(path) as f:
-        data = json.load(f)
-    return migrate(data)
+    try:
+        with open(path) as f:
+            data = json.load(f)
+        if not isinstance(data, dict) or 'state' not in data:
+            return None   # valid JSON but not a save file
+        return migrate(data)
+    except (OSError, ValueError):
+        # corrupt/truncated save (ValueError covers json.JSONDecodeError):
+        # never crash the title screen on CONTINUE
+        return None
 
 def state_to_json(game):
     return game.state.serialize()
