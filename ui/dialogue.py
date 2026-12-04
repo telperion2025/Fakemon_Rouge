@@ -42,8 +42,7 @@ class DialogueScene(Scene):
             self.tb.update()
 
     def render(self, ren):
-        ren.rect(0, 96, VW, 48, 0)
-        ren.rect(0, 96, VW, 48, 3, fill=False)
+        ren.box(0, 96, VW, 48)
         if self.tb:
             lines = wrap(self.tb.visible(), 24)
             start = max(0, len(lines) - 3)   # scroll window follows the latest lines

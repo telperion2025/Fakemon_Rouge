@@ -222,7 +222,8 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 
 | Milestone | Test | Status |
 |-----------|------|--------|
-| Full scripted run house→Champion (all 8 badges) | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
+| Full scripted run house→Champion (all 8 badges) | `tests/test_playthrough.py::test_full_playthrough` | passing (69/69 suite) |
+| Battle animations (slide/lunge/flash/faint/ball/HP tick) | `tests/test_battle_anim.py` | passing |
 | Walkthrough encoded as data | `tests/test_data_validation.py::test_walkthrough_data` (`data/walkthrough.json`) | passing |
 | Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 3306 frames + log |
 | Text always on screen | `test_review_fixes.py::test_no_text_outside_buffer` | passing |
@@ -241,7 +242,12 @@ python3 tools/capture_walkthrough.py docs/screenshots/walkthrough 10
 - The scripted run now completes the whole walkthrough: all 8 gym badges plus
   the Elite Four and Champion; **every area in `data/walkthrough.json` is
   implemented**. Remaining known limits: no EXP-All/trades, HM field use limited
-  to Surf gating, Safari Zone/Silph tower/Pokemon Mansion are lobbies only, no
-  battle animations beyond the HP-bar flash
+  to Surf gating, Safari Zone/Silph tower/Pokemon Mansion are lobbies only,
+  map-name toast is fixed 2 s
 - No EXP-All, no trades, HM field use limited to Surf gating (water),
-  no battle animations beyond the HP-bar flash, map-name toast is fixed 2 s
+  map-name toast is fixed 2 s
+- Battle animations (BATTLE ANIM option, `battle/engine.py`): entry slide-in,
+  attack lunge, white hit-flash + shake on the target, faint sink, pokeball
+  throw/wobble, HP bars tick down to the real value. They run concurrently with
+  text and never block message advance (scripted-run tick budget unchanged).
+  Covered by `tests/test_battle_anim.py`

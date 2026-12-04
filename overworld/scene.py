@@ -366,5 +366,5 @@ class OverworldScene(Scene):
             ren.draw_text(ox * TILE + 4, oy * TILE - 10, '!', 3)   # draw_text applies ren.cam
         # map name toast on entry
         if self.tick < 120:
-            ren.rect(24, 8, ren.text_width(self.map.name) + 8, 12, 0)
+            ren.box(24, 8, ren.text_width(self.map.name) + 8, 12)
             ren.draw_text(28, 10, self.map.name, 3)

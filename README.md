@@ -4,8 +4,9 @@ A spiritual recreation of Pokémon Red (Gen 1) in Python/pygame, built data-driv
 per the design spec: all 151 species, 235 moves, 125 items, trainers, badges and
 maps live in JSON under `data/`; the engine only interprets them.
 
-All art and audio are **original, procedurally generated** (Game Boy 4-shade style,
-indexed PNGs + WAV chiptune). Nothing is extracted from any ROM or copyrighted
+All art and audio are **original, procedurally generated** (16-color palette,
+Amiga-1200-grade indexed PNGs + WAV chiptune; classic 4-shade GB ramp kept as
+palette slots 1–4). Nothing is extracted from any ROM or copyrighted
 source — see `ASSET_PACK.md` and the generators in `tools/`.
 
 ## Requirements
