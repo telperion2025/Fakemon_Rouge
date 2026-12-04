@@ -110,5 +110,19 @@
   "b": "celadon_city",
   "edge_b": "W",
   "offset": 0
+ },
+ {
+  "a": "route7",
+  "edge_a": "W",
+  "b": "celadon_city",
+  "edge_b": "E",
+  "offset": 0
+ },
+ {
+  "a": "route7",
+  "edge_a": "E",
+  "b": "saffron_city",
+  "edge_b": "W",
+  "offset": 0
  }
 ]

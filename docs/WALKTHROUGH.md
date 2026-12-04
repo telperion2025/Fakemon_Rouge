@@ -153,7 +153,18 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 - [ ] CELADON GYM: 2 sightline trainers (lass/beauty), then **ERIKA** →
       **RAINBOW BADGE** + TM19; exit warp back to Celadon
 
-## 15. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
+## 15. Route 7 → Saffron City → Saffron Gym — [ ] — Auto: `test_full_playthrough` — Frames: f1560–f2055
+
+- [ ] Celadon east seam crosses seamlessly into ROUTE 7 (2 sightline trainers,
+      grass, signs, hidden Ultra Ball); Route 7 east seam into SAFFRON CITY
+- [ ] Saffron City: mart, center, house, SILPH CO. lobby (tower restricted for
+      now), signs, hidden Full Heal, officer NPC foreshadowing Team Rocket
+- [ ] SAFFRON GYM: 2 psychic sightline trainers, then **SABRINA** → **MARSH
+      BADGE** + TM46 (earned in the scripted run; in `data/walkthrough.json` the
+      gym stays a planned `saffron_gym` area after Fuchsia so implemented badges
+      keep following `badges_order`); exit warp back to Saffron
+
+## 16. Systems — [ ] — Auto: `test_menu_input`, `test_ui_audit`, `test_review_fixes::test_no_text_outside_buffer`
 
 - [ ] Every menu: text stays inside the 160×144 screen (regression-tested)
 - [ ] B always closes a menu; D-pad auto-repeats, A/B/START fire once per tap
@@ -168,9 +179,9 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 
 | Milestone | Test | Status |
 |-----------|------|--------|
-| Full scripted run house→Celadon Gym (Rainbow Badge) | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
+| Full scripted run house→Saffron Gym (Marsh Badge) | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
 | Walkthrough encoded as data | `tests/test_data_validation.py::test_walkthrough_data` (`data/walkthrough.json`) | passing |
-| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 1559 frames + log |
+| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 2055 frames + log |
 | Text always on screen | `test_review_fixes.py::test_no_text_outside_buffer` | passing |
 | No blank map cells / item balls on ground | `test_review_fixes.py::test_no_blank_map_cells` | passing |
 | Whiteout respawn at home/last center | `test_review_fixes.py::test_whiteout_respawn_at_home`, `test_heal_records_last_center` | passing |
@@ -184,8 +195,10 @@ python3 tools/capture_walkthrough.py docs/screenshots/walkthrough 10
 
 ## Known limits of this slice (see README "Playable slice")
 
-- Playable content ends at Celadon Gym (4 badges: Boulder, Cascade, Thunder,
-  Rainbow); the remaining Kanto areas are planned stubs in
-  `data/walkthrough.json` — same JSON schema, engine already supports them
+- Playable content ends at Saffron Gym (scripted run: 5 badges incl. Marsh;
+  data-encoded implemented prefix ends at Celadon/Rainbow, with
+  `saffron_gym`/Marsh ordered after Fuchsia/Soul per `badges_order`); the
+  remaining Kanto areas are planned stubs in `data/walkthrough.json` — same
+  JSON schema, engine already supports them
 - No EXP-All, no trades, HM field use limited to Surf gating (water),
   no battle animations beyond the HP-bar flash, map-name toast is fixed 2 s
