@@ -350,7 +350,7 @@
   "gym_door": [
    [
     "if_flag",
-    "earth_badge",
+    "blaine_defeated",
     [
      [
       "warp",

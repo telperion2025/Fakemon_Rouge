@@ -22,9 +22,9 @@
  },
  "layers": {
   "ground": [
-   "WWWWWWWWWWWW",
+   "WWWWWccWWWWW",
    "WS,,,,,,,,SW",
-   "W,,,KKKK,,,W",
+   "WKKKK,,,,,,W",
    "W,,,,,,,,,,W",
    "W,,,,,,,,,,W",
    "W,,,,,,,,,,W",
@@ -71,20 +71,36 @@
    "x2": 12,
    "y2": 8,
    "dir": "N"
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "to": "viridian_gym",
+   "x2": 6,
+   "y2": 8,
+   "dir": "S"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "to": "viridian_gym",
+   "x2": 7,
+   "y2": 8,
+   "dir": "S"
   }
  ],
  "npcs": [
   {
    "id": "guide",
    "sprite": "gym_guide",
-   "x": 5,
+   "x": 7,
    "y": 1,
    "dir": "S",
    "type": "static",
    "script": [
     [
      "text",
-     "GYM GUIDE: Yo! Champ in the making! The LEADER is out on a journey... come back with 7 BADGES!"
+     "GYM GUIDE: GIOVANNI waits through the north door! Earn 7 BADGES to enter!"
     ]
    ]
   }

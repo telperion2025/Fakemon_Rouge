@@ -175,11 +175,11 @@
   {
    "id": "viridian_gym",
    "name": "Viridian Gym (Giovanni)",
-   "status": "planned",
-   "maps": [],
-   "flags": [],
-   "items": [],
-   "trainers": [],
+   "status": "implemented",
+   "maps": ["viridian_gym_lobby", "viridian_gym"],
+   "flags": ["vgym_a_done", "vgym_b_done", "giovanni_defeated", "earth_badge"],
+   "items": ["tm26"],
+   "trainers": ["viridian_gym_trainer_a", "viridian_gym_trainer_b", "giovanni"],
    "badge": "earth"
   },
   {

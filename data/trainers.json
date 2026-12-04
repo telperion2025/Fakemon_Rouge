@@ -1841,5 +1841,108 @@
   "intro": "BLAINE: Hah! Fire types are the hottest! My GYM is a furnace!",
   "win": "You... put me out!",
   "lose": "You earned the VOLCANO BADGE!"
+ },
+ "viridian_gym_trainer_a": {
+  "name": "COOLTRAINER",
+  "cls": "Cooltrainer",
+  "sprite": "gentleman",
+  "ai": "basic",
+  "prize": 1320,
+  "party": [
+   {
+    "species": 27,
+    "level": 40,
+    "moves": [
+     "Sand-Attack",
+     "Slash"
+    ]
+   },
+   {
+    "species": 95,
+    "level": 42,
+    "moves": [
+     "Tackle",
+     "Rock Slide",
+     "Harden"
+    ]
+   }
+  ],
+  "intro": "Ground types crush everything!",
+  "win": "Unearthed...",
+  "lose": "Solid win!"
+ },
+ "viridian_gym_trainer_b": {
+  "name": "COOLTRAINER",
+  "cls": "Cooltrainer",
+  "sprite": "gentleman",
+  "ai": "basic",
+  "prize": 1430,
+  "party": [
+   {
+    "species": 28,
+    "level": 43,
+    "moves": [
+     "Dig",
+     "Slash",
+     "Sand-Attack"
+    ]
+   },
+   {
+    "species": 74,
+    "level": 43,
+    "moves": [
+     "Tackle",
+     "Rock Throw",
+     "Harden"
+    ]
+   }
+  ],
+  "intro": "Diglett digs deep!",
+  "win": "Buried!",
+  "lose": "You win!"
+ },
+ "giovanni": {
+  "name": "GIOVANNI",
+  "cls": "Gym Leader",
+  "sprite": "gym_leader_giovanni",
+  "ai": "elite",
+  "prize": 4900,
+  "gym": "viridian",
+  "badge": "earth",
+  "party": [
+   {
+    "species": 51,
+    "level": 45,
+    "moves": [
+     "Earthquake",
+     "Dig",
+     "Sand-Attack",
+     "Slash"
+    ]
+   },
+   {
+    "species": 105,
+    "level": 48,
+    "moves": [
+     "Tackle",
+     "Rock Slide",
+     "Bide",
+     "Earthquake"
+    ]
+   },
+   {
+    "species": 31,
+    "level": 50,
+    "moves": [
+     "Earthquake",
+     "Body Slam",
+     "Dig",
+     "Tackle"
+    ]
+   }
+  ],
+  "intro": "GIOVANNI: Hah! You are 7 badges strong... but GROUND types will end you!",
+  "win": "This... cannot be!",
+  "lose": "You earned the EARTH BADGE!"
  }
 }
