@@ -78,7 +78,6 @@ class NameScene(Scene):
     def render(self, ren):
         ren.clear(0)
         ren.draw_text_c(40, 'YOUR NAME?', 3, scale=2)
-        ren.rect(40, 80, 80, 16, 0)
-        ren.rect(40, 80, 80, 16, 3, fill=False)
+        ren.box(40, 80, 80, 16)
         ren.draw_text(46, 84, self.text + ('_' if (pygame.time.get_ticks() // 500) % 2 else ''), 3)
         ren.draw_text_c(110, 'ENTER: OK', 2)

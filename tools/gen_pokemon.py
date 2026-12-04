@@ -3,10 +3,30 @@ Per design doc 9.1: assets hand-drawn in code, indexed PNG, own creature designs
 the classic 4-shade style. front + back for every species; spec table is data, so a
 species can be upgraded to a hand-pixelled sprite without touching this painter."""
 import os, math, json
-from gfxlib import Canvas
+from gfxlib import Canvas, ramp_palette, mix_rgb
 from gen_tiles import GB, L, LG, DG, DK
 
 MID, DARK = LG, DG
+
+# Gen-1-style type hues (original palette choices, not copied from any ROM)
+TYPE_COLORS = {
+    'Normal': (0xA8, 0xA8, 0x78), 'Fire': (0xF0, 0x80, 0x30), 'Water': (0x68, 0x90, 0xF0),
+    'Electric': (0xF8, 0xD0, 0x30), 'Grass': (0x78, 0xC8, 0x50), 'Ice': (0x98, 0xD8, 0xD8),
+    'Fighting': (0xC0, 0x30, 0x28), 'Poison': (0xA0, 0x40, 0xA0), 'Ground': (0xE0, 0xC0, 0x68),
+    'Flying': (0xA8, 0x90, 0xF0), 'Psychic': (0xF8, 0x58, 0x88), 'Bug': (0xA8, 0xB8, 0x20),
+    'Rock': (0xB8, 0xA0, 0x38), 'Ghost': (0x70, 0x58, 0x98), 'Dragon': (0x70, 0x38, 0xF8),
+}
+
+def species_pal(dex, pokedex=None):
+    """6-slot shade ramp for a species, hue from its Gen-1 type(s) (40% blend of type 2)."""
+    if pokedex is None:
+        pokedex = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'pokedex.json')))
+    entry = pokedex.get(str(dex), {})
+    types = entry.get('types_gen1') or entry.get('types') or ['Normal']
+    base = TYPE_COLORS.get(types[0], TYPE_COLORS['Normal'])
+    if len(types) > 1 and types[1] in TYPE_COLORS:
+        base = mix_rgb(base, TYPE_COLORS[types[1]], 0.35)
+    return ramp_palette(base)
 
 def add_ell(mask, cx, cy, rx, ry):
     for y in range(int(cy - ry), int(cy + ry) + 1):
@@ -41,8 +61,12 @@ def smooth(mask):
             out.add((x+1, y+1))
     return out
 
-def colorize(mask):
-    c = Canvas(56, 56, GB, fill=-1)
+def colorize(mask, pal=None):
+    """Directional lighting onto a per-species shade ramp.
+    Slots: 0=light 1=mid 2=shadow 3=outline 4=specular white 5=mid-dark."""
+    if pal is None:
+        pal = ramp_palette((0xa8, 0xb8, 0x20))   # classic GB green ramp fallback
+    c = Canvas(56, 56, pal, fill=-1)
     allm = set()
     for x, y in mask:
         if 0 <= x < 56 and 0 <= y < 56: allm.add((x, y))
@@ -53,35 +77,37 @@ def colorize(mask):
         right = (x + 1, y) in allm
         n = sum((above, below, left, right))
         if n < 2:
-            c.g[y][x] = DK
+            c.g[y][x] = 3                                   # outline
+        elif not above and not left:
+            c.g[y][x] = 4                                   # specular highlight
         elif not above or not left:
-            c.g[y][x] = L if not above else LG
+            c.g[y][x] = 0                                   # lit
         elif not below or not right:
-            c.g[y][x] = DG
+            c.g[y][x] = 2                                   # shadow
         else:
-            c.g[y][x] = LG
+            c.g[y][x] = 1                                   # mid
     # outline ring (darkest) around border
     for x, y in list(allm):
         for dx, dy in ((0,-1),(0,1),(-1,0),(1,0),(1,1),(-1,-1),(1,-1),(-1,1)):
             if (x+dx, y+dy) not in allm and 0 <= y+dy < 56 and 0 <= x+dx < 56:
-                c.g[y+dy][x+dx] = DK if c.g[y+dy][x+dx] == -1 else c.g[y+dy][x+dx]
+                c.g[y+dy][x+dx] = 3 if c.g[y+dy][x+dx] == -1 else c.g[y+dy][x+dx]
     return c, allm
 
 def eyes(c, x1, y1, x2, size=2, glint=True, angry=False):
     for (ex, ey) in ((x1, y1), (x2, y1)):
         rectpx = [(ex + dx, ey + dy) for dx in range(size) for dy in range(size)]
-        stamp_px(c, rectpx, DK)
-        if glint: c.px(ex, ey, L)
+        stamp_px(c, rectpx, 3)
+        if glint: c.px(ex, ey, 4)     # white specular glint
         if angry:
-            for dx in range(size): c.px(ex + dx, ey - 1, DK)
+            for dx in range(size): c.px(ex + dx, ey - 1, 3)
 
 def mouth(c, cx, y, w, open_=False):
     if open_:
         for dx in range(-w // 2, w // 2 + 1):
-            c.px(cx + dx, y, DK); c.px(cx + dx, y + 1, DK)
+            c.px(cx + dx, y, 3); c.px(cx + dx, y + 1, 3)
     else:
         for dx in range(-w // 2, w // 2 + 1):
-            c.px(cx + dx, y, DK)
+            c.px(cx + dx, y, 3)
 
 # ----------------------------------------------------------------------------
 # arch painters: return (mask, head_center, body_loc, extra_callable(c))

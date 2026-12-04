@@ -1,5 +1,5 @@
 """Part 2 of the species painter: accents, spec table, build."""
-from gen_pokemon import (ARCH, add_ell, add_rect, add_taper, eyes, mouth, colorize, smooth, a_quad, GB, L, LG, DG, DK)
+from gen_pokemon import (ARCH, add_ell, add_rect, add_taper, eyes, mouth, colorize, smooth, a_quad, GB, L, LG, DG, DK, species_pal)
 import os, json
 
 # --- accent painters + species spec table + build -------------------------------------
@@ -15,8 +15,8 @@ def draw_accents(c, face, back=False):
     elif kind == 'gloweyes':
         _, x, y = face
         for ex in (x - 5, x + 3):
-            c.px(ex, y, L); c.px(ex + 1, y, L); c.px(ex, y + 1, L); c.px(ex + 1, y + 1, L)
-            c.px(ex, y - 1, DK); c.px(ex + 1, y + 2, DK)
+            c.px(ex, y, 4); c.px(ex + 1, y, 4); c.px(ex, y + 1, 4); c.px(ex + 1, y + 1, 4)
+            c.px(ex, y - 1, 3); c.px(ex + 1, y + 2, 3)
     elif kind == 'stalk':
         _, x, y = face
         eyes(c, x - 1, y, x + 2, 1)
@@ -29,11 +29,11 @@ def draw_accents(c, face, back=False):
                 for t in range(8):
                     px = int(pts[i][0] + (pts[i+1][0]-pts[i][0]) * t/7)
                     py = int(pts[i][1] + (pts[i+1][1]-pts[i][1]) * t/7)
-                    c.px(px, py, DK)
+                    c.px(px, py, 3)
             eyes(c, x - 4, y - 2, x + 3)
         else:
-            c.rect(x - 9, y - 1, 19, 2, DK)
-            c.rect(x - 2, y - 2, 5, 4, DK); c.px(x, y, L)
+            c.rect(x - 9, y - 1, 19, 2, 3)
+            c.rect(x - 2, y - 2, 5, 4, 3); c.px(x, y, 4)
             eyes(c, x - 4, y - 6, x + 3, 1)
     elif kind == 'multiface':
         _, faces = face
@@ -111,11 +111,13 @@ SPEC = {
 150:('biped',1.05,('tail',)), 151:('blob',0.7,('earsp_',)),
 }
 
-def draw_species(dex, back=False):
+def draw_species(dex, back=False, pal=None):
     arch, s, feats = SPEC[dex]
     fn = ARCH[arch]
     mask, head, face = fn(s, set(feats), back)
-    c, allm = colorize(smooth(mask))
+    if pal is None:
+        pal = species_pal(dex)
+    c, allm = colorize(smooth(mask), pal)
     draw_accents(c, face, back)
     if not back:
         # simple ground shadow
@@ -123,7 +125,7 @@ def draw_species(dex, back=False):
         maxy = max(y for x, y in allm)
         for x in range(minx, maxx + 1):
             if x % 2 == 0:
-                c.px(x, min(55, maxy + 2), DG)
+                c.px(x, min(55, maxy + 2), 2)
     else:
         # back sprites: flip horizontally (creature seen from behind)
         c.g = [row[::-1] for row in c.g]

@@ -52,8 +52,7 @@ class StartMenuScene(Scene):
         st = self.game.state
         w, h = 72, 64
         x, y = VW - w - 8, 8
-        ren.rect(x, y, w, h, 0)
-        ren.rect(x, y, w, h, 3, fill=False)
+        ren.box(x, y, w, h)
         for i, (label, _k) in enumerate(self.ITEMS):
             txt = st.name.upper()[:7] if label == 'NAME' else label
             yy = y + 6 + i * 9
