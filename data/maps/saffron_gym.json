@@ -1,0 +1,173 @@
+{
+ "id": "saffron_gym",
+ "name": "SAFFRON GYM",
+ "tileset": "interior",
+ "width": 14,
+ "height": 10,
+ "legend": {
+  ".": "interior:wood_floor",
+  ",": "interior:tile_floor",
+  "c": "interior:carpet",
+  "m": "interior:door_mat",
+  "W": "interior:wall",
+  "B": "interior:bookshelf",
+  "T": "interior:table",
+  "P": "interior:pc",
+  "V": "interior:tv",
+  "E": "interior:bed",
+  "L": "interior:plant",
+  "K": "interior:counter",
+  "S": "interior:mart_shelf",
+  "U": "interior:stairs",
+  "k": "overworld:pokeball"
+ },
+ "layers": {
+  "ground": [
+   "WWWWWWWWWWWWWW",
+   "WBBB,,,,,,BBBW",
+   "W,cccccccccc,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "W,,,,,cc,,,,,W",
+   "WWWWWWccWWWWWW"
+  ],
+  "objects": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".k............",
+   ".............."
+  ],
+  "overlay": [
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   "..............",
+   ".............."
+  ]
+ },
+ "warps": [
+  {
+   "x": 6,
+   "y": 9,
+   "to": "saffron_city",
+   "x2": 11,
+   "y2": 8,
+   "dir": "N"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "to": "saffron_city",
+   "x2": 12,
+   "y2": 8,
+   "dir": "N"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "sgym_a",
+   "sprite": "psychic",
+   "x": 2,
+   "y": 5,
+   "dir": "E",
+   "type": "sight",
+   "sight": 3,
+   "battle": "saffron_gym_trainer_a",
+   "flag": "sgym_a_done",
+   "dialog": "saffron_gym_trainer_a"
+  },
+  {
+   "id": "sgym_b",
+   "sprite": "psychic",
+   "x": 11,
+   "y": 5,
+   "dir": "W",
+   "type": "sight",
+   "sight": 3,
+   "battle": "saffron_gym_trainer_b",
+   "flag": "sgym_b_done",
+   "dialog": "saffron_gym_trainer_b"
+  },
+  {
+   "id": "sabrina",
+   "sprite": "gym_leader_sabrina",
+   "x": 6,
+   "y": 1,
+   "dir": "S",
+   "type": "static",
+   "battle": "sabrina",
+   "flag": "sabrina_done",
+   "script": [
+    [
+     "text",
+     "SABRINA: I already know what you are going to do..."
+    ],
+    [
+     "battle",
+     "sabrina",
+     "sabrina_defeated"
+    ],
+    [
+     "give_badge",
+     "marsh"
+    ],
+    [
+     "sound",
+     "badge"
+    ],
+    [
+     "give_item",
+     "tm46",
+     1
+    ],
+    [
+     "set_flag",
+     "sabrina_defeated"
+    ],
+    [
+     "text",
+     "SABRINA: Take TM46! You earned the MARSH BADGE!"
+    ]
+   ]
+  },
+  {
+   "id": "guide",
+   "sprite": "gym_guide",
+   "x": 10,
+   "y": 8,
+   "dir": "W",
+   "type": "static",
+   "script": [
+    [
+     "text",
+     "GYM GUIDE: Psychic types fear BUG and GHOST moves!"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "x": 1,
+   "y": 8,
+   "item": "tm46",
+   "count": 1,
+   "flag": "gym_tm46",
+   "cond_flag": "sabrina_defeated"
+  }
+ ],
+ "events": []
+}

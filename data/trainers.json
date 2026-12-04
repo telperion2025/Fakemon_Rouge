@@ -1312,5 +1312,164 @@
   "intro": "ERIKA: Welcome to CELADON GYM! Grass-type FAKEMON bloom under my care!",
   "win": "Oh! You are remarkably strong!",
   "lose": "You earned the RAINBOW BADGE!"
+ },
+ "route7_youngster": {
+  "name": "YOUNGSTER",
+  "cls": "Youngster",
+  "sprite": "youngster",
+  "ai": "basic",
+  "prize": 930,
+  "party": [
+   {
+    "species": 20,
+    "level": 31,
+    "moves": [
+     "Tackle",
+     "Tail Whip",
+     "Quick Attack"
+    ]
+   },
+   {
+    "species": 16,
+    "level": 31,
+    "moves": [
+     "Gust",
+     "Sand-Attack",
+     "Quick Attack"
+    ]
+   }
+  ],
+  "intro": "SAFFRON is the biggest city!",
+  "win": "Outclassed...",
+  "lose": "You win!"
+ },
+ "route7_lass": {
+  "name": "LASS",
+  "cls": "Lass",
+  "sprite": "lass",
+  "ai": "basic",
+  "prize": 930,
+  "party": [
+   {
+    "species": 43,
+    "level": 31,
+    "moves": [
+     "Absorb",
+     "Poison Sting"
+    ]
+   },
+   {
+    "species": 114,
+    "level": 32,
+    "moves": [
+     "Absorb",
+     "Sleep Powder"
+    ]
+   }
+  ],
+  "intro": "I am heading to the SILPH CO. building!",
+  "win": "I'll train more!",
+  "lose": "You're strong!"
+ },
+ "saffron_gym_trainer_a": {
+  "name": "PSYCHIC",
+  "cls": "Psychic",
+  "sprite": "psychic",
+  "ai": "basic",
+  "prize": 780,
+  "party": [
+   {
+    "species": 96,
+    "level": 26,
+    "moves": [
+     "Hypnosis",
+     "Confusion"
+    ]
+   },
+   {
+    "species": 63,
+    "level": 27,
+    "moves": [
+     "Teleport",
+     "Confusion",
+     "Disable"
+    ]
+   }
+  ],
+  "intro": "My mind is clearer than yours!",
+  "win": "My mind... is blown.",
+  "lose": "You read my mind!"
+ },
+ "saffron_gym_trainer_b": {
+  "name": "PSYCHIC",
+  "cls": "Psychic",
+  "sprite": "psychic",
+  "ai": "basic",
+  "prize": 870,
+  "party": [
+   {
+    "species": 122,
+    "level": 28,
+    "moves": [
+     "Confusion",
+     "Reflect"
+    ]
+   },
+   {
+    "species": 97,
+    "level": 29,
+    "moves": [
+     "Hypnosis",
+     "Dream Eater",
+     "Confusion"
+    ]
+   }
+  ],
+  "intro": "Psychic power! Now!",
+  "win": "Defeated in a dream...",
+  "lose": "A psychic victory!"
+ },
+ "sabrina": {
+  "name": "SABRINA",
+  "cls": "Gym Leader",
+  "sprite": "gym_leader_sabrina",
+  "ai": "elite",
+  "prize": 3400,
+  "gym": "saffron",
+  "badge": "marsh",
+  "party": [
+   {
+    "species": 64,
+    "level": 38,
+    "moves": [
+     "Confusion",
+     "Disable",
+     "Psychic",
+     "Teleport"
+    ]
+   },
+   {
+    "species": 63,
+    "level": 37,
+    "moves": [
+     "Teleport",
+     "Confusion",
+     "Disable"
+    ]
+   },
+   {
+    "species": 65,
+    "level": 43,
+    "moves": [
+     "Psychic",
+     "Recover",
+     "Confusion",
+     "Disable"
+    ]
+   }
+  ],
+  "intro": "SABRINA: I already know what you are going to do...",
+  "win": "...I was wrong. You are strong.",
+  "lose": "You earned the MARSH BADGE!"
  }
 }

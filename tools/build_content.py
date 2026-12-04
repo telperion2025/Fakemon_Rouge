@@ -266,6 +266,22 @@ TRAINERS = {
  'erika': {'name':'ERIKA','cls':'Gym Leader','sprite':'gym_leader_erika','ai':'elite','prize':2900,'gym':'celadon','badge':'rainbow',
    'party':[mon(70,29,['Mega Drain','Poison Powder','Stun Spore']), mon(44,24,['Vine Whip','Growth']), mon(45,29,['Petal Dance','Mega Drain'])],
    'intro':'ERIKA: Welcome to CELADON GYM! Grass-type FAKEMON bloom under my care!','win':'Oh! You are remarkably strong!','lose':'You earned the RAINBOW BADGE!'},
+ 'route7_youngster': {'name':'YOUNGSTER','cls':'Youngster','sprite':'youngster','ai':'basic','prize':930,
+   'party':[mon(20,31,['Tackle','Tail Whip','Quick Attack']), mon(16,31,['Gust','Sand-Attack','Quick Attack'])],
+   'intro':'SAFFRON is the biggest city!','win':'Outclassed...','lose':'You win!'},
+ 'route7_lass': {'name':'LASS','cls':'Lass','sprite':'lass','ai':'basic','prize':930,
+   'party':[mon(43,31,['Absorb','Poison Sting']), mon(114,32,['Absorb','Sleep Powder'])],
+   'intro':'I am heading to the SILPH CO. building!','win':"I'll train more!",'lose':"You're strong!"},
+ 'saffron_gym_trainer_a': {'name':'PSYCHIC','cls':'Psychic','sprite':'psychic','ai':'basic','prize':780,
+   'party':[mon(96,26,['Hypnosis','Confusion']), mon(63,27,['Teleport','Confusion','Disable'])],
+   'intro':'My mind is clearer than yours!','win':'My mind... is blown.','lose':'You read my mind!'},
+ 'saffron_gym_trainer_b': {'name':'PSYCHIC','cls':'Psychic','sprite':'psychic','ai':'basic','prize':870,
+   'party':[mon(122,28,['Confusion','Reflect']), mon(97,29,['Hypnosis','Dream Eater','Confusion'])],
+   'intro':'Psychic power! Now!','win':'Defeated in a dream...','lose':'A psychic victory!'},
+ 'sabrina': {'name':'SABRINA','cls':'Gym Leader','sprite':'gym_leader_sabrina','ai':'elite','prize':3400,'gym':'saffron','badge':'marsh',
+   'party':[mon(64,38,['Confusion','Disable','Psychic','Teleport']), mon(63,37,['Teleport','Confusion','Disable']),
+            mon(65,43,['Psychic','Recover','Confusion','Disable'])],
+   'intro':'SABRINA: I already know what you are going to do...','win':'...I was wrong. You are strong.','lose':'You earned the MARSH BADGE!'},
 }
 W('trainers.json', TRAINERS)
 

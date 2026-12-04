@@ -48,6 +48,7 @@ def build():
     g = G(24, 20)
     border(g, 't')
     g.vline(0, 9, 10, 'p')     # west -> Route 8
+    g.vline(23, 9, 10, 'p')    # east -> Route 7
     g.vline(11, 0, 19, 'p'); g.vline(12, 0, 19, 'p')
     g.hline(3, 20, 8, 'p'); g.hline(3, 20, 16, 'p')
     for (x, y) in [(1,2),(5,2),(18,2),(22,3),(2,12),(6,13),(17,12),(21,13),(2,18),(8,18),(15,18),(22,18)]:
@@ -58,7 +59,7 @@ def build():
     g.set(10, 6, 'O'); g.set(13, 6, 'O'); g.rect(9, 7, 6, 1, 'H'); g.set(11, 7, 'd'); g.set(12, 7, 'd')
     g.set(9, 2, 'Y')                    # gym
     house(g, 3, 12); house(g, 16, 12)   # houses
-    g.set(10, 10, 'n'); g.set(13, 17, 'n'); g.set(14, 10, 'n')
+    g.set(10, 10, 'n'); g.set(13, 17, 'n'); g.set(14, 10, 'n'); g.set(22, 8, 'n')
     write(M('celadon_city', 'CELADON CITY', 'overworld', legend(OW, TOWN), g.rows(),
         warps=[
             {'x': 5, 'y': 8, 'to': 'celadon_mart', 'x2': 4, 'y2': 7, 'dir': 'S'},
@@ -82,6 +83,7 @@ def build():
             {'id': 'sign_city', 'x': 10, 'y': 10, 'trigger': 'interact', 'script': [['text', 'CELADON CITY - City of Rainbow Dreams!']]} ,
             {'id': 'sign_west', 'x': 13, 'y': 17, 'trigger': 'interact', 'script': [['text', 'ROUTE 8 west - LAVENDER TOWN!']]} ,
             {'id': 'sign_gym', 'x': 14, 'y': 10, 'trigger': 'interact', 'script': [['text', 'CELADON GYM (north) - ERIKA trains grass types!']]} ,
+            {'id': 'sign_east', 'x': 22, 'y': 8, 'trigger': 'interact', 'script': [['text', 'ROUTE 7 east - SAFFRON CITY!']]} ,
         ]))
 
     simple_interior('celadon_center', 'FAKEMON CENTER', 'celadon_city', 5, 9, [

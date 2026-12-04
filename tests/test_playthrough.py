@@ -373,6 +373,33 @@ def test_full_playthrough(game):
     walk(g, 'down', 7)           # exit warp (6,9) -> celadon_city (11,8)
     assert g.state.map_id == 'celadon_city', g.state.map_id
 
+    # Celadon east seam into Route 7, then east seam into Saffron City
+    walk(g, 'down', 1)           # (11,8) -> (11,9)
+    walk(g, 'right', 12)         # -> (23,9)
+    walk(g, 'right', 1)          # east seam -> route7 (0,9)
+    assert g.state.map_id == 'route7', g.state.map_id
+    assert (g.state.x, g.state.y) == (0, 9), (g.state.x, g.state.y)
+    walk(g, 'right', 11)         # -> (11,9)
+    walk(g, 'right', 1)          # east seam -> saffron_city (0,9)
+    assert g.state.map_id == 'saffron_city', g.state.map_id
+    assert (g.state.x, g.state.y) == (0, 9), (g.state.x, g.state.y)
+
+    # Saffron Gym: Sabrina -> Marsh Badge + TM46
+    set_level(g.state.party[0], 60)
+    g.state.heal_party()
+    walk(g, 'right', 11)         # (0,9) -> (11,9)
+    walk(g, 'up', 2)             # gym door (11,7) -> saffron_gym (6,8)
+    assert g.state.map_id == 'saffron_gym', g.state.map_id
+    walk(g, 'up', 6)             # -> (6,2)
+    press(g, UP)                 # face sabrina at (6,1)
+    press(g, A)
+    assert drive(g), 'sabrina sequence completed'
+    assert 'marsh' in g.state.badges, g.state.badges
+    assert g.state.flags.get('sabrina_defeated')
+    assert g.state.has_item('tm46')
+    walk(g, 'down', 7)           # exit warp (6,9) -> saffron_city (11,8)
+    assert g.state.map_id == 'saffron_city', g.state.map_id
+
     print('PLAYTHROUGH OK: starter=%s badges=%s caught=%d flags=%d' % (
         g.state.party[0].name, g.state.badges, len(g.state.pokedex_caught), len(g.state.flags)))
 

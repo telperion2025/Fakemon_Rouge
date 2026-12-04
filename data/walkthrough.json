@@ -133,14 +133,14 @@
    "badge": "rainbow"
   },
   {
-   "id": "saffron",
-   "name": "Saffron City + Gym + Silph Co.",
-   "status": "planned",
-   "maps": [],
-   "flags": [],
-   "items": [],
-   "trainers": [],
-   "badge": "marsh"
+   "id": "saffron_city",
+   "name": "Route 7 / Saffron City + Silph Co. lobby",
+   "status": "implemented",
+   "maps": ["route7", "saffron_city", "saffron_mart", "saffron_center", "saffron_house", "saffron_silph"],
+   "flags": ["r7a_done", "r7b_done"],
+   "items": ["ultra_ball", "full_heal"],
+   "trainers": ["route7_youngster", "route7_lass"],
+   "badge": null
   },
   {
    "id": "fuchsia",
@@ -151,6 +151,16 @@
    "items": [],
    "trainers": [],
    "badge": "soul"
+  },
+  {
+   "id": "saffron_gym",
+   "name": "Saffron Gym (Sabrina) + Silph Co. tower",
+   "status": "planned",
+   "maps": ["saffron_gym"],
+   "flags": ["sgym_a_done", "sgym_b_done", "sabrina_defeated"],
+   "items": ["tm46"],
+   "trainers": ["saffron_gym_trainer_a", "saffron_gym_trainer_b", "sabrina"],
+   "badge": "marsh"
   },
   {
    "id": "cinnabar",
