@@ -356,7 +356,11 @@ class BattleScene(Scene):
             elif act[0] == 'ball':
                 pri = 6
             acts.append((pri, -spd, side, act))
-        acts.sort(key=lambda a: (a[0], a[1]))
+        # Gen-1 turn order: switch/ball (pri 6) resolve BEFORE moves (pri 0);
+        # within a tier the faster side goes first. Sorting ascending by pri
+        # let an enemy move OHKO the thrower first, which skipped the queued
+        # ball action even though the ball item had already been consumed.
+        acts.sort(key=lambda a: (-a[0], a[1]))
         for pri, nspd, side, act in acts:
             if self.over:
                 return
