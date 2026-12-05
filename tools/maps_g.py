@@ -1,7 +1,7 @@
 """Maps part G: the Saffron City leg of the walkthrough (GameFAQs 64175 order:
-Celadon -> Route 7 -> Saffron City -> Silph Co. lobby; the Saffron Gym (Sabrina,
-Marsh Badge) is also built here but stays a planned walkthrough area until Fuchsia
-(Soul Badge) is implemented, per the badges_order invariant in test_walkthrough_data).
+Celadon -> Route 7 -> Saffron City -> Silph Co. tower (1F lobby, 2F, 3F with the
+CARD KEY gate, top floor with GIOVANNI + the PRESIDENT's MASTER BALL); the Saffron
+Gym (Sabrina, Marsh Badge) is also built here.
 
 Connections for this leg are owned by maps_b.py (it writes
 data/map_connections.json): route7.W<->celadon_city.E (offset 0),
@@ -103,11 +103,124 @@ def build():
         {'id': 'woman', 'sprite': 'lass', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',
          'script': [["text", "WOMAN: They say SILPH CO. invented the FAKE BALL storage system!"]]}],
         extra=lambda g: (g.rect(1, 1, 3, 2, 'E'), g.set(7, 1, 'V'), g.rect(2, 4, 6, 2, 'T')))
-    # SILPH CO. lobby (tower above is a later leg)
-    simple_interior('saffron_silph', 'SILPH CO.', 'saffron_city', 18, 17, [
-        {'id': 'guard', 'sprite': 'guard', 'x': 4, 'y': 1, 'dir': 'S', 'type': 'static',
-         'script': [["text", "RECEPTIONIST: Welcome to SILPH CO.! The tower above is restricted to staff... for now!"]]}],
-        extra=lambda g: (g.set(1, 1, 'P'), g.set(8, 1, 'L')))
+    # ---------------- SILPH CO. tower (1F lobby + 2F/3F + top floor) ----------------
+    # All floors 10x9: up-stairs 'U' at (4,1),(5,1), down-stairs 'U' at (4,8),(5,8).
+    # Warp targets land one tile off the opposite stairs so there is no bounce loop.
+    # 1F lobby
+    g = G(10, 9, '.')
+    border(g, 'W', 'NESW')
+    g.set(4, 8, 'm'); g.set(5, 8, 'm')          # exit -> saffron_city
+    g.set(4, 1, 'U'); g.set(5, 1, 'U')          # stairs up -> silph_f2
+    g.rect(1, 3, 3, 1, 'K')                     # reception counter
+    g.set(8, 1, 'P'); g.set(1, 1, 'L'); g.set(6, 1, 'B')   # pc, plant, notice board
+    write(M('saffron_silph', 'SILPH CO. 1F', 'interior', legend(INT), g.rows(),
+        warps=[
+            {'x': 4, 'y': 8, 'to': 'saffron_city', 'x2': 18, 'y2': 17, 'dir': 'N'},
+            {'x': 5, 'y': 8, 'to': 'saffron_city', 'x2': 19, 'y2': 17, 'dir': 'N'},
+            {'x': 4, 'y': 1, 'to': 'silph_f2', 'x2': 4, 'y2': 7, 'dir': 'N'},
+            {'x': 5, 'y': 1, 'to': 'silph_f2', 'x2': 5, 'y2': 7, 'dir': 'N'},
+        ],
+        npcs=[
+            {'id': 'receptionist', 'sprite': 'guard', 'x': 2, 'y': 2, 'dir': 'S', 'type': 'static',
+             'script': [["text", "RECEPTIONIST: Welcome to SILPH CO.! The tower above is restricted... for now!"]]} ,
+            {'id': 'grunt1', 'sprite': 'rocker', 'x': 7, 'y': 5, 'dir': 'W', 'type': 'static',
+             'script': [["text", "ROCKET: Nobody goes upstairs! ...unless you beat me!"],
+                        ['battle', 'silph_rocket_a', 'silph_r1_done'],
+                        ["text", "ROCKET: Fine! Go on up!"]]} ,
+        ],
+        items=[],
+        events=[
+            {'id': 'notice', 'x': 6, 'y': 1, 'trigger': 'interact', 'script': [['text', 'SILPH CO. notice: all staff report to the 3F lab. - THE PRESIDENT']]} ,
+        ]))
+    # 2F
+    g = G(10, 9, '.')
+    border(g, 'W', 'NESW')
+    g.set(4, 8, 'U'); g.set(5, 8, 'U')          # down -> 1F
+    g.set(4, 1, 'U'); g.set(5, 1, 'U')          # up -> 3F
+    g.set(1, 1, 'B'); g.set(8, 1, 'B'); g.set(1, 3, 'T'); g.set(8, 3, 'T')
+    g.set(8, 7, 'k')                            # LIFT KEY ball
+    write(M('silph_f2', 'SILPH CO. 2F', 'interior', legend(INT, {'k': 'overworld:pokeball'}), g.rows(),
+        warps=[
+            {'x': 4, 'y': 8, 'to': 'saffron_silph', 'x2': 4, 'y2': 2, 'dir': 'S'},
+            {'x': 5, 'y': 8, 'to': 'saffron_silph', 'x2': 5, 'y2': 2, 'dir': 'S'},
+            {'x': 4, 'y': 1, 'to': 'silph_f3', 'x2': 4, 'y2': 7, 'dir': 'N'},
+            {'x': 5, 'y': 1, 'to': 'silph_f3', 'x2': 5, 'y2': 7, 'dir': 'N'},
+        ],
+        npcs=[
+            {'id': 'grunt2', 'sprite': 'rocker', 'x': 2, 'y': 5, 'dir': 'E', 'type': 'static',
+             'script': [["text", "ROCKET: The 3F lab is off limits!"],
+                        ['battle', 'silph_rocket_b', 'silph_r2_done'],
+                        ["text", "ROCKET: Ugh! Fine!"]]} ,
+        ],
+        items=[{'x': 8, 'y': 7, 'item': 'lift_key', 'count': 1, 'flag': 'silph_liftkey'}],
+        events=[]))
+    # 3F: lab floor; the way up is locked behind the CARD KEY (event-gated stairs)
+    CARD_GATE = [
+        ['if_flag', 'got_card_key',
+         [['warp', 'silph_top', 4, 7, 'N']],
+         [['text', 'The stairway is locked! A CARD KEY from the lab would open it...']]],
+    ]
+    SCIENTIST_CARD = [
+        ['if_not_flag', 'got_card_key',
+         [["text", "SCIENTIST: Psst! I dropped my CARD KEY in this tower - take it! The gate to the top floor will open!"],
+          ['give_item', 'card_key', 1], ['set_flag', 'got_card_key'], ['sound', 'item'],
+          ["text", "SCIENTIST: The CARD KEY opens the gate to the PRESIDENT's floor!"]],
+         [["text", "SCIENTIST: The PRESIDENT is waiting upstairs... if you dare!"]]],
+    ]
+    g = G(10, 9, '.')
+    border(g, 'W', 'NESW')
+    g.set(4, 8, 'U'); g.set(5, 8, 'U')          # down -> 2F
+    g.set(4, 1, 'U'); g.set(5, 1, 'U')          # up -> top floor (event-gated)
+    g.set(1, 1, 'B'); g.set(8, 7, 'k')          # ULTRA BALL x3
+    write(M('silph_f3', 'SILPH CO. 3F', 'interior', legend(INT, {'k': 'overworld:pokeball'}), g.rows(),
+        warps=[
+            {'x': 4, 'y': 8, 'to': 'silph_f2', 'x2': 4, 'y2': 2, 'dir': 'S'},
+            {'x': 5, 'y': 8, 'to': 'silph_f2', 'x2': 5, 'y2': 2, 'dir': 'S'},
+            {'x': 4, 'y': 1, 'to': 'silph_top', 'x2': 4, 'y2': 7, 'dir': 'N', 'event': 'card_gate'},
+            {'x': 5, 'y': 1, 'to': 'silph_top', 'x2': 5, 'y2': 7, 'dir': 'N', 'event': 'card_gate'},
+        ],
+        npcs=[
+            {'id': 'scientist', 'sprite': 'psychic', 'x': 7, 'y': 3, 'dir': 'W', 'type': 'static', 'script': SCIENTIST_CARD},
+            {'id': 'grunt3', 'sprite': 'rocker', 'x': 2, 'y': 5, 'dir': 'E', 'type': 'static',
+             'script': [["text", "ROCKET: The boss is upstairs! Beat me first!"],
+                        ['battle', 'silph_rocket_c', 'silph_r3_done'],
+                        ["text", "ROCKET: Argh!"]]} ,
+        ],
+        items=[{'x': 8, 'y': 7, 'item': 'ultra_ball', 'count': 3, 'flag': 'silph_ultraballs'}],
+        events=[],
+        scripts={'card_gate': CARD_GATE}))
+    # Top floor: GIOVANNI boss + the PRESIDENT's MASTER BALL reward
+    GIOVANNI_SILPH = [
+        ['text', 'GIOVANNI: So! You swept through my SILPH CO. tower!'],
+        ['battle', 'giovanni_silph', 'giovanni_silph_defeated'],
+        ['set_flag', 'silph_cleared'],
+        ['text', 'GIOVANNI: Impossible! My TEAM is finished... take the MASTER BALL from my PRESIDENT!'],
+    ]
+    PRESIDENT = [
+        ['if_flag', 'giovanni_silph_defeated',
+         [['if_not_flag', 'got_master_ball',
+           [['text', 'PRESIDENT: You saved SILPH CO. from TEAM ROCKET! Take this MASTER BALL!'],
+            ['give_item', 'master_ball', 1], ['set_flag', 'got_master_ball'], ['sound', 'item'],
+            ['text', 'PRESIDENT: A MASTER BALL never fails to catch!']],
+           [['text', 'PRESIDENT: TEAM ROCKET is gone... for now!']]]],
+         [['text', 'PRESIDENT: Defeat GIOVANNI first!']]],
+    ]
+    g = G(10, 9, '.')
+    border(g, 'W', 'NESW')
+    g.set(4, 8, 'U'); g.set(5, 8, 'U')          # down -> 3F
+    g.rect(3, 1, 4, 3, 'c')                     # boss carpet
+    g.set(1, 7, 'k')                            # TM36 ball
+    write(M('silph_top', 'SILPH CO. TOP', 'interior', legend(INT, {'k': 'overworld:pokeball'}), g.rows(),
+        warps=[
+            {'x': 4, 'y': 8, 'to': 'silph_f3', 'x2': 4, 'y2': 2, 'dir': 'S'},
+            {'x': 5, 'y': 8, 'to': 'silph_f3', 'x2': 5, 'y2': 2, 'dir': 'S'},
+        ],
+        npcs=[
+            {'id': 'giovanni', 'sprite': 'gym_leader_giovanni', 'x': 4, 'y': 1, 'dir': 'S', 'type': 'static', 'script': GIOVANNI_SILPH},
+            {'id': 'president', 'sprite': 'gentleman', 'x': 7, 'y': 1, 'dir': 'W', 'type': 'static', 'script': PRESIDENT},
+        ],
+        items=[{'x': 1, 'y': 7, 'item': 'tm36', 'count': 1, 'flag': 'silph_tm36'}],
+        events=[]))
 
     # ---------------- SAFFRON GYM 14x10 ----------------
     g = G(14, 10, ',')

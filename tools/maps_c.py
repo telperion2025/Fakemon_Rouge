@@ -162,7 +162,11 @@ def build():
         extra=lambda g: (g.rect(1, 1, 3, 2, 'E'), g.set(7, 1, 'V'), g.rect(2, 4, 6, 2, 'T')))
     simple_interior('vermilion_house', 'VERMILION HOUSE', 'vermilion_city', 18, 17, [
         {'id': 'oldman', 'sprite': 'fisher', 'x': 6, 'y': 3, 'dir': 'W', 'type': 'static',
-         'script': [['text', 'OLD MAN: VERMILION GYM is run by LT. SURGE! ELECTRIC types! Use WATER or GROUND moves!']]}],
+         'script': [['text', 'OLD MAN: VERMILION GYM is run by LT. SURGE! ELECTRIC types! Use WATER or GROUND moves!']]},
+        {'id': 'trader', 'sprite': 'sailor' if False else 'fisher', 'x': 2, 'y': 3, 'dir': 'E', 'type': 'static',
+         'script': [['text', "SAILOR: A bird for a bird! My FARFETCH'D for your SPEAROW!"],
+                    ['trade', 'trade_spearow_farfetchd'],
+                    ['text', 'SAILOR: Fair winds!']]}],
         extra=lambda g: (g.rect(1, 1, 3, 2, 'E'), g.set(7, 1, 'V'), g.rect(2, 4, 6, 2, 'T')))
 
     # ---------------- VERMILION GYM 14x10 ----------------

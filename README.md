@@ -4,8 +4,9 @@ A spiritual recreation of Pokémon Red (Gen 1) in Python/pygame, built data-driv
 per the design spec: all 151 species, 235 moves, 125 items, trainers, badges and
 maps live in JSON under `data/`; the engine only interprets them.
 
-All art and audio are **original, procedurally generated** (Game Boy 4-shade style,
-indexed PNGs + WAV chiptune). Nothing is extracted from any ROM or copyrighted
+All art and audio are **original, procedurally generated** (16-color palette,
+Amiga-1200-grade indexed PNGs + WAV chiptune; classic 4-shade GB ramp kept as
+palette slots 1–4). Nothing is extracted from any ROM or copyrighted
 source — see `ASSET_PACK.md` and the generators in `tools/`.
 
 ## Requirements
@@ -44,13 +45,17 @@ CLI flags: `--scale N`, `--fullscreen`, `--headless`, `--seed N` (deterministic 
 python3 -m pytest tests/ -q
 ```
 
-61 tests: damage/capture/EXP/status math (both modern and Gen-1 "Nostalgia" rules),
+90 tests: damage/capture/EXP/status math (both modern and Gen-1 "Nostalgia" rules),
 event/save round-trips, data cross-validation (151 species / 235 moves / maps /
 trainers / walkthrough.json), and a scripted headless playthrough: new game →
 starter → rival → Route 1 wild battle + catch → all map-connection crossings →
 mart errand → Parcel delivery → Pewter Gym → Boulder Badge → Cerulean Gym →
 Cascade Badge → Route 5 → Underground Path → Route 6 → Vermilion City (+mart,
-S.S. Anne → HM01) → Vermilion Gym → Thunder Badge → Route 11.
+S.S. Anne → HM01) → Vermilion Gym → Thunder Badge → Route 11 → ... → Saffron City
+→ Silph Co. tower (Rocket grunts, CARD KEY gate, GIOVANNI boss → MASTER BALL) →
+Saffron Gym → Sabrina → Marsh Badge → ... → Cinnabar Island → Pokemon Mansion
+(burnt floors with wild FAKEMON, MEWTWO caught with the MASTER BALL on the top
+floor) → Cinnabar Gym → Blaine → Volcano Badge → ... → Elite Four → Champion.
 
 ## Architecture
 
@@ -60,7 +65,7 @@ engine/            fixed 60 Hz loop, input, 160x144 renderer (scaled x2/3/4),
                    scene stack, audio (music + SFX channels), versioned atomic
                    JSON saves, text box, pixel font
 data/              ALL content as JSON: pokedex, moves, typechart (modern + gen1),
-                   items, badges, trainers, maps (86), map_connections,
+                   items, badges, trainers, maps (92), map_connections,
                    walkthrough.json (area order + implemented/planned status), text
 overworld/         tile maps + seamless edge connections, NPCs (static/wander/
                    sightline trainers), player movement, wild encounters
@@ -106,10 +111,13 @@ Vermilion City (+mart, center, fan club, S.S. Anne → HM01 Cut) → Vermilion G
 (Lt. Surge, Thunder Badge) → Route 11 → Route 12 → Lavender Town → Pokémon
 Tower (rival battle at the top) → Route 10 → Rock Tunnel → Route 9 → back to
 Cerulean City → back through the tunnel → Route 8 → Celadon City → Celadon Gym
-(Erika, Rainbow Badge) → Route 7 → Saffron City (+Silph Co. lobby, Saffron Gym
-with Sabrina, Marsh Badge) → Route 16 → Route 17 (Cycling Road) → Fuchsia City
-(+Safari Zone lobby, Fuchsia Gym with Koga, Soul Badge) → Route 18 → Cinnabar
-Island (+Mansion lobby, Cinnabar Gym with Blaine, Volcano Badge) → Viridian Gym
+(Erika, Rainbow Badge) → Route 7 → Saffron City (+Silph Co. tower: Rocket
+grunts, CARD KEY-gated top floor, GIOVANNI boss → PRESIDENT's MASTER BALL; Saffron
+Gym with Sabrina, Marsh Badge) → Route 16 → Route 17 (Cycling Road) → Fuchsia City
+(+Safari Zone with entry fee, 500-step counter, safari-only balls and bait/rock,
+Fuchsia Gym with Koga, Soul Badge) → Route 18 → Cinnabar
+Island (+Pokemon Mansion ruin: wild encounters on burnt floors, MEWTWO slot on
+the top floor; Cinnabar Gym with Blaine, Volcano Badge) → Viridian Gym
 (Giovanni, Earth Badge) → Route 22 → Indigo Plateau → Elite Four + Champion,
 with seamless map-edge connections.
 The remaining Kanto areas are planned stubs in `data/walkthrough.json` — the

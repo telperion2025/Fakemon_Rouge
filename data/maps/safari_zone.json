@@ -1,0 +1,254 @@
+{
+ "id": "safari_zone",
+ "name": "SAFARI ZONE",
+ "tileset": "overworld",
+ "width": 24,
+ "height": 20,
+ "legend": {
+  ".": "grass",
+  "g": "grass2",
+  "G": "tallgrass",
+  "F": "tallgrass2",
+  "f": "flowers",
+  "p": "path",
+  "P": "path2",
+  "w": "water1",
+  "s": "sand",
+  "l": "ledge_face",
+  "t": "tree",
+  "T": "forest",
+  "b": "boulder",
+  "r": "rock_wall",
+  "c": "cave_hole",
+  "n": "sign",
+  "X": "fence",
+  "k": "pokeball"
+ },
+ "layers": {
+  "ground": [
+   "tttttttttttttttttttttttt",
+   "t..........pp..........t",
+   "t.........npp..........t",
+   "t..GGGGGGGGpp.FFFFFFF..t",
+   "t..GGGGGGGGpp.FFFFFFF..t",
+   "t..GGGGGGGGppwwFFFFFF..t",
+   "t..GGGGGGGGppwwFFFFFF..t",
+   "t..GGGGGGGGppww........t",
+   "tppppppppppppppppppppppt",
+   "t..........ppn.........t",
+   "t..........pp..GGGGGG..t",
+   "t...FFFFFF.pp..GGGGGG..t",
+   "t...FFFFFF.pp..GGGGGG..t",
+   "t...FFFFFF.pp..GGGGGG..t",
+   "tppppppppppppppppppppppt",
+   "t...FFFFFFnpp..GGGGGG..t",
+   "t..........pp..........t",
+   "t.......XXXppXXX.......t",
+   "t.b........pp........b.t",
+   "tttttttttttttttttttttttt"
+  ],
+  "objects": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ],
+  "overlay": [
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................",
+   "........................"
+  ]
+ },
+ "warps": [
+  {
+   "x": 11,
+   "y": 18,
+   "to": "fuchsia_safari",
+   "x2": 4,
+   "y2": 1,
+   "dir": "S"
+  },
+  {
+   "x": 12,
+   "y": 18,
+   "to": "fuchsia_safari",
+   "x2": 5,
+   "y2": 1,
+   "dir": "S"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "ranger",
+   "sprite": "officer",
+   "x": 16,
+   "y": 12,
+   "dir": "W",
+   "type": "look",
+   "script": [
+    [
+     "text",
+     "RANGER: Throw BAIT to calm them down, or a ROCK to anger them!"
+    ]
+   ]
+  }
+ ],
+ "encounters": {
+  "grass": {
+   "rate": 40,
+   "slots": [
+    {
+     "species": 29,
+     "level": 24,
+     "weight": 20
+    },
+    {
+     "species": 32,
+     "level": 24,
+     "weight": 20
+    },
+    {
+     "species": 46,
+     "level": 25,
+     "weight": 10
+    },
+    {
+     "species": 102,
+     "level": 26,
+     "weight": 10
+    },
+    {
+     "species": 111,
+     "level": 28,
+     "weight": 10
+    },
+    {
+     "species": 128,
+     "level": 28,
+     "weight": 6
+    },
+    {
+     "species": 115,
+     "level": 30,
+     "weight": 6
+    },
+    {
+     "species": 113,
+     "level": 30,
+     "weight": 6
+    },
+    {
+     "species": 123,
+     "level": 30,
+     "weight": 6
+    },
+    {
+     "species": 127,
+     "level": 30,
+     "weight": 6
+    }
+   ]
+  }
+ },
+ "hidden": [
+  {
+   "x": 3,
+   "y": 3,
+   "item": "safari_ball",
+   "count": 5,
+   "flag": "sz_ball1"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "item": "bait",
+   "count": 2,
+   "flag": "sz_bait"
+  },
+  {
+   "x": 5,
+   "y": 15,
+   "item": "rock",
+   "count": 2,
+   "flag": "sz_rock"
+  },
+  {
+   "x": 18,
+   "y": 15,
+   "item": "full_restore",
+   "count": 1,
+   "flag": "sz_fullrestore"
+  }
+ ],
+ "events": [
+  {
+   "id": "sign_welcome",
+   "x": 10,
+   "y": 2,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "SAFARI ZONE - 500 steps, 30 SAFARI BALLS per entry. Catch rare FAKEMON!"
+    ]
+   ]
+  },
+  {
+   "id": "sign_pond",
+   "x": 13,
+   "y": 9,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "A quiet pond. Something might be surfacing..."
+    ]
+   ]
+  },
+  {
+   "id": "sign_tips",
+   "x": 10,
+   "y": 15,
+   "trigger": "interact",
+   "script": [
+    [
+     "text",
+     "TIPS: BAIT raises the catch rate. You can't run from battles here!"
+    ]
+   ]
+  }
+ ]
+}

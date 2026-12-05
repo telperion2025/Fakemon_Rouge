@@ -251,6 +251,221 @@
   "win": "Fine, keep it!",
   "lose": "Team Rocket blasts off again!"
  },
+ "silph_rocket_a": {
+  "name": "ROCKET",
+  "cls": "Team Rocket",
+  "sprite": "rocker",
+  "ai": "basic",
+  "prize": 660,
+  "party": [
+   {
+    "species": 74,
+    "level": 33,
+    "moves": [
+     "Tackle",
+     "Defense Curl",
+     "Rock Throw"
+    ]
+   },
+   {
+    "species": 41,
+    "level": 33,
+    "moves": [
+     "Leech Life",
+     "Supersonic"
+    ]
+   }
+  ],
+  "intro": "Stop! SILPH CO. is closed to kids!",
+  "win": "Oww! Beaten!",
+  "lose": "You are nothing!"
+ },
+ "silph_rocket_b": {
+  "name": "ROCKET",
+  "cls": "Team Rocket",
+  "sprite": "rocker",
+  "ai": "basic",
+  "prize": 700,
+  "party": [
+   {
+    "species": 66,
+    "level": 34,
+    "moves": [
+     "Tackle",
+     "Rock Throw"
+    ]
+   },
+   {
+    "species": 74,
+    "level": 35,
+    "moves": [
+     "Tackle",
+     "Defense Curl",
+     "Harden"
+    ]
+   }
+  ],
+  "intro": "The 3F lab is off limits!",
+  "win": "Blast!",
+  "lose": "Go bother the PRESIDENT!"
+ },
+ "silph_rocket_c": {
+  "name": "ROCKET",
+  "cls": "Team Rocket",
+  "sprite": "rocker",
+  "ai": "basic",
+  "prize": 720,
+  "party": [
+   {
+    "species": 100,
+    "level": 35,
+    "moves": [
+     "Tackle",
+     "Quick Attack",
+     "Thunder Shock"
+    ]
+   },
+   {
+    "species": 41,
+    "level": 36,
+    "moves": [
+     "Leech Life",
+     "Wrap"
+    ]
+   }
+  ],
+  "intro": "You found the CARD KEY? Hand it over!",
+  "win": "Fine, keep it!",
+  "lose": "Team Rocket blasts off again!"
+ },
+ "giovanni_silph": {
+  "name": "GIOVANNI",
+  "cls": "Team Rocket Boss",
+  "sprite": "gym_leader_giovanni",
+  "ai": "elite",
+  "prize": 4200,
+  "party": [
+   {
+    "species": 51,
+    "level": 40,
+    "moves": [
+     "Horn Attack",
+     "Fury Attack",
+     "Earthquake"
+    ]
+   },
+   {
+    "species": 105,
+    "level": 42,
+    "moves": [
+     "Tackle",
+     "Horn Drill",
+     "Earthquake"
+    ]
+   },
+   {
+    "species": 31,
+    "level": 45,
+    "moves": [
+     "Tackle",
+     "Hyper Fang",
+     "Body Slam"
+    ]
+   }
+  ],
+  "intro": "GIOVANNI: You dare invade my SILPH CO. tower?!",
+  "win": "This... cannot be!",
+  "lose": "Impossible!"
+ },
+ "mansion_burglar": {
+  "name": "BURGLAR",
+  "cls": "Burglar",
+  "sprite": "rocker",
+  "ai": "basic",
+  "prize": 1080,
+  "party": [
+   {
+    "species": 109,
+    "level": 35,
+    "moves": [
+     "Tackle",
+     "Poison Gas",
+     "Smokescreen"
+    ]
+   },
+   {
+    "species": 126,
+    "level": 36,
+    "moves": [
+     "Ember",
+     "Leer",
+     "Smokescreen"
+    ]
+   }
+  ],
+  "intro": "This old ruin is all mine!",
+  "win": "Burned out!",
+  "lose": "Get out of here!"
+ },
+ "mansion_scientist": {
+  "name": "SCIENTIST",
+  "cls": "Scientist",
+  "sprite": "psychic",
+  "ai": "basic",
+  "prize": 720,
+  "party": [
+   {
+    "species": 82,
+    "level": 36,
+    "moves": [
+     "Tackle",
+     "Thunder Shock",
+     "Supersonic"
+    ]
+   },
+   {
+    "species": 103,
+    "level": 37,
+    "moves": [
+     "Tackle",
+     "Confusion",
+     "Supersonic"
+    ]
+   }
+  ],
+  "intro": "My FAKEMON experiments escaped into the mansion!",
+  "win": "Fascinating... you win!",
+  "lose": "The data is mine!"
+ },
+ "mansion_scientist_b": {
+  "name": "SCIENTIST",
+  "cls": "Scientist",
+  "sprite": "psychic",
+  "ai": "smart",
+  "prize": 760,
+  "party": [
+   {
+    "species": 122,
+    "level": 38,
+    "moves": [
+     "Confusion",
+     "Disable"
+    ]
+   },
+   {
+    "species": 97,
+    "level": 39,
+    "moves": [
+     "Confusion",
+     "Hypnosis",
+     "Disable"
+    ]
+   }
+  ],
+  "intro": "The top floor... something was born there!",
+  "win": "Remarkable!",
+  "lose": "Leave now!"
+ },
  "misty": {
   "name": "MISTY",
   "cls": "Gym Leader",

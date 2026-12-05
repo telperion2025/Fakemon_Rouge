@@ -6,15 +6,16 @@
   "carpet": 2,
   "counter": 3,
   "door_mat": 4,
-  "mart_shelf": 5,
-  "pc": 6,
-  "plant": 7,
-  "stairs": 8,
-  "table": 9,
-  "tile_floor": 10,
-  "tv": 11,
-  "wall": 12,
-  "wood_floor": 13
+  "mansion_floor": 5,
+  "mart_shelf": 6,
+  "pc": 7,
+  "plant": 8,
+  "stairs": 9,
+  "table": 10,
+  "tile_floor": 11,
+  "tv": 12,
+  "wall": 13,
+  "wood_floor": 14
  },
  "props": {
   "wood_floor": {},
@@ -54,6 +55,9 @@
   },
   "stairs": {
    "stairs": true
+  },
+  "mansion_floor": {
+   "encounter": "mansion"
   }
  }
 }

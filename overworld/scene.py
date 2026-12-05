@@ -18,6 +18,21 @@ class OverworldScene(Scene):
         self.world = World(game.data)
         self.rng = getattr(game, 'rng', None) or random.Random()
         self.encounters = EncounterLogic(self.rng)
+        # HM field use: hm item id -> (move, badge) via badges.json 'hm' links
+        self.hm_info = {}
+        for b in self.game.data.badges:
+            if b.get('hm'):
+                iid = b['hm'].lower()
+                self.hm_info[iid] = (self.game.data.item(iid).get('move'), b['id'])
+        # Fly spots: town map id -> landing tile, derived from each center's exit warp
+        import os as _os, json as _json
+        self.fly_spots = {}
+        mdir = _os.path.join(_os.path.dirname(__file__), '..', 'data', 'maps')
+        for f in _os.listdir(mdir):
+            md = _json.load(open(_os.path.join(mdir, f)))
+            if md['id'].endswith('_center') and md.get('warps'):
+                w0 = md['warps'][0]
+                self.fly_spots[w0['to']] = (w0['x2'], w0['y2'])
         self.tick = 0
         self.runner = None
         self.pending_sight = None   # (npc, timer)
@@ -38,6 +53,23 @@ class OverworldScene(Scene):
         for spec in m.npcs_def:
             self.npcs[spec['id']] = NPC(self.game.data, spec)
         self.map = m
+        # re-apply field-modified tiles from persisted flags (cut trees, moved boulders)
+        for f in list(st.flags):
+            parts = f.split('|')
+            if len(parts) == 4 and parts[1] == map_id:
+                x, y = int(parts[2]), int(parts[3])
+                if parts[0] == 'cut':
+                    for ln in m.layers:
+                        t = m.tile_at(ln, x, y)
+                        if t and t[1] == 'tree':
+                            self._set_cell(m, ln, x, y, t[0], 'stump')
+                elif parts[0] == 'str':
+                    fill = 'floor' if m.mdef['tileset'] == 'cave' else 'grass'
+                    for ln in m.layers:
+                        t = m.tile_at(ln, x, y)
+                        if t and t[1] == 'boulder':
+                            self._set_cell(m, ln, x, y, m.mdef['tileset'], fill)
+        self.world._composed = None
         self.cam_x = self.cam_y = 0
         if autosave:
             from engine import save as save_mod
@@ -101,10 +133,109 @@ class OverworldScene(Scene):
         self.npcs = new
 
     def _knows_surf(self):
+        return self._knows_move('Surf')
+
+    def _knows_move(self, name):
         for mon in self.game.state.party:
             for mv in mon.moves:
-                if mv['name'] == 'Surf':
+                if mv['name'] == name:
                     return True
+        return False
+
+    def hm_field_possible(self, hm_id):
+        """HM usable in the field: item owned + badge earned + a party mon knows the move."""
+        st = self.game.state
+        info = self.hm_info.get(hm_id)
+        return bool(info) and st.has_item(hm_id) and info[1] in st.badges and self._knows_move(info[0])
+
+    def _faced_cell(self):
+        p = self.player
+        dx, dy = {'N': (0, -1), 'S': (0, 1), 'W': (-1, 0), 'E': (1, 0)}[p.dir]
+        mid, lx, ly = self.world.to_local(p.cx + dx, p.cy + dy)
+        if mid is None:
+            return None
+        return mid, lx, ly
+
+    def _set_cell(self, m, ln, x, y, ts, tile):
+        cell = m.layers[ln][y][x]
+        if isinstance(cell, list):
+            cell[0], cell[1] = ts, tile
+        else:
+            m.layers[ln][y][x] = (ts, tile)
+
+    def use_hm(self, hm_id):
+        """Field use of an HM (bag -> HM item). Pushes dialogue/menus as needed."""
+        from ui.dialogue import DialogueScene
+        from ui.menu import MenuScene
+        st = self.game.state
+        info = self.hm_info.get(hm_id)
+        if not info or not st.has_item(hm_id):
+            return False
+        move, badge = info
+        if badge not in st.badges:
+            self.game.scenes.push(DialogueScene(self.game, ['You need the %s BADGE to use %s!' % (badge.upper(), move.upper())]))
+            return True
+        if not self._knows_move(move):
+            self.game.scenes.push(DialogueScene(self.game, ['No FAKEMON in your party knows %s!' % move.upper()]))
+            return True
+        if hm_id == 'hm02':      # Fly: pick a visited town
+            towns = [t for t in st.vars.get('fly_towns', []) if t in self.fly_spots]
+            if not towns:
+                self.game.scenes.push(DialogueScene(self.game, ["You haven't visited any towns yet!"]))
+                return True
+            names = [self.world.get_map(t).mdef['name'].title() for t in towns]
+            def fly(i):
+                town = towns[i]
+                x, y = self.fly_spots[town]
+                self.warp_to(town, x, y, 'S')
+            self.game.scenes.push(MenuScene(self.game, names, on_choice=fly, title='FLY to where?'))
+            return True
+        cell = self._faced_cell()
+        if cell is None:
+            return False
+        mid, fx, fy = cell
+        m = self.world.get_map(mid)
+        if hm_id == 'hm01':      # Cut: cuttable tree -> stump (persisted via flag)
+            ln = next((ln for ln in m.layers if (t := m.tile_at(ln, fx, fy)) and t[1] == 'tree'), None)
+            if ln is None:
+                self.game.scenes.push(DialogueScene(self.game, ["There's nothing to CUT here!"]))
+                return True
+            ts = m.tile_at(ln, fx, fy)[0]
+            self._set_cell(m, ln, fx, fy, ts, 'stump')
+            st.flags['cut|%s|%d|%d' % (mid, fx, fy)] = True
+            self.world._composed = None
+            self.game.audio.play_sfx('hit')
+            self.game.scenes.push(DialogueScene(self.game, ['The tree was CUT down!']))
+            return True
+        if hm_id == 'hm04':      # Strength: boulder moved aside for good (persisted)
+            ln = next((ln for ln in m.layers if (t := m.tile_at(ln, fx, fy)) and t[1] == 'boulder'), None)
+            if ln is None:
+                self.game.scenes.push(DialogueScene(self.game, ["There's no boulder here to move!"]))
+                return True
+            fill = 'floor' if m.mdef['tileset'] == 'cave' else 'grass'
+            self._set_cell(m, ln, fx, fy, m.mdef['tileset'], fill)
+            st.flags['str|%s|%d|%d' % (mid, fx, fy)] = True
+            self.world._composed = None
+            self.game.audio.play_sfx('hit')
+            self.game.scenes.push(DialogueScene(self.game, ['%s used STRENGTH! The boulder moved aside!' % (st.party[0].name if st.party else 'You')]))
+            return True
+        if hm_id == 'hm05':      # Flash: lights up a dark cave (persistent per-map flag)
+            if m.mdef['tileset'] != 'cave':
+                self.game.scenes.push(DialogueScene(self.game, ["Can't use FLASH here!"]))
+                return True
+            st.flags['flashed|' + mid] = True
+            self.game.audio.play_sfx('heal')
+            self.game.scenes.push(DialogueScene(self.game, ['The cave is now lit up!']))
+            return True
+        if hm_id == 'hm03':      # Surf: only meaningful facing water (gating already allows it)
+            props = m.props_at(fx, fy)
+            if props.get('water'):
+                st.vars['surfing'] = True
+                self.game.audio.play_sfx('select')
+                self.game.scenes.push(DialogueScene(self.game, ["Let's SURF!"]))
+            else:
+                self.game.scenes.push(DialogueScene(self.game, ["Can't SURF here!"]))
+            return True
         return False
 
     def on_arrive(self):
@@ -124,9 +255,30 @@ class OverworldScene(Scene):
         p.px, p.py = p.cx * 16, p.cy * 16
         p.x, p.y = lx, ly
         st.x, st.y = lx, ly
+        # record visited towns for HM02 Fly
+        if mid in self.fly_spots:
+            lst = st.vars.setdefault('fly_towns', [])
+            if mid not in lst:
+                lst.append(mid)
+        elif mid.endswith('_center') and mid[:-7] in self.fly_spots:
+            lst = st.vars.setdefault('fly_towns', [])
+            if mid[:-7] not in lst:
+                lst.append(mid[:-7])
         # repel
         if st.repel_steps > 0:
             st.repel_steps -= 1
+        # Safari Zone: each step in the zone burns one of the 500 entry steps
+        if st.flags.get('safari_active') and self.world.current == 'safari_zone':
+            steps = st.vars.get('safari_steps', 0) - 1
+            st.vars['safari_steps'] = steps
+            if steps <= 0:
+                self.run_script([
+                    ['text', "WARDEN (from the gate): You're out of steps!"],
+                    ['text', 'The Safari Game is over!'],
+                    ['clear_flag', 'safari_active'],
+                    ['take_item', 'safari_ball', 99],
+                    ['warp', 'fuchsia_safari', 4, 1, 'S']])
+                return
         # warp tiles (doors/stairs/holes)
         m = self.world.get_map(self.world.current)
         wp = m.warp_at(p.x, p.y)
@@ -173,6 +325,15 @@ class OverworldScene(Scene):
 
     def _after_wild(self, won):
         self.encounters.after_battle()
+        st = self.game.state
+        # Safari Game ends when the balls run out too
+        if st.flags.get('safari_active') and self.world.current == 'safari_zone':
+            if st.count_item('safari_ball') == 0:
+                self.run_script([
+                    ['text', 'You used up all your SAFARI BALLS!'],
+                    ['text', 'The Safari Game is over!'],
+                    ['clear_flag', 'safari_active'],
+                    ['warp', 'fuchsia_safari', 4, 1, 'S']])
 
     def encounters_after_battle(self):
         self.encounters.after_battle()
@@ -330,8 +491,15 @@ class OverworldScene(Scene):
             m = self.world.get_map(mid)
             m.draw_anim(ren.buffer, self.tick, self.cam_x, self.cam_y, ox * TILE, oy * TILE)
         st = self.game.state
-        # item balls
+        # cave darkness: HM05 Flash lights the whole map (persistent per-map flag)
         m = self.world.get_map(self.world.current)
+        if m.mdef['tileset'] == 'cave' and not st.flags.get('flashed|' + self.world.current):
+            pcx, pcy = self.player.cx, self.player.cy
+            for cy in range(y0, y1):
+                for cx in range(x0, x1):
+                    if (cx - pcx) ** 2 + (cy - pcy) ** 2 > 6:   # ~2.4-tile light radius
+                        ren.rect_rgb(cx * TILE, cy * TILE, TILE, TILE, (6, 6, 26, 255))
+        # item balls
         ts = m.tileset('overworld') if 'overworld' in m._ts_cache or True else None
         ball = None
         try:
@@ -366,5 +534,5 @@ class OverworldScene(Scene):
             ren.draw_text(ox * TILE + 4, oy * TILE - 10, '!', 3)   # draw_text applies ren.cam
         # map name toast on entry
         if self.tick < 120:
-            ren.rect(24, 8, ren.text_width(self.map.name) + 8, 12, 0)
+            ren.box(24, 8, ren.text_width(self.map.name) + 8, 12)
             ren.draw_text(28, 10, self.map.name, 3)

@@ -50,6 +50,8 @@ ITEMS = {
  'great_ball': item('Great Ball', 'balls', 600, 300, 'A better ball.', ball=1.5, usable_battle=True),
  'ultra_ball': item('Ultra Ball', 'balls', 1200, 600, 'An even better ball.', ball=2.0, usable_battle=True),
  'safari_ball': item('Safari Ball', 'balls', 0, 0, 'A ball for the Safari Zone.', ball=1.5, usable_battle=True),
+ 'bait': item('Bait', 'items', 0, 0, 'Bait to lure wild Fakemon - easier to catch.', usable_battle=True, bait=True),
+ 'rock': item('Rock', 'items', 0, 0, 'A thrown rock angers wild Fakemon - harder to catch.', usable_battle=True, rock=True),
  'master_ball': item('Master Ball', 'balls', 0, 10, 'Never fails.', ball=255, usable_battle=True),
  # D.3 battle items
  'x_accuracy': item('X Accuracy', 'items', 950, 475, 'Moves always hit this turn.', battle_acc=True, usable_battle=True),
@@ -71,7 +73,7 @@ ITEMS = {
  'thunderstone': item('Thunderstone', 'items', 2100, 1050, 'Evolves certain Fakemon.', stone='thunderstone', usable_field=True),
  'water_stone': item('Water Stone', 'items', 2100, 1050, 'Evolves certain Fakemon.', stone='waterstone', usable_field=True),
  'leaf_stone': item('Leaf Stone', 'items', 2100, 1050, 'Evolves certain Fakemon.', stone='leafstone', usable_field=True),
- 'exp_all': item('Exp. All', 'items', 0, 10, 'Shares EXP with the party.', exp_all=True),
+ 'exp_all': item('Exp. All', 'items', 9800, 4900, 'Shares EXP with the whole party.', exp_all=True),
  # D.5 key items
  'bicycle': item('Bicycle', 'key', 0, 0, 'Travel fast; access Cycling Road.', bicycle=True),
  'bike_voucher': item('Bike Voucher', 'key', 0, 0, 'Trade for a Bicycle.'),
@@ -113,6 +115,24 @@ for tm, mv in TM_MOVES.items():
                              f'Teaches {mv}.', tm=tm, move=mv,
                              hm=tm.startswith('HM'), usable_field=tm.startswith('HM'))
 W('items.json', ITEMS)
+
+# ---------------- in-game trades (doc 6.7 spirit: NPC swaps) ----------------
+# want_species = dex you must give; offer_species = dex you receive
+TRADES = {
+ 'trade_machop_abra':      {'map': 'cerulean_house', 'npc_id': 'trader', 'npc': 'TRADER',
+                            'want_species': 66, 'offer_species': 63, 'level': 20,
+                            'text': 'TRADER: I always wanted an ABRA! Trade you my ABRA for your MACHOP!'},
+ 'trade_spearow_farfetchd': {'map': 'vermilion_house', 'npc_id': 'trader', 'npc': 'SAILOR',
+                            'want_species': 21, 'offer_species': 83, 'level': 20,
+                            'text': 'SAILOR: A bird for a bird! My FARFETCH\'D for your SPEAROW!'},
+ 'trade_poliwhirl_jynx':   {'map': 'celadon_house', 'npc_id': 'trader', 'npc': 'GAMBLER',
+                            'want_species': 61, 'offer_species': 124, 'level': 30,
+                            'text': 'GAMBLER: My JYNX for your POLIWHIRL - a fair trade, no? Yes?'},
+ 'trade_slowpoke_seel':    {'map': 'fuchsia_house', 'npc_id': 'trader', 'npc': 'SWIMMER',
+                            'want_species': 79, 'offer_species': 86, 'level': 25,
+                            'text': 'SWIMMER: My SEEL for your SLOWPOKE! Water for... slow. Deal!'},
+}
+W('trades.json', TRADES)
 
 # ---------------- badges (Appendix C.2; HM gates per the doc's own table) ----------------
 BADGES = [
@@ -162,6 +182,28 @@ TRAINERS = {
  'rocket_k': {'name':'ROCKET','cls':'Team Rocket','sprite':'rocker','ai':'basic','prize':390,
    'party':[mon(19,13,['Tackle','Tail Whip','Quick Attack']), mon(41,13,['Leech Life','Supersonic'])],
    'intro':'The Fossil? Hand it over!','win':'Fine, keep it!','lose':'Team Rocket blasts off again!'},
+ 'silph_rocket_a': {'name':'ROCKET','cls':'Team Rocket','sprite':'rocker','ai':'basic','prize':660,
+   'party':[mon(74,33,['Tackle','Defense Curl','Rock Throw']), mon(41,33,['Leech Life','Supersonic'])],
+   'intro':'Stop! SILPH CO. is closed to kids!','win':'Oww! Beaten!','lose':'You are nothing!'},
+ 'silph_rocket_b': {'name':'ROCKET','cls':'Team Rocket','sprite':'rocker','ai':'basic','prize':700,
+   'party':[mon(66,34,['Tackle','Rock Throw']), mon(74,35,['Tackle','Defense Curl','Harden'])],
+   'intro':'The 3F lab is off limits!','win':'Blast!','lose':'Go bother the PRESIDENT!'},
+ 'silph_rocket_c': {'name':'ROCKET','cls':'Team Rocket','sprite':'rocker','ai':'basic','prize':720,
+   'party':[mon(100,35,['Tackle','Quick Attack','Thunder Shock']), mon(41,36,['Leech Life','Wrap'])],
+   'intro':'You found the CARD KEY? Hand it over!','win':'Fine, keep it!','lose':'Team Rocket blasts off again!'},
+ 'giovanni_silph': {'name':'GIOVANNI','cls':'Team Rocket Boss','sprite':'gym_leader_giovanni','ai':'elite','prize':4200,
+   'party':[mon(51,40,['Horn Attack','Fury Attack','Earthquake']), mon(105,42,['Tackle','Horn Drill','Earthquake']),
+            mon(31,45,['Tackle','Hyper Fang','Body Slam'])],
+   'intro':'GIOVANNI: You dare invade my SILPH CO. tower?!','win':'This... cannot be!','lose':'Impossible!'},
+ 'mansion_burglar': {'name':'BURGLAR','cls':'Burglar','sprite':'rocker','ai':'basic','prize':1080,
+   'party':[mon(109,35,['Tackle','Poison Gas','Smokescreen']), mon(126,36,['Ember','Leer','Smokescreen'])],
+   'intro':'This old ruin is all mine!','win':'Burned out!','lose':'Get out of here!'},
+ 'mansion_scientist': {'name':'SCIENTIST','cls':'Scientist','sprite':'psychic','ai':'basic','prize':720,
+   'party':[mon(82,36,['Tackle','Thunder Shock','Supersonic']), mon(103,37,['Tackle','Confusion','Supersonic'])],
+   'intro':'My FAKEMON experiments escaped into the mansion!','win':'Fascinating... you win!','lose':'The data is mine!'},
+ 'mansion_scientist_b': {'name':'SCIENTIST','cls':'Scientist','sprite':'psychic','ai':'smart','prize':760,
+   'party':[mon(122,38,['Confusion','Disable']), mon(97,39,['Confusion','Hypnosis','Disable'])],
+   'intro':'The top floor... something was born there!','win':'Remarkable!','lose':'Leave now!'},
  'misty': {'name':'MISTY','cls':'Gym Leader','sprite':'gym_misty','ai':'elite','prize':2079,'gym':'cerulean','badge':'cascade',
    'party':[mon(120,18,['Tackle','Water Gun']), mon(121,21,['Tackle','Water Gun','BubbleBeam'])],
    'intro':'Hi! I\'m MISTY of CERULEAN GYM! Water-type Fakemon are my specialty!','win':'You\'re too much!','lose':'You earned the CASCADE BADGE!'},

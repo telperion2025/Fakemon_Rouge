@@ -70,6 +70,8 @@ class BattleScene(Scene):
             self.intro_text = '%s %s wants to battle!' % (t['cls'], t['name']) if t['cls'] != 'Rival' else '%s wants to battle!' % t['name']
             self.enemy_sprite_name = t.get('sprite')
         self.ai = TrainerAI(self.enemy_side.trainer_data['ai'] if self.is_trainer else 'basic', self.rng)
+        # Safari Zone battle rules: only SAFARI BALLs, no running
+        self.in_safari = bool(game.state.flags.get('safari_active')) and game.state.map_id == 'safari_zone'
         # ui state
         self.msg = []          # queue of (text, sfx)
         self.cur_text = None
@@ -83,6 +85,21 @@ class BattleScene(Scene):
         self.turn_no = 0
         self.exp_queue = []
         self._shake_target = None
+        # battle animations (doc 7 BATTLE ANIM option; run concurrently with
+        # text, they never block message advance so scripted tests are unaffected)
+        self.anim_on = bool(getattr(game.state, 'options', {}).get('battle_anim', True))
+        self.slide = 20 if self.anim_on else 0        # entry slide-in
+        self._slide_sides = {'player', 'enemy'}
+        self.lunge = 0                                 # attacker lunge
+        self._lunge_side = None
+        self.flash = 0                                 # white hit-flash on target
+        self._flash_target = None
+        self.faint_anim = None                         # {'t','dex','back','side'} sinking sprite
+        self.catch_anim = 0                            # pokeball throw + wobble
+        self._catch_total = 1
+        self._catch_wobbles = 0
+        self._hp_disp = {'player': 1.0, 'enemy': 1.0}  # displayed HP fractions (tick down)
+        self._white = {}                               # id(surf) -> white silhouette surface
         self.forced_switch = False
         self._end_pending = False
         self.phase = 'msg'
@@ -209,11 +226,35 @@ class BattleScene(Scene):
 
     def _build_bag(self):
         st = self.game.state
+        if self.in_safari:
+            self.bag_items = ['safari_ball'] if st.count_item('safari_ball') > 0 else []
+            return
         self.bag_items = [iid for iid, c in st.bag.items() if self.data.item(iid).get('usable_battle')]
 
     def _use_bag_item(self, item_id):
         st = self.game.state
         item = self.data.item(item_id)
+        if self.in_safari and item_id != 'safari_ball':
+            self._enqueue(["Can't use that in the Safari Zone!", 'bump'])
+            self.phase = 'msg'
+            return
+        if item.get('bait') or item.get('rock'):
+            foe = self.enemy_side.current
+            if self.is_trainer or foe is None:
+                self._enqueue(["It won't have any effect.", 'bump'])
+                self.phase = 'msg'
+                return
+            if item.get('bait'):
+                foe._baited = True
+                self._enqueue(['%s threw some BAIT!' % st.name, None])
+            else:
+                foe._rocked = True
+                self._enqueue(['%s threw a ROCK!' % st.name, None])
+            st.remove_item(item_id)
+            self.game.audio.play_sfx('throw')
+            self.actions['player'] = ('item', item_id)
+            self._enemy_action()
+            return
         if item.get('ball'):
             st.remove_item(item_id)
             self.actions['player'] = ('ball', item_id)
@@ -249,6 +290,10 @@ class BattleScene(Scene):
         self.phase = 'msg'
 
     def _try_run(self):
+        if self.in_safari:
+            self._enqueue(["No! There's no running from a Safari battle!", 'bump'])
+            self.phase = 'msg'
+            return
         if self.is_trainer:
             self._enqueue(['No! There\'s no running from a trainer battle!', 'bump'])
             self.phase = 'msg'
@@ -311,7 +356,11 @@ class BattleScene(Scene):
             elif act[0] == 'ball':
                 pri = 6
             acts.append((pri, -spd, side, act))
-        acts.sort(key=lambda a: (a[0], a[1]))
+        # Gen-1 turn order: switch/ball (pri 6) resolve BEFORE moves (pri 0);
+        # within a tier the faster side goes first. Sorting ascending by pri
+        # let an enemy move OHKO the thrower first, which skipped the queued
+        # ball action even though the ball item had already been consumed.
+        acts.sort(key=lambda a: (-a[0], a[1]))
         for pri, nspd, side, act in acts:
             if self.over:
                 return
@@ -350,6 +399,10 @@ class BattleScene(Scene):
             self._enqueue(['Go! %s!' % new.name, None])
         else:
             self._enqueue(['%s sent out %s!' % (side.trainer_name, new.name), None])
+        self.slide = self._anim(12)
+        self._slide_sides = {self._side_key(side)}
+        if not new.fainted:
+            self._hp_disp[self._side_key(side)] = new.hp / new.max_hp()
 
     def _do_ball(self, side, item_id):
         if not side.is_player:
@@ -358,6 +411,12 @@ class BattleScene(Scene):
         item = self.data.item(item_id)
         self._enqueue(['%s threw a %s!' % (self.game.state.name, item['name'].upper()), 'throw'])
         caught, wobbles, msg = self.capture_logic.attempt(target, item_id, self.rng)
+        if self.in_safari and not caught and st.count_item('safari_ball') == 0:
+            self._enqueue(['Out of SAFARI BALLS!', None])
+        total = self._anim(10 + wobbles * 8)     # ball flight + wobbles
+        self.catch_anim = total
+        self._catch_total = max(1, total)
+        self._catch_wobbles = wobbles
         for _ in range(wobbles):
             self.game.audio.play_sfx('wobble')
         if caught:
@@ -386,6 +445,7 @@ class BattleScene(Scene):
         mv_slot['pp'] = max(0, mv_slot['pp'] - 1)
         side.participants.add(side.active)
         self._enqueue(['%s used %s!' % (me.name, mv_slot['name'].upper()), None])
+        self._lunge_at(side)
         # semi-invulnerable target
         if getattr(foe_mon, '_semi', False) and mv.get('effect', {}).get('two_turn') is None and mv['name'] not in ('Swift',):
             self._enqueue(['But it missed!', 'bump'])
@@ -418,6 +478,7 @@ class BattleScene(Scene):
             return
         # status moves
         if mv['category'] == 'status':
+            self._lunge_at(side)
             self._do_status_move(side, foe, me, foe_mon, mv, eff)
             return
         # damage
@@ -438,8 +499,7 @@ class BattleScene(Scene):
         if eff.get('no_faint') and dmg >= foe_mon.hp:
             dmg = foe_mon.hp - 1
         foe_mon.take_damage(dmg)
-        self.shake = 8
-        self._shake_target = 'enemy' if side is self.player_side else 'player'
+        self._flash_hit('enemy' if side is self.player_side else 'player')
         self.game.audio.play_sfx('hit' if eff_mult < 2 else 'superhit')
         if crit:
             self._enqueue(['A critical hit!', None])
@@ -464,11 +524,11 @@ class BattleScene(Scene):
         mv['name'] = 'Struggle'
         side.participants.add(side.active)
         self._enqueue(['%s used STRUGGLE!' % me.name, None])
+        self._lunge_at(side)
         dmg, eff_mult, crit = self.strategy.damage(me, foe_mon, mv, self.chart, self.rng)
         dmg = max(1, dmg)
         foe_mon.take_damage(dmg)
-        self.shake = 8
-        self._shake_target = 'enemy' if side is self.player_side else 'player'
+        self._flash_hit('enemy' if side is self.player_side else 'player')
         self.game.audio.play_sfx('hit' if eff_mult < 2 else 'superhit')
         if crit:
             self._enqueue(['A critical hit!', None])
@@ -534,6 +594,7 @@ class BattleScene(Scene):
         if eff.get('heal'):
             amt = me.max_hp() if eff.get('rest') else int(me.max_hp() * eff['heal'])
             me.heal(amt)
+            self._flash_hit(self._side_key(side))
             self._enqueue(['%s regained health!' % me.name, 'heal'])
             if eff.get('rest'):
                 me.cure_status()
@@ -545,6 +606,8 @@ class BattleScene(Scene):
                 target = me if who == 'self' else foe_mon
                 for k, v in changes.items():
                     self._apply_stat_stage(target, k, v, side if who == 'self' else foe)
+            tk = 'player' if any(target is m for m in self.player_side.mons) else 'enemy'
+            self._flash_hit(tk)
             self._enqueue(['%s\'s %s rose!' % (target_name(eff, me, foe_mon), 'stat'), None])
         elif eff.get('status_direct'):
             for st in eff['status_direct']:
@@ -583,6 +646,9 @@ class BattleScene(Scene):
         self._do_switch(self.player_side, idx)
 
     def _handle_faint(self, side):
+        if self.anim_on and side.current is not None:
+            self.faint_anim = {'t': 24, 'dex': side.current.dex, 'back': side.is_player,
+                               'side': self._side_key(side)}
         if side is self.enemy_side:
             mon = side.current
             if self.is_trainer:
@@ -597,6 +663,11 @@ class BattleScene(Scene):
                 m = self.player_side.mons[i]
                 if not m.fainted:
                     self._award_exp(m, exp)
+            # EXP. ALL item: non-participants get half share too
+            if self.game.state.count_item('exp_all') > 0:
+                for i, m in enumerate(self.player_side.mons):
+                    if not m.fainted and i not in self.player_side.participants:
+                        self._award_exp(m, max(1, exp // 2))
             if self._alive_mons(self.enemy_side):
                 self._enemy_send_next()
             else:
@@ -649,6 +720,7 @@ class BattleScene(Scene):
                 if self.rng.random() < 0.5:
                     dmg = max(1, int(mon.stat('atk') * 0.2))
                     mon.take_damage(dmg)
+                    self._flash_hit(self._side_key(side))
                     self._enqueue(['%s is confused!' % mon.name, None])
                     self._enqueue(['It hurt itself in its confusion!', 'hit'])
                     if mon.fainted:
@@ -716,10 +788,64 @@ class BattleScene(Scene):
         self.phase = 'msg'
         self._end_pending = True
 
+    # ---- animation helpers ----
+    def _anim(self, n):
+        return n if self.anim_on else 0
+
+    def _lunge_at(self, side):
+        self.lunge = self._anim(6)
+        self._lunge_side = side
+
+    def _flash_hit(self, target_key):
+        """Gen-1 style: target flashes white a few times + shakes."""
+        self.flash = self._anim(8)
+        self._flash_target = target_key
+        self.shake = max(self.shake, self._anim(8))
+        self._shake_target = target_key
+
+    def _side_key(self, side):
+        return 'player' if side is self.player_side else 'enemy'
+
+    def _white_surf(self, surf):
+        """White silhouette of a sprite (for hit flashes), cached per surface."""
+        key = id(surf)
+        ws = self._white.get(key)
+        if ws is None:
+            s = surf.convert_alpha() if pygame.display.get_surface() else surf
+            mask = pygame.mask.from_surface(s)
+            if mask.count() == 0 and not (s.get_flags() & pygame.SRCALPHA):
+                ck = s.get_colorkey() or (0, 0, 0)
+                mask = pygame.mask.from_threshold(s, ck, (2, 2, 2, 2))
+            ws = mask.to_surface(setcolor=(255, 255, 255, 255), unsetcolor=(0, 0, 0, 0))
+            self._white[key] = ws
+        return ws
+
     def update(self, dt):
         self.tick += 1
         if self.shake > 0:
             self.shake -= 1
+        if self.anim_on:
+            if self.slide > 0:
+                self.slide -= 1
+            if self.lunge > 0:
+                self.lunge -= 1
+            if self.flash > 0:
+                self.flash -= 1
+            if self.catch_anim > 0:
+                self.catch_anim -= 1
+            if self.faint_anim is not None:
+                self.faint_anim['t'] -= 1
+                if self.faint_anim['t'] <= 0:
+                    self.faint_anim = None
+            # HP bars tick down toward the real value
+            for key, side in (('player', self.player_side), ('enemy', self.enemy_side)):
+                mon = side.current
+                if mon is None:
+                    continue
+                actual = mon.hp / mon.max_hp()
+                disp = self._hp_disp[key]
+                if disp > actual:
+                    self._hp_disp[key] = max(actual, disp - max(1 / 96.0, (disp - actual) / 6.0))
         if self.phase == 'msg':
             if self.cur_text is None:
                 self._next_msg()
@@ -727,26 +853,81 @@ class BattleScene(Scene):
                 self.cur_text.update()
 
     # ---- render ----
+    def _draw_ball(self, ren, ex, ey):
+        """Pokeball throw: arcs from the player sprite to the enemy, then wobbles."""
+        total = self._catch_total
+        t = self.catch_anim
+        bx, by = ex + 28, ey + 28
+        if t > total - 10:
+            p = 1 - (t - (total - 10)) / 10.0     # flight progress 0..1
+            sx, sy = 24 + 28, 72 + 28
+            bx = int(sx + (bx - sx) * p)
+            by = int(sy + (by - sy) * p - 24 * math.sin(math.pi * p))
+        else:
+            rem = t
+            if rem < self._catch_wobbles * 8:
+                bx += 3 if (rem // 2) % 2 else -3
+        for dy in range(-8, 9):
+            w = int((64 - dy * dy) ** 0.5)
+            for dx in range(-w, w + 1):
+                edge = abs(dx) >= w - 1 or dy in (-8, 8)
+                col = 3 if edge else (8 if dy < 0 else (10 if dy > 0 else 3))
+                ren.px(bx + dx, by + dy, col)
+        ren.px(bx, by, 10); ren.px(bx - 1, by, 10); ren.px(bx + 1, by, 10)
+
     def render(self, ren):
         ren.clear(0)
         pmon = self.player_side.current
         emon = self.enemy_side.current
         if pmon is None or emon is None:
             return
-        # enemy sprite
-        es = battle_sprite(self.data, emon.dex, back=False)
-        if self.is_trainer and self.enemy_sprite_name:
-            es = trainer_sprite(self.data, self.enemy_sprite_name)
-        ex = 96 + (self.shake // 2 if self.shake % 2 else 0) if (self.shake and self._shake_target == 'enemy') else 96
-        ren.blit(es, ex, 24)
-        # player back sprite
-        ps = battle_sprite(self.data, pmon.dex, back=True)
-        px = 24 - (self.shake // 2 if self.shake % 2 else 0) if (self.shake and self._shake_target == 'player') else 24
-        ren.blit(ps, px, 72)
+        # base positions
+        ex, ey = 96, 24
+        px, py = 24, 72
+        # entry slide-in (enemy from the right, player from the left)
+        if self.slide > 0:
+            if 'enemy' in self._slide_sides:
+                ex += self.slide * 6
+            if 'player' in self._slide_sides:
+                px -= self.slide * 6
+        # attacker lunge toward the foe
+        if self.lunge > 0 and self._lunge_side is not None:
+            k = self.lunge / 6.0
+            if self._lunge_side is self.player_side:
+                px += int(10 * k)
+            else:
+                ex -= int(10 * k)
+        # hit shake jitter
+        if self.shake and self._shake_target == 'enemy':
+            ex += (self.shake // 2 if self.shake % 2 else 0)
+        if self.shake and self._shake_target == 'player':
+            px -= (self.shake // 2 if self.shake % 2 else 0)
+        # fainting sprite sinks out of the arena
+        faint = self.faint_anim
+        if faint is not None and faint['side'] == 'enemy':
+            fs = battle_sprite(self.data, faint['dex'], back=False)
+            ren.blit(fs, ex, ey + int((24 - faint['t']) / 24.0 * 30))
+        elif self.catch_anim <= 0:
+            es = battle_sprite(self.data, emon.dex, back=False)
+            if self.is_trainer and self.enemy_sprite_name:
+                es = trainer_sprite(self.data, self.enemy_sprite_name)
+            if self.flash > 0 and self._flash_target == 'enemy' and self.flash % 2 == 0:
+                es = self._white_surf(es)
+            ren.blit(es, ex, ey)
+        if faint is not None and faint['side'] == 'player':
+            fs = battle_sprite(self.data, faint['dex'], back=True)
+            ren.blit(fs, px, py + int((24 - faint['t']) / 24.0 * 30))
+        else:
+            ps = battle_sprite(self.data, pmon.dex, back=True)
+            if self.flash > 0 and self._flash_target == 'player' and self.flash % 2 == 0:
+                ps = self._white_surf(ps)
+            ren.blit(ps, px, py)
+        if self.catch_anim > 0:
+            self._draw_ball(ren, ex, ey)
         # enemy HP box
-        self._hp_box(ren, 8, 8, emon, enemy=True)
+        self._hp_box(ren, 8, 8, emon, enemy=True, frac=self._hp_disp['enemy'])
         # player HP box
-        self._hp_box(ren, 88, 88, pmon, enemy=False)
+        self._hp_box(ren, 88, 88, pmon, enemy=False, frac=self._hp_disp['player'])
         # text box / menu
         if self.phase in ('msg', 'intro', 'turn', 'end') or self.msg:
             self._text_box(ren)
@@ -763,18 +944,18 @@ class BattleScene(Scene):
             self._text_box(ren)
             self._list_box(ren, [(m.name, 'HP %d/%d' % (m.hp, m.max_hp())) for m in self.player_side.mons], self.party_idx, title='FAKEMON')
 
-    def _hp_box(self, ren, x, y, mon, enemy):
-        ren.rect(x, y, 64, 24, 0)
-        ren.rect(x + 1, y + 1, 62, 22, 3, fill=False)
+    def _hp_box(self, ren, x, y, mon, enemy, frac=None):
+        ren.box(x, y, 64, 24)
         ren.draw_text(x + 4, y + 3, mon.name.upper(), 3)
         lvl = 'Lv%d' % mon.level
         ren.draw_text(x + 64 - 6 - ren.text_width(lvl), y + 3, lvl, 3)
-        # hp bar
+        # hp bar (slots 6/7/8 = green/yellow/red); frac animates the tick-down
         bw = 48
-        frac = mon.hp / mon.max_hp()
+        if frac is None:
+            frac = mon.hp / mon.max_hp()
         ren.draw_text(x + 4, y + 11, 'HP', 3)
         ren.rect(x + 16, y + 12, bw, 4, 3)
-        col = 1 if frac > 0.5625 else (2 if frac > 0.207 else 3)  # A.11 thresholds
+        col = 6 if frac > 0.5625 else (7 if frac > 0.207 else 8)  # A.11 thresholds
         ren.rect(x + 16, y + 12, int(bw * frac), 4, col)
         if not enemy:
             ren.draw_text(x + 40, y + 16, '%d/%d' % (mon.hp, mon.max_hp()), 3)
@@ -782,8 +963,7 @@ class BattleScene(Scene):
             ren.draw_text(x + 4, y + 16 if enemy else y + 16, mon.status, 3)
 
     def _text_box(self, ren):
-        ren.rect(0, 96, VW, 48, 0)
-        ren.rect(0, 96, VW, 48, 3, fill=False)
+        ren.box(0, 96, VW, 48)
         if self.cur_text:
             lines = wrap(self.cur_text.visible(), 24)
             start = max(0, len(lines) - 3)
@@ -794,8 +974,7 @@ class BattleScene(Scene):
 
     def _menu_box(self, ren, opts, idx):
         w = 72
-        ren.rect(VW - w - 8, 96, w, 48, 0)
-        ren.rect(VW - w - 8, 96, w, 48, 3, fill=False)
+        ren.box(VW - w - 8, 96, w, 48)
         for i, o in enumerate(opts):
             col, row = i % 2, i // 2
             ren.draw_text(VW - w - 2 + col * 32, 102 + row * 14, o, 3)
@@ -804,8 +983,7 @@ class BattleScene(Scene):
     def _move_box(self, ren):
         mon = self.player_side.current
         w = 84
-        ren.rect(VW - w - 8, 96, w, 48, 0)
-        ren.rect(VW - w - 8, 96, w, 48, 3, fill=False)
+        ren.box(VW - w - 8, 96, w, 48)
         for i, mv in enumerate(mon.moves):
             col, row = i % 2, i // 2
             ren.draw_text(VW - w - 2 + col * 38, 102 + row * 14, mv['name'].upper()[:8], 3)
@@ -816,8 +994,7 @@ class BattleScene(Scene):
     def _list_box(self, ren, entries, idx, title=''):
         w = 88
         h = min(48, 12 + 9 * len(entries))
-        ren.rect(VW - w - 8, 96 - 0, w, 48, 0)
-        ren.rect(VW - w - 8, 96, w, 48, 3, fill=False)
+        ren.box(VW - w - 8, 96, w, 48)
         for i, (name, sub) in enumerate(entries[:4]):
             y = 100 + i * 11
             if i == idx:

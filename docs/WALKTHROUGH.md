@@ -157,8 +157,11 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 
 - [ ] Celadon east seam crosses seamlessly into ROUTE 7 (2 sightline trainers,
       grass, signs, hidden Ultra Ball); Route 7 east seam into SAFFRON CITY
-- [ ] Saffron City: mart, center, house, SILPH CO. lobby (tower restricted for
-      now), signs, hidden Full Heal, officer NPC foreshadowing Team Rocket
+- [ ] Saffron City: mart, center, house, SILPH CO. tower (1F lobby → 2F with
+      LIFT KEY → 3F lab: scientist gives the CARD KEY, ULTRA BALLs → top floor
+      gate locked until `got_card_key`, GIOVANNI boss → `giovanni_silph_defeated`
+      → PRESIDENT gives the MASTER BALL), signs, hidden Full Heal, officer NPC
+      foreshadowing Team Rocket
 - [ ] SAFFRON GYM: 2 psychic sightline trainers, then **SABRINA** → **MARSH
       BADGE** + TM46 (earned in the scripted run; in `data/walkthrough.json` the
       gym stays a planned `saffron_gym` area after Fuchsia so implemented badges
@@ -179,8 +182,10 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 
 - [ ] Fuchsia east seam into ROUTE 18 sea route (2 swimmer sightline trainers,
       grass, signs, hidden Max Potion); Route 18 east seam into CINNABAR ISLAND
-- [ ] Cinnabar Island: mart, center, house, POKEMON MANSION lobby (ruins are a
-      later leg), signs, hidden Full Restore
+- [ ] Cinnabar Island: mart, center, house, POKEMON MANSION (1F → 2F burglar +
+      scientist → top floor; burnt `mansion_floor` tiles are a wild-encounter
+      zone, top floor can spawn MEWTWO L70 - caught in the scripted run with the
+      Silph MASTER BALL), signs, hidden Full Restore
 - [ ] CINNABAR GYM: 2 super-nerd sightline trainers, then **BLAINE** →
       **VOLCANO BADGE** + TM38 (Fire Blast); exit warp back to Cinnabar
 - [ ] Also flips `saffron_gym` (Sabrina/Marsh) to implemented in
@@ -196,7 +201,7 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
       **EARTH BADGE** + TM26 (Earthquake), `earth_badge` flag set; exit back
       through lobby to the city
 
-## 19. Route 22 → Indigo Plateau → Elite Four → Champion — [ ] — Auto: `test_full_playthrough` — Frames: f3128–f3306
+## 19. Route 22 → Indigo Plateau → Elite Four → Champion — [ ] — Auto: `test_full_playthrough` — Frames: f3128–f3328
 
 - [ ] Viridian east seam into ROUTE 22; gate guard blocks the 1-wide corridor
       until the EARTH BADGE flag is set (steps aside via `move_npc`); 1 sightline
@@ -222,9 +227,14 @@ python3 -m pytest tests/ -q   # headless verification (61 tests)
 
 | Milestone | Test | Status |
 |-----------|------|--------|
-| Full scripted run house→Champion (all 8 badges) | `tests/test_playthrough.py::test_full_playthrough` | passing (61/61 suite) |
+| Full scripted run house→Champion (all 8 badges, Safari + HM legs) | `tests/test_playthrough.py::test_full_playthrough` | passing (90/90 suite) |
+| HM field use (Cut/Strength/Flash/Fly/Surf) | `tests/test_hm_field.py` | passing |
+| In-game trades (data/trades.json, 'trade' op) | `tests/test_trades.py` + `test_trades_data` | passing |
+| Silph Co. tower + Pokemon Mansion (stairs, CARD KEY gate, Giovanni, Master Ball, MEWTWO catch) | `tests/test_silph_mansion.py` + playthrough legs | passing |
+| Safari Zone + EXP. ALL (fee/steps/balls, battle rules, bait/rock) | `tests/test_safari_expall.py` | passing |
+| Battle animations (slide/lunge/flash/faint/ball/HP tick) | `tests/test_battle_anim.py` | passing |
 | Walkthrough encoded as data | `tests/test_data_validation.py::test_walkthrough_data` (`data/walkthrough.json`) | passing |
-| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 3306 frames + log |
+| Frame capture of the run | `tools/capture_walkthrough.py` → `docs/screenshots/walkthrough/` | 4116 frames + log |
 | Text always on screen | `test_review_fixes.py::test_no_text_outside_buffer` | passing |
 | No blank map cells / item balls on ground | `test_review_fixes.py::test_no_blank_map_cells` | passing |
 | Whiteout respawn at home/last center | `test_review_fixes.py::test_whiteout_respawn_at_home`, `test_heal_records_last_center` | passing |
@@ -240,8 +250,36 @@ python3 tools/capture_walkthrough.py docs/screenshots/walkthrough 10
 
 - The scripted run now completes the whole walkthrough: all 8 gym badges plus
   the Elite Four and Champion; **every area in `data/walkthrough.json` is
-  implemented**. Remaining known limits: no EXP-All/trades, HM field use limited
-  to Surf gating, Safari Zone/Silph tower/Pokemon Mansion are lobbies only, no
-  battle animations beyond the HP-bar flash
-- No EXP-All, no trades, HM field use limited to Surf gating (water),
-  no battle animations beyond the HP-bar flash, map-name toast is fixed 2 s
+  implemented**, including the Silph Co. tower (CARD KEY gate, GIOVANNI boss,
+  MASTER BALL reward) and the Pokemon Mansion (wild encounters on burnt floors,
+  MEWTWO catchable on the top floor). Remaining known limit: map-name toast is
+  fixed 2 s
+- In-game trades (`data/trades.json` + the 'trade' script op): trader NPCs in
+  Cerulean/Vermilion/Celadon/Fuchsia houses swap a wanted species for their
+  offer mon (new OT, traded flag, pokedex updated). Covered by
+  `tests/test_trades.py` + the scripted playthrough (Machop->Abra in Cerulean)
+- HM field use (`OverworldScene.use_hm`, badge-gated via badges.json 'hm' links,
+  requires a party mon knowing the move): HM01 CUT fells trees to stumps,
+  HM04 STRENGTH moves boulders aside, HM05 FLASH lights dark cave maps
+  (tile-light radius otherwise), HM02 FLY warps to visited towns (recorded in
+  `state.vars['fly_towns']`), HM03 SURF gates water. Cut/Strength persist via
+  `cut|map|x|y` / `str|map|x|y` flags, Flash via `flashed|map`. HM handouts:
+  HM01 S.S. Anne captain, HM05 Viridian old man, HM02 Mr. Fuji, HM03+HM04
+  Fuchsia house. Covered by `tests/test_hm_field.py` + the scripted playthrough
+- Safari Zone (`safari_zone` map + gate lobby): ¥500 entry buys 500 steps + 30
+  SAFARI BALLS (persistent `state.vars['safari_steps']`); each step in the zone
+  burns one; at 0 steps or 0 balls the Safari Game ends and warps you back.
+  Battles there allow only SAFARI BALLs and no running. BAIT/ROCK items modify
+  the catch rate (x1.5 / x0.5). EXP. ALL item (Celadon Dept. Store) shares half
+  EXP with benched party members. Script ops added: `if_money`, `take_money`,
+  `if_var_eq`, `set_state_var`, `add_state_var`. Covered by
+  `tests/test_safari_expall.py` and the scripted playthrough
+- Silph Co. tower + Pokemon Mansion interiors (`tools/maps_g.py`, `tools/maps_i.py`):
+  multi-floor stair warps, event-gated stairs (`event` warp + `card_gate` script),
+  the new `interior:mansion_floor` tile (props.encounter = 'mansion') for indoor
+  wild battles. Covered by `tests/test_silph_mansion.py` + the scripted playthrough
+- Battle animations (BATTLE ANIM option, `battle/engine.py`): entry slide-in,
+  attack lunge, white hit-flash + shake on the target, faint sink, pokeball
+  throw/wobble, HP bars tick down to the real value. They run concurrently with
+  text and never block message advance (scripted-run tick budget unchanged).
+  Covered by `tests/test_battle_anim.py`
